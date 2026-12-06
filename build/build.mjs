@@ -537,8 +537,8 @@ function rNext(L) {
 }
 function rSources(L) {
   const s = C.sources;
-  return P('Every source the site draws on, grouped. Each page also lists its own sources at the end of each section.', 'lede') +
-    s.groups.map((g) => h(L, g.heading) + UL(g.items)).join('') + P(s.notListed, 'note') +
+  return P('Every source the site draws on, grouped. A linked title goes to the publisher’s own page. Each page also lists its own sources at the end of each section.', 'lede') +
+    s.groups.map((g) => h(L, g.heading) + UL(g.items)).join('') +
     h(L, s.ackHeading, 'acknowledgements') + P(s.acknowledgements) +
     h(L, s.colophonHeading, 'colophon') + s.colophon.map((p) => P(p)).join('');
 }

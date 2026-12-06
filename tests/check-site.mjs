@@ -8,6 +8,9 @@ const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = JSON.parse(fs.readFileSync(path.join(SITE, 'src', 'content.json'), 'utf8'));
 const pages = fs.readdirSync(SITE).filter((f) => f.endsWith('.html'));
 const ALLOWED_EXTERNAL = new Set([C.links.msForm, C.links.prototype]);
+// The source list links each title to the publisher's own page. Those https addresses are allowed on the two pages that carry the list, and nowhere else.
+const SOURCE_LINKS = new Set(C.sources.groups.flatMap((g) => g.items).flatMap((i) => [...i.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map((m) => m[1])));
+const SOURCE_PAGES = new Set(['sources.html', 'report.html']);
 const VOID = new Set(['meta', 'link', 'img', 'input', 'br', 'hr', 'source', 'col', 'path', 'circle', 'rect', 'line', 'polygon', 'stop']);
 const FORBIDDEN = [
   [/pending m[aā]ori review/i, '"pending Māori review"'],
@@ -115,7 +118,7 @@ for (const f of pages) {
     }
     if (name === 'a' && 'href' in a) {
       const href = a.href;
-      if (/^https?:/.test(href)) { if (!ALLOWED_EXTERNAL.has(decode(href))) note(f, 'unexpected external link ' + href); }
+      if (/^https?:/.test(href)) { if (!ALLOWED_EXTERNAL.has(decode(href)) && !(SOURCE_PAGES.has(f) && SOURCE_LINKS.has(decode(href)))) note(f, 'unexpected external link ' + href); }
       else if (href.startsWith('#')) { if (href.length > 1 && !idsByPage[f].has(href.slice(1))) note(f, 'broken anchor ' + href); }
       else {
         const [file, hash] = href.split('#');
@@ -165,6 +168,15 @@ for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'asset
   const quoted = ((((C.caseStudy || {}).caught || [])[0] || {}).text || '').split(': ').slice(1).join(': ');
   if (!(C.vendor || []).some((a) => a.questions.includes(quoted))) note('src/content.json', 'caseStudy.caught[0] does not quote a vendor question word for word');
 }
+// the source list: every address in it is rendered as a plain link on both pages that carry the list (no target, no rel), and the list is not left without links
+for (const f of SOURCE_PAGES) {
+  const html = fs.readFileSync(path.join(SITE, f), 'utf8');
+  for (const u of SOURCE_LINKS) {
+    if (!html.includes(`<a href="${u.replace(/&/g, '&amp;')}">`)) note(f, 'source list address not rendered as a plain link: ' + u);
+  }
+}
+if (SOURCE_LINKS.size === 0) note('src/content.json', 'the source list has no linked titles');
+if (/\[[^\]]+\]\(http:/.test(JSON.stringify(C.sources.groups))) note('src/content.json', 'source list address is not https');
 // buttons built by the script must not be able to submit a form
 for (const b of fs.readFileSync(path.join(SITE, 'assets/tools.js'), 'utf8').matchAll(/<button\b[^>]*>/g)) {
   if (!/\stype="button"/.test(b[0])) note('assets/tools.js', 'button built by script without type="button": ' + b[0]);

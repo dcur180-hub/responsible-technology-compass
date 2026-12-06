@@ -45,7 +45,7 @@ Do not edit the generated `.html` files or `assets/data.js` by hand: the next bu
 - missing `lang` or a te reo term outside `lang="mi"`
 - duplicate ids or heading-level jumps
 - unlabelled controls or tables without captions
-- broken links or anchors, or any external URL other than the Microsoft Form and the playbook prototype
+- broken links or anchors, or any external URL other than the Microsoft Form, the playbook prototype and the addresses in the source list (allowed on `sources.html` and `report.html` only)
 - inline styles or scripts, which the Content Security Policy would block
 - a form that could be submitted, or a policy without `form-action 'none'` (nothing typed may reach the address bar)
 - a section or figure without a source line

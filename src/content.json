@@ -1377,72 +1377,74 @@
   "sources": {
     "perSection": {
       "summary": "Proxima Consulting, The Proxima Way procurement hotspot guide; Future17 Team 20 drafts.",
-      "why": "Proxima Consulting, The Proxima Way procurement hotspot guide; Proxima Consulting (proxima.global); partner brief and meeting of 13 November 2026 (team notes). Drawing: team.",
+      "why": "Proxima Consulting, The Proxima Way procurement hotspot guide; Proxima Consulting, company website (proxima.global); partner brief and meeting of 13 November 2026 (team notes). Drawing: team.",
       "bearing": "Future17 Team 20, playbook draft (tiers, triggers and red lines); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes).",
       "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Article wording to be checked by a language expert.",
-      "compass": "OECD AI Principles; New Zealand Public Service AI Framework; Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team; the key questions are the team’s draft.",
-      "model": "Danish Design Center, The Digital Ethics Compass; UK Centre for Data Ethics and Innovation, Model for Responsible Innovation; MIT OpenCourseWare, Considered Design cards (CC BY-NC-SA); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
-      "playbook": "Proxima Consulting, The Proxima Way procurement hotspot guide; Responsible Business Alliance, Code of Conduct; W3C, WCAG 2.2; Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025; Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
-      "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance, Code of Conduct; Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025 (for biometrics, which the illustrative Full example mentions; the Code covers biometric information only); W3C, WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); the Full example is the team’s illustration, not yet in the playbook.",
+      "compass": "OECD (2019, updated 2024), OECD AI Principles; New Zealand Public Service AI Framework; Australian Government Department of Industry, Science and Resources (2019), Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team; the key questions are the team’s draft.",
+      "model": "Danish Design Center (2021), The Digital Ethics Compass; UK Department for Science, Innovation and Technology (2024), The Model for Responsible Innovation; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
+      "playbook": "Proxima Consulting, The Proxima Way procurement hotspot guide; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; TCO Development, TCO Certified, and Global Electronics Council, EPEAT (the two labels named in the vendor questions); UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
+      "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025 (for biometrics, which the illustrative Full example mentions; the Code covers biometric information only); W3C (2024), WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); the Full example is the team’s illustration, not yet in the playbook.",
       "caseStudy": "Associated Press, via NY1 (7 October 2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors; The Register (6 October 2025), Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report; Information Age, ACS (7 October 2025), Deloitte to refund government over AI errors; CFO Dive (21 October 2025), Deloitte refunds over $60K for report with AI errors, Australian government says; Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (dewr.gov.au, updated 3 February 2026); Future17 Team 20, playbook draft (vendor questions; candidate red lines); analysis: team.",
-      "sdgs": "UN DESA, SDG targets and indicators (sdgs.un.org); Global E-waste Monitor 2024 (ITU and UNITAR); Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ISO, web page for ISO/IEC 42001:2023 (iso.org); Future-Fit Business Benchmark; Green Software Foundation, Software Carbon Intensity specification; pointers only: UN SDG Report 2026; Our World in Data SDG tracker. Measures proposed by the team.",
-      "next": "UN DESA, SDG targets and indicators (sdgs.un.org) for the 2030 horizon; Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025; MIT OpenCourseWare, Considered Design cards (CC BY-NC-SA); Future-Fit Business Benchmark; project schedule and partner feedback of 18 November 2026 (team notes); mid-project review, 26 November 2026 (team notes)."
+      "sdgs": "UN DESA, SDG targets and indicators (sdgs.un.org); ITU and UNITAR (2024), The Global E-waste Monitor 2024; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ISO (2023), web page for ISO/IEC 42001:2023 (iso.org); Future-Fit Foundation (2021), Future-Fit Business Benchmark; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; pointers only: United Nations (2026), The Sustainable Development Goals Report 2026; Our World in Data, SDG Tracker. Measures proposed by the team.",
+      "next": "UN DESA, SDG targets and indicators (sdgs.un.org) for the 2030 horizon; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Future-Fit Foundation (2021), Future-Fit Business Benchmark; project schedule and partner feedback of 18 November 2026 (team notes); mid-project review, 26 November 2026 (team notes)."
     },
     "groups": [
       {
         "heading": "Partner",
         "items": [
           "Proxima Consulting, The Proxima Way procurement hotspot guide",
-          "Proxima Consulting (proxima.global)"
+          "Proxima Consulting, [company website](https://www.proxima.global/)"
         ]
       },
       {
         "heading": "Principles and frameworks",
         "items": [
-          "OECD AI Principles",
+          "OECD (2019, updated 2024), [OECD AI Principles](https://oecd.ai/en/ai-principles)",
           "New Zealand Public Service AI Framework",
-          "Australia’s AI Ethics Principles"
+          "Australian Government Department of Industry, Science and Resources (2019), [Australia’s AI Ethics Principles](https://www.industry.gov.au/publications/australias-ai-ethics-principles)"
         ]
       },
       {
         "heading": "Design patterns",
         "items": [
-          "Danish Design Center, The Digital Ethics Compass",
-          "UK Centre for Data Ethics and Innovation, Model for Responsible Innovation",
-          "MIT OpenCourseWare, Considered Design cards (CC BY-NC-SA)"
+          "Danish Design Center (2021), [The Digital Ethics Compass](https://ddc.dk/vaerktoejer/toolkit-the-digital-ethics-compass/)",
+          "UK Department for Science, Innovation and Technology, Responsible Technology Adoption Unit (2024), [The Model for Responsible Innovation](https://www.gov.uk/government/publications/the-model-for-responsible-innovation) (the unit was the Centre for Data Ethics and Innovation until February 2024)",
+          "MIT OpenCourseWare (2024), [Considered Design cards](https://ocw.mit.edu/courses/res-tll-008-social-and-ethical-responsibilities-of-computing-serc/pages/considered-design/), by Das, Gupta and Springsteen (CC BY-NC-SA 4.0)"
         ]
       },
       {
         "heading": "Standards and codes",
         "items": [
-          "Responsible Business Alliance, Code of Conduct",
-          "Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025",
-          "ISO, web page for ISO/IEC 42001:2023 (iso.org)",
-          "W3C, WCAG 2.2",
-          "Green Software Foundation, Software Carbon Intensity specification",
-          "Future-Fit Business Benchmark"
+          "Responsible Business Alliance (2024), [Code of Conduct](https://www.responsiblebusiness.org/code-of-conduct/), version 8.0",
+          "Office of the Privacy Commissioner (2025), [Biometric Processing Privacy Code 2025](https://www.privacy.org.nz/privacy-principles/codes-of-practice/biometric-processing-privacy-code-2025/)",
+          "ISO (2023), [web page for ISO/IEC 42001:2023](https://www.iso.org/standard/42001), edition 1",
+          "W3C (2024), [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation of 12 December 2024",
+          "Green Software Foundation (2024), [Software Carbon Intensity (SCI) Specification](https://sci.greensoftware.foundation/), version 1.1.0",
+          "Future-Fit Foundation (2021), [Future-Fit Business Benchmark](https://futurefitbusiness.org/downloads-resources-future-fit-business/), Release 2 (Methodology Guide version 2.3, July 2021)",
+          "TCO Development, [TCO Certified](https://tcocertified.com/) (named in the vendor questions)",
+          "Global Electronics Council, [EPEAT](https://www.epeat.net/) (named in the vendor questions)"
         ]
       },
       {
         "heading": "SDG data",
         "items": [
-          "UN DESA, SDG targets and indicators (sdgs.un.org)",
-          "Global E-waste Monitor 2024 (ITU and UNITAR)",
-          "Apple (2025), Product Environmental Report: MacBook Air with M4 chip",
-          "Microsoft (2023), Surface Laptop Studio 2 Ecoprofile",
-          "Pointers only: UN SDG Report 2026; Our World in Data SDG tracker"
+          "United Nations Department of Economic and Social Affairs (UN DESA), [SDG targets and indicators](https://sdgs.un.org/goals)",
+          "ITU and UNITAR (2024), [The Global E-waste Monitor 2024](https://ewastemonitor.info/the-global-e-waste-monitor-2024/)",
+          "Apple (2025), [Product Environmental Report: MacBook Air with M4 chip](https://www.apple.com/environment/pdf/products/notebooks/M4_MacBook_Air_PER_March2025.pdf)",
+          "Microsoft (2023), [Surface Laptop Studio 2 Ecoprofile](https://download.microsoft.com/download/4/8/d/48d50344-33cd-4d9a-ba11-0c7dca1a3948/EcoProfile_SurfaceLaptopStudio2.pdf)",
+          "Pointers only: United Nations (2026), [The Sustainable Development Goals Report 2026](https://unstats.un.org/sdgs/report/2026/); Our World in Data, [SDG Tracker](https://ourworldindata.org/sdgs)"
         ]
       },
       {
         "heading": "Te Tiriti and Māori data",
         "items": [
-          "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty",
-          "Te Kāhui Raraunga (2023), Māori Data Governance Model",
-          "Te Kāhui Raraunga (2025), Māori AI Governance Framework (CC BY-NC 4.0)",
+          "Te Mana Raraunga (2018), [Principles of Māori Data Sovereignty](https://www.temanararaunga.maori.nz/principles-of-maori-data-sovereignty)",
+          "Te Kāhui Raraunga (2023), [Māori Data Governance Model](https://www.kahuiraraunga.io/maoridatagovernance) (CC BY-NC 4.0)",
+          "Te Kāhui Raraunga (2025), [Māori AI Governance Framework](https://www.kahuiraraunga.io/maoriaigovernance) (CC BY-NC 4.0)",
           "Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262)",
           "Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522)",
           "He Whakaputanga o te Rangatiratanga o Nu Tireni (1835)",
-          "United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31",
+          "[United Nations Declaration on the Rights of Indigenous Peoples](https://social.desa.un.org/issues/indigenous-peoples/united-nations-declaration-on-the-rights-of-indigenous-peoples) (2007), Article 31",
           "Durie, Te Whare Tapa Whā (1982)",
           "Data.govt.nz, Māori data and AI: guidance for business",
           "Review with Potaua Biasiny-Tule, 1 December 2026 (team notes)"
@@ -1451,15 +1453,25 @@
       {
         "heading": "Case study",
         "items": [
-          "Associated Press, via NY1 (7 October 2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors",
-          "The Register (6 October 2025), Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report",
-          "Information Age, ACS (7 October 2025), Deloitte to refund government over AI errors",
-          "CFO Dive (21 October 2025), Deloitte refunds over $60K for report with AI errors, Australian government says",
-          "Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (dewr.gov.au, updated 3 February 2026)"
+          "Associated Press, via NY1 (7 October 2025), [Deloitte to partially refund Australian government for report with apparent AI-generated errors](https://ny1.com/nyc/all-boroughs/ap-top-news/2025/10/07/deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors)",
+          "The Register (6 October 2025), [Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report](https://www.theregister.com/software/2025/10/06/deloitte-refunds-australian-government-over-ai-in-report/722000)",
+          "Information Age, ACS (7 October 2025), [Deloitte to refund government over AI errors](https://ia.acs.org.au/article/2025/deloitte-to-refund-government-over-ai-errors.html)",
+          "CFO Dive (21 October 2025), [Deloitte refunds over $60K for report with AI errors, Australian government says](https://www.cfodive.com/news/deloitte-refunds-60k-report-ai-errors-australian-government-accounting/803321/)",
+          "Department of Employment and Workplace Relations (2026), [Targeted Compliance Framework Assurance Review – Final Report](https://www.dewr.gov.au/assuring-integrity-targeted-compliance-framework/resources/targeted-compliance-framework-assurance-review-final-report) (dewr.gov.au, updated 3 February 2026)"
+        ]
+      },
+      {
+        "heading": "Team documents and notes (unpublished)",
+        "items": [
+          "Future17 Team 20 (2026), playbook draft and draft decision log",
+          "Future17 Team 20, concept for the model, 17 November 2026",
+          "Partner brief and meeting of 13 November 2026 (team notes)",
+          "Partner feedback of 18 November 2026 (team notes)",
+          "Mid-project review, 26 November 2026 (team notes)",
+          "Project schedule"
         ]
       }
     ],
-    "notListed": "Stats NZ’s Algorithm Charter for Aotearoa New Zealand (2020) is not listed: nothing on this site draws on it.",
     "ackHeading": "Acknowledgements",
     "acknowledgements": "Thank you to Potaua Biasiny-Tule for reviewing the Te Tiriti content on 1 December 2026. The changes on this site are the team’s response to his review. They are being confirmed with him on 7 or 8 December 2026, so they are not his sign-off or endorsement. The te reo Māori wording still needs a language expert’s check.",
     "colophonHeading": "Colophon",
@@ -1533,7 +1545,7 @@
     "wheel": {
       "title": "The wheel, before and after a bearing",
       "caption": "The wheel before triage, and the rings filled at each tier.",
-      "source": "Drawing: team, from the 17 November concept; patterns borrowed from the Danish Design Center, the UK Centre for Data Ethics and Innovation and MIT OpenCourseWare (CC BY-NC-SA)."
+      "source": "Drawing: team, from the 17 November concept; patterns borrowed from the Danish Design Center, the UK Department for Science, Innovation and Technology and MIT OpenCourseWare (CC BY-NC-SA 4.0)."
     },
     "track": {
       "title": "The track: five steps, three lanes",
@@ -1548,7 +1560,7 @@
     "record": {
       "title": "The decision record, twelve fields",
       "caption": "Twelve fields the five steps fill in as you go.",
-      "source": "Drawing: team, from the playbook draft; Future-Fit Business Benchmark for field 9."
+      "source": "Drawing: team, from the playbook draft; Future-Fit Foundation, Future-Fit Business Benchmark for field 9."
     },
     "compare": {
       "title": "Three decisions compared",
@@ -1563,12 +1575,12 @@
     "ledger": {
       "title": "From target to measure",
       "caption": "Goal, target, indicator, where the playbook touches it, and what a client could report.",
-      "source": "UN DESA, SDG targets and indicators (sdgs.un.org); measures proposed by the team; Green Software Foundation, Software Carbon Intensity specification."
+      "source": "UN DESA, SDG targets and indicators (sdgs.un.org); measures proposed by the team; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0."
     },
     "ewaste": {
       "title": "E-waste, 2022",
       "caption": "Only 22.3% documented as formally collected and recycled.",
-      "source": "Global E-waste Monitor 2024 (ITU and UNITAR)."
+      "source": "ITU and UNITAR (2024), The Global E-waste Monitor 2024."
     },
     "footprint": {
       "title": "Where a laptop’s footprint sits",
