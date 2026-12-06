@@ -15,6 +15,9 @@ const FORBIDDEN = [
   [/Wai 1835/, 'Wai 1835'],
   [/South Africa/i, 'South Africa'],
   [/\bSAST\b/, 'SAST'],
+  // Sources must name the report or document: outlet and date, or model and year.
+  [/News reports on Deloitte/i, 'case study source with no outlet or date'],
+  [/Apple and Microsoft product environmental reports/i, 'laptop figure source with no model or year'],
   // Names that must never appear are kept in tests/private-names.txt (one per line, not published).
   ...(() => {
     const f = path.join(SITE, 'tests', 'private-names.txt');
