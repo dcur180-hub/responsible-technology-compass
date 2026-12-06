@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="A draft framework, visual model and playbook that help Proxima Consulting consultants and their clients make everyday technology decisions responsibly. Prepared by Future17 Team 20.">
 <title>Responsible Technology Compass · Proxima Consulting (draft)</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=baa54743">
-<script src="assets/data.js?v=ccbca395" defer></script>
+<script src="assets/data.js?v=79eb2ffc" defer></script>
 <script src="assets/triage.js?v=81af2652" defer></script>
-<script src="assets/tools.js?v=8ac87eac" defer></script>
+<script src="assets/tools.js?v=bf7f4f9d" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +56,7 @@
 </g>
 </svg><p class="hero-art-note">The Visual Compass Model: the decision at the centre, three rings around it, and option zero as the starting point. <a href="model.html">How the model works</a></p></div>
 </div><section class="block tool-section" id="bearing-section" data-print-part="bearing" aria-labelledby="take-a-bearing"><h2 id="take-a-bearing">Take a bearing</h2><p>The <span lang="mi">Māori</span> data trigger comes first; the next two questions set how deep the checks go. Nothing you enter is stored or sent anywhere.</p>
-<noscript><p class="note">The bearing is worked out in your browser with JavaScript, which is turned off. The rules below give the same result by hand.</p></noscript>
+<noscript><p class="note">The bearing is worked out in your browser with JavaScript, which is turned off. The <a href="#tier-rules">tier rules</a> below give the same result by hand.</p></noscript>
 <div class="presets" data-js hidden><p class="presets-intro" id="presets-intro">Or start from a real decision:</p>
 <ul class="preset-list" aria-labelledby="presets-intro"><li><button type="button" class="btn btn-secondary" data-preset="laptops">New laptops</button></li><li><button type="button" class="btn btn-secondary" data-preset="video">Video-call app with AI summaries</button></li><li><button type="button" class="btn btn-secondary" data-preset="screening">AI screening of job applications (illustrative)</button></li></ul></div>
 <div class="bearing-tool">
@@ -82,7 +82,7 @@
 </fieldset>
 <div class="client"><label class="opt opt-check"><input type="checkbox" name="client" value="yes"> The client asks for a higher tier.</label></div>
 <p class="hint">Unsure means go up a tier: an Unsure answer counts as Yes.</p>
-<div class="actions"><button type="submit" class="btn">Take the bearing</button> <button type="button" class="btn btn-secondary" id="bearing-clear" data-js hidden>Start again</button></div>
+<div class="actions"><button type="submit" class="btn" data-js hidden disabled>Take the bearing</button> <button type="button" class="btn btn-secondary" id="bearing-clear" data-js hidden>Start again</button></div>
 </form>
 <div class="bearing-out">
 <p class="print-only print-head">Responsible Technology Compass · draft bearing</p>

@@ -286,7 +286,7 @@
       "If no trigger applies, the tier is Quick.",
       "If the client asks for a higher tier, the tier goes up one step. Full is the highest tier, so a Full decision stays at Full."
     ],
-    "noscript": "The bearing is worked out in your browser with JavaScript, which is turned off. The rules below give the same result by hand.",
+    "noscript": "The bearing is worked out in your browser with JavaScript, which is turned off. The [tier rules](#tier-rules) below give the same result by hand.",
     "card": {
       "headerPrefix": "Your bearing",
       "why": "Why",
@@ -726,7 +726,7 @@
   ],
   "model": {
     "concept": "Draft concept, 17 November 2026",
-    "standfirst": "A compass wheel with the technology decision at the centre, the dimensions around it, and a wider-system ring for people, suppliers, data, energy and environment. A quick triage step comes first and opens only the dimensions that apply, so beginners are not faced with everything at once.",
+    "standfirst": "A compass wheel with the technology decision at the centre, the dimensions around it, and a wider-system ring for people, suppliers, data, energy and environment. A short triage step comes first and sets the tier, and the tier sets how many rings a decision works through, so beginners are not faced with everything at once.",
     "patterns": "The model borrows design patterns from the Danish Design Center’s Digital Ethics Compass, the UK’s Model for Responsible Innovation and MIT’s Considered Design cards.",
     "openQuestion": "The MIT cards are CC BY-NC-SA; whether Proxima can adapt non-commercial patterns in a commercial tool is for Proxima to decide. This site does not resolve it.",
     "next": "Next for the group: two or three layout options and a walkthrough for a consultant. The wheel on this page is Layout A.",
@@ -1174,12 +1174,12 @@
       "The report contained made-up references and an invented court quote; generative AI had been used.",
       "Deloitte refunded part of its fee."
     ],
-    "caughtHeading": "Where the compass would have caught it",
+    "caughtHeading": "Where the compass could have caught it",
     "caughtNote": "Team analysis.",
     "caught": [
       {
         "label": "At Evaluate: a vendor question",
-        "text": "The ‘AI and human oversight’ vendor questions: will you use AI on our work, and how is the output checked?",
+        "text": "From the ‘AI and human oversight’ vendor questions: How is bias tested, and who checks outputs?",
         "status": "Already in the draft playbook."
       },
       {
@@ -1188,7 +1188,7 @@
         "status": "The red line is a candidate for Proxima to decide; it is not yet in the playbook."
       }
     ],
-    "closing": "Had the job been run through the compass and playbook, these two questions would have caught it."
+    "closing": "Had the job been run through the compass and playbook, this question and this candidate red line could have caught it."
   },
   "sdg": {
     "standfirst": "The compass works towards two Sustainable Development Goals. This page shows the targets and indicators a decision touches, where the playbook touches them, and what a client could measure.",
@@ -1378,8 +1378,8 @@
       "why": "Proxima Consulting, The Proxima Way procurement hotspot guide; Proxima Consulting (proxima.global); partner brief and meeting of 13 November 2026 (team notes). Drawing: team.",
       "bearing": "Future17 Team 20, playbook draft (tiers, triggers and red lines); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes).",
       "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Article wording to be checked by a language expert.",
-      "compass": "OECD AI Principles; New Zealand Public Service AI Framework; Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); reviewed by Potaua Biasiny-Tule, 1 December 2026. Drawing: team; the key questions are the team’s draft.",
-      "model": "Danish Design Center, The Digital Ethics Compass; UK Centre for Data Ethics and Innovation, Model for Responsible Innovation; MIT OpenCourseWare, Considered Design cards (CC BY-NC-SA); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; reviewed by Potaua Biasiny-Tule, 1 December 2026. Drawing: team, from the 17 November concept.",
+      "compass": "OECD AI Principles; New Zealand Public Service AI Framework; Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team; the key questions are the team’s draft.",
+      "model": "Danish Design Center, The Digital Ethics Compass; UK Centre for Data Ethics and Innovation, Model for Responsible Innovation; MIT OpenCourseWare, Considered Design cards (CC BY-NC-SA); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
       "playbook": "Proxima Consulting, The Proxima Way procurement hotspot guide; Responsible Business Alliance, Code of Conduct; W3C, WCAG 2.2; Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025; Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
       "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance, Code of Conduct; Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025 (the proportionality assessment in the illustrative Full example); W3C, WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); the Full example is the team’s illustration, not yet in the playbook.",
       "caseStudy": "News reports on Deloitte and DEWR (2025); Future17 Team 20, playbook draft (vendor questions; candidate red lines); analysis: team.",
@@ -1549,7 +1549,7 @@
       "source": "Draft decision log; playbook draft; the Full column is the team’s illustration."
     },
     "caught": {
-      "title": "Where the compass would have caught it",
+      "title": "Where the compass could have caught it",
       "caption": "Two catch points: a vendor question already in the draft playbook, and a candidate red line for Proxima to decide.",
       "source": "News reports on Deloitte and DEWR (2025); analysis: team."
     },

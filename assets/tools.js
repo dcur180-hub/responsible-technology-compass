@@ -237,6 +237,9 @@
     }
 
     form.addEventListener('submit', function (e) { e.preventDefault(); take(true); });
+    // The button is disabled in the HTML so that the form can never submit without the handler above.
+    var takeBtn = form.querySelector('button[type="submit"]');
+    if (takeBtn) takeBtn.disabled = false;
     form.addEventListener('change', function (e) {
       var n = e.target.name;
       if (n === 'maori' || n === 'std' || n === 'full') clearError(n);

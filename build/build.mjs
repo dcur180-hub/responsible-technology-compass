@@ -398,6 +398,7 @@ function rVendorForm(L) {
     return `<section class="vendor-area" aria-labelledby="${a.id}"><div class="area-head"><p class="area-count">Area ${ai + 1} of ${C.vendor.length} · ${a.questions.length} questions</p>` + h(L + 1, a.area, a.id) + (a.note ? P(a.note, 'note') : '') + `<p class="tags">${t(p.tagsLabel)} ${t(a.tags.join(', '))}</p></div><div class="area-qs">` + qs + `</div></section>`;
   }).join('');
   return `<form id="vendor-form" class="tool" action="#vendor-questions" novalidate>
+<button type="submit" disabled hidden></button>
 <div class="tally-bar"><p class="tally" id="vendor-tally" role="status">0 of ${qi} answered.</p><progress id="vendor-progress" max="${qi}" value="0" aria-hidden="true" data-js hidden></progress></div>
 ${areas}
 </form>
@@ -433,6 +434,7 @@ function rLogForm(L) {
     return `<div class="log-field"><label for="${id}">${lbl}</label>${help}${control}</div>`;
   };
   return `<form id="log-form" class="tool" action="#decision-record" novalidate>
+<button type="submit" disabled hidden></button>
 <p class="print-only print-head">Decision record · ${t(C.meta.title)} · draft template</p>
 <p class="hint">${t(p.formIntro)}</p>
 <noscript><p class="note">Saving, copying and clearing the record need JavaScript. You can still type in the fields and print the page.</p></noscript>
@@ -563,7 +565,7 @@ ${x.help ? `<p class="hint" id="${helpId}">${t(x.help)}</p>` : ''}
 ${fs}
 <div class="client"><label class="opt opt-check"><input type="checkbox" name="client" value="yes"> ${t(q.clientHigher)}</label></div>
 <p class="hint">${t(q.unsureNote)}</p>
-<div class="actions"><button type="submit" class="btn">${t(q.take)}</button> <button type="button" class="btn btn-secondary" id="bearing-clear" data-js hidden>${t(q.clear)}</button></div>
+<div class="actions"><button type="submit" class="btn" data-js hidden disabled>${t(q.take)}</button> <button type="button" class="btn btn-secondary" id="bearing-clear" data-js hidden>${t(q.clear)}</button></div>
 </form>
 <div class="bearing-out">
 <p class="print-only print-head">${t(C.meta.title)} · draft bearing</p>
@@ -580,7 +582,7 @@ ${sources(C.sources.perSection.bearing)}`;
 /* ---------- page shell ---------- */
 // Content hash on asset URLs, so a browser never runs a stale copy after an update.
 const ver = (f) => { const p = path.join(SITE, f); return fs.existsSync(p) ? crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0, 8) : '0'; };
-const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'";
+const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 function navList(current) {
   return `<ul>${C.nav.map((n) => `<li><a href="${n.page}"${n.page === current ? ' aria-current="page"' : ''}>${t(n.title)}</a></li>`).join('')}</ul>`;
 }

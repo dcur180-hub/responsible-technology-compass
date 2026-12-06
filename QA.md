@@ -43,7 +43,7 @@ Checked on 6 December 2026 against the local build, served at http://localhost:8
 |---|---|---|---|
 | 1 | Design plan tells removed | pass | Judgement: no card grid, gradients, emoji, eyebrows or numbered circles. |
 | 4 | Widths | pass at 320, 375, 768, 1280 and 1440 (no horizontal scroll on any page, rechecked after the design pass); phone landscape **not checked** | |
-| 7a | JS disabled | pass | Sandboxed with no scripts: all content reads, the three forms show as plain forms, JS-only controls stay hidden, and the noscript note shows. |
+| 7a | JS disabled | pass | Sandboxed with no scripts: all content reads, the three forms show as plain forms, JS-only controls stay hidden, and the noscript note shows. Enter in a field submits nothing and the address does not change (private headless Edge, 7 December 2026). |
 | 7b | Storage blocked | pass (no crash) | In an opaque-origin sandbox where localStorage throws, there were no uncaught errors. The "not saved" message was not seen on screen. |
 | 8 | Console clean | pass | No errors on load or after using every tool. |
 | 9 | No third-party requests | pass | Auto, by CSP and the checker. **Lighthouse not run**: not checked. |

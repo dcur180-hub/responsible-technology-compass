@@ -56,6 +56,19 @@ for (const f of pages) {
   if (/\sstyle="/.test(html)) note(f, 'inline style attribute (blocked by CSP)');
   if (/<script(?![^>]*\ssrc=)[^>]*>/.test(html)) note(f, 'inline script');
   if (!/http-equiv="Content-Security-Policy"/.test(html)) note(f, 'no CSP meta');
+  // forms: nothing typed may reach the address bar or the host, with scripts on, off or failing
+  if (!/form-action 'none'/.test(html)) note(f, "CSP does not set form-action 'none'");
+  if (/<(button|input|select|textarea)\b[^>]*\sform(action)?=/.test(html)) note(f, 'control with a form or formaction attribute');
+  for (const fm of html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/g)) {
+    const fid = (fm[1].match(/\sid="([^"]+)"/) || [])[1] || '(no id)';
+    const has = (attrs, name) => new RegExp('\\s' + name + '(?=[\\s=]|$)').test(attrs);
+    const subs = [...fm[2].matchAll(/<(button|input)\b([^>]*)>/g)].filter((c) => (c[1] === 'button' ? !/\stype="(button|reset)"/.test(c[2]) : /\stype="(submit|image)"/.test(c[2])));
+    if (!subs.length) note(f, `form ${fid} has no disabled first submit button, so Enter would submit it`);
+    subs.forEach((c, i) => {
+      if (!has(c[2], 'disabled') || !has(c[2], 'hidden')) note(f, `form ${fid}: submit control ${i + 1} is not disabled and hidden in the HTML`);
+      if (fid !== 'bearing-form' && (i > 0 || has(c[2], 'data-js'))) note(f, `form ${fid}: a control could submit the form`);
+    });
+  }
 
   const stack = [];
   let lastH = 0, inTitle = false, h2count = 0;
@@ -139,6 +152,19 @@ for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'asset
     const urls = s.match(/https?:\/\/[^\s"')]+/g).filter((u) => !u.startsWith('http://www.w3.org'));
     if (urls.length) note(a, 'URL in asset: ' + urls.join(', '));
   }
+}
+// wording fixed after the audit: source lines cite the review as "review with ... (team notes)", and the case study quotes a vendor question that is in the playbook
+{
+  const C = JSON.parse(fs.readFileSync(path.join(SITE, 'src/content.json'), 'utf8'));
+  for (const [k, v] of Object.entries((C.sources && C.sources.perSection) || {})) {
+    if (/reviewed by/i.test(v)) note('src/content.json', `sources.perSection.${k} says "reviewed by"; use "review with ... (team notes)"`);
+  }
+  const quoted = ((((C.caseStudy || {}).caught || [])[0] || {}).text || '').split(': ').slice(1).join(': ');
+  if (!(C.vendor || []).some((a) => a.questions.includes(quoted))) note('src/content.json', 'caseStudy.caught[0] does not quote a vendor question word for word');
+}
+// buttons built by the script must not be able to submit a form
+for (const b of fs.readFileSync(path.join(SITE, 'assets/tools.js'), 'utf8').matchAll(/<button\b[^>]*>/g)) {
+  if (!/\stype="button"/.test(b[0])) note('assets/tools.js', 'button built by script without type="button": ' + b[0]);
 }
 // figure numbering is continuous in the report
 const nums = [...parsed['report.html'].html.matchAll(/class="fig-num">Figure&nbsp;(\d+)\./g)].map((m) => +m[1]);

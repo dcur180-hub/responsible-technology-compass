@@ -47,6 +47,7 @@ Do not edit the generated `.html` files or `assets/data.js` by hand: the next bu
 - unlabelled controls or tables without captions
 - broken links or anchors, or any external URL other than the Microsoft Form and the playbook prototype
 - inline styles or scripts, which the Content Security Policy would block
+- a form that could be submitted, or a policy without `form-action 'none'` (nothing typed may reach the address bar)
 - a section or figure without a source line
 - the team's forbidden strings
 
