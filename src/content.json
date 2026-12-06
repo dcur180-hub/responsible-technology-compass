@@ -1,0 +1,1676 @@
+{
+  "meta": {
+    "title": "Responsible Technology Compass",
+    "forLabel": "for Proxima Consulting",
+    "date": "6 December 2026",
+    "dateISO": "2026-12-06",
+    "draftLine": "Draft for discussion, 6 December 2026",
+    "byline": "Prepared by Future17 Team 20 for Proxima Consulting, Auckland",
+    "status": "Prepared by Future17 Team 20 for Proxima Consulting as part of the QS Future17 SDG Challenge. Draft for discussion; nothing here has been approved by Proxima Consulting, QS or the project’s mentors. Not affiliated with the United Nations. No Proxima logo is used.",
+    "svgTitle": "Draft, Future17 Team 20 for Proxima Consulting",
+    "closing": "Responsible Technology Compass · for Proxima Consulting · draft",
+    "description": "A draft framework, visual model and playbook that help Proxima Consulting consultants and their clients make everyday technology decisions responsibly. Prepared by Future17 Team 20."
+  },
+  "links": {
+    "msForm": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=lW6z0VAN6UKVj7Y_qQa-qtqjRAuNl-xIglIEtrUzFM5UNFdGVlhVQlpWMFUyNUlNOUw0NEVFRTlXUi4u",
+    "prototype": "https://lively-gumdrop-aa5993.netlify.app/"
+  },
+  "mi": [
+    "Te Tiriti o Waitangi",
+    "He Whakaputanga o te Rangatiratanga o Nu Tireni",
+    "Ko Aotearoa Tēnei",
+    "Te Whare Tapa Whā",
+    "Te Mana Raraunga",
+    "Te Kāhui Raraunga",
+    "te reo Māori",
+    "te reo",
+    "Te Tiriti",
+    "tino rangatiratanga",
+    "kāwanatanga",
+    "ōritetanga",
+    "ritenga Māori",
+    "taha wairua",
+    "te taiao",
+    "whakapapa",
+    "taonga",
+    "whānau",
+    "hapū",
+    "iwi",
+    "tapu",
+    "noa",
+    "Aotearoa",
+    "Waitangi",
+    "Māori"
+  ],
+  "chips": {
+    "draft": "Draft",
+    "draftConcept": "Draft concept",
+    "illustrative": "Illustrative",
+    "tiriti": "Reviewed · response pending",
+    "openQuestion": "Open question for Proxima"
+  },
+  "nav": [
+    {
+      "page": "index.html",
+      "title": "Home"
+    },
+    {
+      "page": "tiriti.html",
+      "title": "Te Tiriti"
+    },
+    {
+      "page": "compass.html",
+      "title": "Compass"
+    },
+    {
+      "page": "model.html",
+      "title": "Model"
+    },
+    {
+      "page": "playbook.html",
+      "title": "Playbook"
+    },
+    {
+      "page": "examples.html",
+      "title": "Examples"
+    },
+    {
+      "page": "sdgs.html",
+      "title": "SDGs"
+    },
+    {
+      "page": "next.html",
+      "title": "Next"
+    },
+    {
+      "page": "sources.html",
+      "title": "Sources"
+    },
+    {
+      "page": "report.html",
+      "title": "Full report"
+    }
+  ],
+  "home": {
+    "headline": "A compass for everyday technology decisions",
+    "standfirst": "Three draft tools for Proxima consultants and their clients: a framework of ten questions, a visual model with a triage step first, and a playbook that turns any decision to buy, trial, renew or change digital technology, software, cloud, data or devices, into five steps, starting with whether to buy at all.",
+    "audience": "It is written for Proxima consultants working with clients, and assumes no background in technology ethics or sustainability. Each tool can be used on its own; together they take a decision from the first question to a signed, reviewable record.",
+    "tiritiLine": "Te Tiriti o Waitangi is the front door to the compass: the Māori data trigger is asked first, before any other question, and Māori data sovereignty sits under every dimension.",
+    "deliverablesHeading": "The three deliverables",
+    "deliverablesIntro": "Te Tiriti o Waitangi frames all three, so its page comes first.",
+    "deliverables": [
+      {
+        "page": "tiriti.html",
+        "title": "Te Tiriti o Waitangi",
+        "text": "The front door and the foundation: the Māori data trigger, the articles, a statement and a question for each dimension, and red lines for Māori data."
+      },
+      {
+        "page": "compass.html",
+        "title": "The Compass Framework",
+        "text": "Four core dimensions and six sub-dimensions, each with a draft key question.",
+        "num": "10",
+        "unit": "key questions",
+        "kicker": "Deliverable 1",
+        "more": "Open the framework"
+      },
+      {
+        "page": "model.html",
+        "title": "The Visual Compass Model",
+        "text": "A wheel with three rings and a triage step before anything else.",
+        "num": "3",
+        "unit": "rings around one decision",
+        "kicker": "Deliverable 2",
+        "more": "Open the model"
+      },
+      {
+        "page": "playbook.html",
+        "title": "The Implementation Playbook",
+        "text": "Three tiers, five steps, vendor questions, a decision record, sign-off and red lines.",
+        "num": "5",
+        "unit": "steps, at one of three tiers",
+        "kicker": "Deliverable 3",
+        "more": "Open the playbook"
+      }
+    ],
+    "alsoHeading": "Also on this site",
+    "also": [
+      {
+        "page": "examples.html",
+        "title": "Three bearings and a case study",
+        "text": "One worked example for each tier, compared, and a real event from 2025."
+      },
+      {
+        "page": "sdgs.html",
+        "title": "SDGs 12 and 9",
+        "text": "Targets, indicators and the measures a client could report."
+      },
+      {
+        "page": "next.html",
+        "title": "Where this goes next",
+        "text": "Dates, work in progress and questions for Proxima."
+      },
+      {
+        "page": "report.html",
+        "title": "The full report",
+        "text": "Everything on one page, numbered 01 to 10, ready to print on A4."
+      }
+    ],
+    "summaryHeading": "In one minute",
+    "summary": [
+      "Aim: to help organisations turn their ethical, sustainability and governance commitments into everyday decisions about digital technology.",
+      "For Proxima consultants working with clients, who are assumed to be beginners. Scope: software, cloud, data and devices, not only AI. Method: systems thinking, asking who gains, who carries the cost or risk, and which costs are shifted elsewhere.",
+      "Three deliverables. The Compass Framework: four core dimensions and six sub-dimensions. The Visual Compass Model: a wheel with a triage step first. The Implementation Playbook: three tiers, five steps, vendor questions and a decision log.",
+      "Te Tiriti o Waitangi is the front door: the Māori data trigger is asked first, and Māori data sovereignty sits under every dimension.",
+      "The idea that runs through all three is option zero: keep, repair, reuse or do nothing. It is anchored in the Proxima Way’s own words: ‘Our standard buying philosophy is that we do not buy.’",
+      "Status: everything here is a draft for discussion, dated 6 December 2026, after the mid-project review on 26 November 2026 and the Te Tiriti review with Potaua Biasiny-Tule on 1 December 2026. The final presentation is on Thursday 10 December 2026 at 8pm NZDT. The written piece, agreed on 26 November to be an interactive website, is due on Tuesday 15 December 2026."
+    ],
+    "whyHeading": "Why a compass",
+    "why": {
+      "intro": [
+        "The brief, ‘Designing a Responsible Technology Compass: from principles to practice’, was set by Proxima Consulting (proxima.global), a sustainability and impact consultancy in Auckland, Aotearoa New Zealand, which describes itself as working ‘as a critical friend’.",
+        "It was set for Future17 Team 20, seven students from the University of Auckland, Duke Kunshan University and universities in Saudi Arabia, in the QS Future17 SDG Challenge. The project works towards SDG 12 (responsible consumption and production) and SDG 9 (industry, innovation and infrastructure)."
+      ],
+      "asksHeading": "What Proxima asked for (13 November 2026)",
+      "asks": [
+        "Keep all three deliverables.",
+        "The users are Proxima consultants working with clients, assumed to be beginners.",
+        "Cover all digital technology (software, cloud, data, devices), not only AI.",
+        "Systems thinking: who gains, who carries the cost or risk, and costs shifted elsewhere.",
+        "The Proxima Way ‘No excuse’ rows are hard lines.",
+        "Te Tiriti content is encouraged.",
+        "Use a real case study."
+      ],
+      "quote": {
+        "text": "Our standard buying philosophy is that we do not buy.",
+        "attribution": "The Proxima Way, Proxima’s procurement hotspot guide"
+      },
+      "facts": [
+        "The Proxima Way is Proxima’s procurement hotspot guide. Some of its rows are marked ‘No excuse’; video-call apps are one of them.",
+        "It advises against upgrading a model that still works."
+      ],
+      "closing": "So, in the team’s reading of the Proxima Way, the compass points north to option zero: keep, repair, reuse or do nothing. Every other direction has to earn it. These tools are written the way Proxima works, as a critical friend: they ask before they advise."
+    },
+    "heroActions": {
+      "primary": "Take a bearing",
+      "secondary": "Read the full report"
+    },
+    "wheelNote": "The Visual Compass Model: the decision at the centre, three rings around it, and option zero as the starting point.",
+    "wheelLink": "How the model works",
+    "tiritiFirst": "Start here"
+  },
+  "triage": {
+    "heading": "Take a bearing",
+    "intro": "The Māori data trigger comes first; the next two questions set how deep the checks go. Nothing you enter is stored or sent anywhere.",
+    "questions": [
+      {
+        "key": "maori",
+        "n": 1,
+        "legend": "Māori data trigger",
+        "text": "Does this create, collect, buy, store, share or train on data or knowledge about or from Māori, and how will that data and knowledge be protected?",
+        "options": [
+          [
+            "involved",
+            "Involved"
+          ],
+          [
+            "not",
+            "Not involved"
+          ],
+          [
+            "unclear",
+            "Unclear"
+          ]
+        ],
+        "help": "Answer this first. Involved or unclear is enough on its own: it sends the decision to Full."
+      },
+      {
+        "key": "std",
+        "n": 2,
+        "legend": "Standard triggers",
+        "text": "Does the decision involve personal information, heavy reliance on one supplier, or material energy or hardware impacts?",
+        "options": [
+          [
+            "yes",
+            "Yes"
+          ],
+          [
+            "no",
+            "No"
+          ],
+          [
+            "unsure",
+            "Unsure"
+          ]
+        ],
+        "help": "Not needed if question 3 is Yes or Unsure."
+      },
+      {
+        "key": "full",
+        "n": 3,
+        "legend": "Full triggers",
+        "text": "Could it cause serious or hard-to-reverse harm, make decisions about people (eligibility, pricing, hiring, access), or use biometrics?",
+        "options": [
+          [
+            "yes",
+            "Yes"
+          ],
+          [
+            "no",
+            "No"
+          ],
+          [
+            "unsure",
+            "Unsure"
+          ]
+        ],
+        "help": ""
+      }
+    ],
+    "clientHigher": "The client asks for a higher tier.",
+    "unsureNote": "Unsure means go up a tier: an Unsure answer counts as Yes.",
+    "take": "Take the bearing",
+    "clear": "Start again",
+    "presetsIntro": "Or start from a real decision:",
+    "errors": {
+      "maori": "Answer the Māori data trigger first. It comes before the tier questions.",
+      "std": "Choose Yes, No or Unsure for the Standard triggers.",
+      "full": "Choose Yes, No or Unsure for the Full triggers."
+    },
+    "presetPrompt": "Questions 2 and 3 are filled in for “{label}”. Now answer question 1, the Māori data trigger, and take the bearing.",
+    "presetDone": "Questions 2 and 3 are filled in for “{label}”, and your answer to question 1 is kept.",
+    "rulesHeading": "How the tier is set",
+    "rules": [
+      "Question 1, the Māori data trigger, is always answered first. Involved or Unclear sends the decision to Full on its own: sign-off is held until the rights holders agree a route, permission is sought at each later step, and the Māori data red lines are added. Not involved is recorded in decision log field 4.",
+      "Yes or Unsure on the Standard triggers sets the tier to Standard.",
+      "Yes or Unsure on the Full triggers sets the tier to Full. The Standard question is not needed then.",
+      "If no trigger applies, the tier is Quick.",
+      "If the client asks for a higher tier, the tier goes up one step. Full is the highest tier, so a Full decision stays at Full."
+    ],
+    "noscript": "The bearing is worked out in your browser with JavaScript, which is turned off. The rules below give the same result by hand.",
+    "card": {
+      "headerPrefix": "Your bearing",
+      "why": "Why",
+      "buildUp": "Checks build up",
+      "signs": "Who signs",
+      "review": "When to review",
+      "redLines": "Red lines (stop)",
+      "maori": "Māori data trigger",
+      "maoriLines": {
+        "held": "Involved or unclear: Full tier. Sign-off is held until the rights holders agree a route, and permission is sought at each later step (decision log field 4).",
+        "clear": "Not involved; recorded in decision log field 4."
+      },
+      "raisedMaori": "Māori data or knowledge is involved or unclear, so the decision goes to Full: full eyes, full disclosure.",
+      "raisedUnsure": "Unsure means go up a tier: your Unsure answer raised the tier.",
+      "raisedClient": "Raised one tier at the client’s request.",
+      "clientCannot": "The client asked for a higher tier, but Full is already the highest tier.",
+      "maoriRedPrefix": "Māori data:",
+      "maoriRedMore": "Five further red lines for Māori data are proposed (being confirmed).",
+      "seeExample": "Read the worked example for {tier}",
+      "openPlaybook": "Open the playbook at the {tier} tier",
+      "copy": "Copy bearing as text",
+      "copied": "Bearing copied",
+      "print": "Print bearing",
+      "illustrative": "(illustrative)",
+      "changed": "Your answers changed. The bearing has been updated.",
+      "incomplete": "Your answers changed and the bearing is no longer complete. Answer the questions marked below, then take the bearing again."
+    },
+    "copyTemplate": [
+      "Responsible Technology Compass · draft bearing · {date}",
+      "Tier: {tier}{ill}",
+      "Why: {why}",
+      "Checks build up: {adds}",
+      "Who signs: {signs}",
+      "When to review: {review}",
+      "Red lines (stop): {red}",
+      "Māori data trigger: {hold}",
+      "Prepared with the draft playbook of Future17 Team 20 for Proxima Consulting. Nothing approved."
+    ]
+  },
+  "vendor": [
+    {
+      "id": "vendor-data",
+      "area": "Data, privacy and security",
+      "tags": [
+        "Data"
+      ],
+      "questions": [
+        "Where is data stored?",
+        "Can we export it and confirm deletion on exit?",
+        "Is multi-factor authentication enforced, what were the latest security test results, and how fast are breach notices?"
+      ]
+    },
+    {
+      "id": "vendor-energy",
+      "area": "Energy, carbon and e-waste",
+      "tags": [
+        "Energy",
+        "Environment"
+      ],
+      "questions": [
+        "What evidence supports emissions claims?",
+        "Energy or emissions per user; location-based as well as market-based cloud emissions.",
+        "How are devices repaired, recovered or recycled?",
+        "Take-back and data erasure in the order; refurbished first, TCO Certified or EPEAT."
+      ]
+    },
+    {
+      "id": "vendor-labour",
+      "area": "Labour, supply chain and accessibility",
+      "tags": [
+        "Suppliers",
+        "People"
+      ],
+      "questions": [
+        "What are staff hours and conditions (the RBA Code of Conduct as a minimum)?",
+        "Latest modern slavery statement.",
+        "Are captions and keyboard access supported?",
+        "An Accessibility Conformance Report against WCAG 2.2 AA."
+      ]
+    },
+    {
+      "id": "vendor-ai",
+      "area": "AI and human oversight",
+      "tags": [
+        "Data",
+        "People"
+      ],
+      "questions": [
+        "What data was used to train it?",
+        "Training use switched off in writing.",
+        "How is bias tested, and who checks outputs?",
+        "A named person can switch it off."
+      ]
+    },
+    {
+      "id": "vendor-maori",
+      "area": "Māori data",
+      "tags": [
+        "Data",
+        "People"
+      ],
+      "note": "Asked whenever the Māori data trigger is involved or unclear. Not yet in the Microsoft Form.",
+      "questions": [
+        "Does your product store, process or train on Māori data, and where?",
+        "Can Māori data be identified, exported and permanently deleted on request?",
+        "Was any training data gathered with consent?",
+        "How are credit and benefit returned to the people the data comes from?",
+        "Who in your company is accountable for Māori data?"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "laptops",
+      "label": "New laptops",
+      "std": "no",
+      "full": "no",
+      "example": "ex-quick",
+      "illustrative": false
+    },
+    {
+      "id": "video",
+      "label": "Video-call app with AI summaries",
+      "std": "yes",
+      "full": "no",
+      "example": "ex-standard",
+      "illustrative": false
+    },
+    {
+      "id": "screening",
+      "label": "AI screening of job applications (illustrative)",
+      "std": null,
+      "full": "yes",
+      "example": "ex-full",
+      "illustrative": true
+    }
+  ],
+  "tiers": {
+    "quick": {
+      "key": "quick",
+      "name": "Quick",
+      "level": 1,
+      "trigger": "Routine, lower-impact decisions with no Standard or Full trigger.",
+      "why": "No Standard or Full trigger applies: a routine, lower-impact decision.",
+      "adds": "The base checks; option zero is always included.",
+      "signs": "The decision owner self-certifies.",
+      "review": "At the first trigger, plus a quarterly sample.",
+      "signsShort": "the decision owner self-certifies",
+      "reviewShort": "at the first trigger, plus a quarterly sample"
+    },
+    "standard": {
+      "key": "standard",
+      "name": "Standard",
+      "level": 2,
+      "trigger": "Personal information, heavy reliance on one supplier, or material energy or hardware impacts.",
+      "why": "A Standard trigger applies: personal information, heavy reliance on one supplier, or material energy or hardware impacts.",
+      "adds": "Standard adds to Quick: at Identify, map the people, suppliers and systems involved.",
+      "signs": "The responsible-tech owner signs.",
+      "review": "Six months after go-live, or at the first trigger.",
+      "signsShort": "the responsible-tech owner signs",
+      "reviewShort": "six months after go-live, or at the first trigger"
+    },
+    "full": {
+      "key": "full",
+      "name": "Full",
+      "level": 3,
+      "trigger": "Serious or hard-to-reverse harm, decisions about people (eligibility, pricing, hiring, access), or biometrics.",
+      "why": "A Full trigger applies: serious or hard-to-reverse harm, decisions about people (eligibility, pricing, hiring, access), or biometrics.",
+      "adds": "Full adds to Quick and Standard: map the people, suppliers and systems involved; group review and executive sign-off.",
+      "signs": "Group review and executive sign-off.",
+      "review": "Before go-live, at three months, then yearly.",
+      "signsShort": "group review and executive sign-off",
+      "reviewShort": "before go-live, at three months, then yearly"
+    }
+  },
+  "tiriti": {
+    "approach": "Every use of the compass starts with one question: are Māori, Māori data or Māori knowledge involved? The answer shapes everything after it, and Māori data sovereignty sits under every dimension.",
+    "review": "Reviewed by Potaua Biasiny-Tule on 1 December 2026. These changes are our response to his review; we are confirming them with him on 7 or 8 December, so they are not his sign-off. The te reo Māori wording still needs a language expert’s check.",
+    "triggerLead": "The Māori data trigger, asked first at every tier:",
+    "trigger": "‘Does this create, collect, buy, store, share or train on data or knowledge about or from Māori, and how will that data and knowledge be protected?’",
+    "triggerRule": "Answer involved, not involved or unclear; decision log field 4 records it. If involved or unclear, scrutiny rises sharply: the decision goes to Full, sign-off is held until the rights holders agree a route, and permission is sought at each later step, not once.",
+    "found": [
+      {
+        "label": "The front door",
+        "text": [
+          "Te Tiriti frames the whole compass rather than sitting in one segment of it. The Māori data trigger is the first gate in the triage, before the tier questions."
+        ]
+      },
+      {
+        "label": "The foundation",
+        "text": [
+          "Māori data sovereignty sits under every dimension. The outcome to prevent: decisions made without Māori, Māori data and knowledge left unprotected, and nothing returned to the people they come from."
+        ]
+      },
+      {
+        "label": "Relationships do the work",
+        "text": [
+          "Te Tiriti is the door to get in, not the building. The work happens through relationships with the iwi, hapū and whānau who hold the knowledge; Māori are rights holders, not stakeholders.",
+          "Before working with Māori data, Proxima should be able to answer: who are you, why are you doing this, and do your values align with ours?"
+        ]
+      }
+    ],
+    "articlesHeading": "Te Tiriti’s articles in the compass",
+    "articlesNote": "Wording to be checked against the text by a language expert before use.",
+    "articlesCols": [
+      "Article",
+      "What it protects",
+      "Where it shows up in the compass"
+    ],
+    "articles": [
+      [
+        "Article 1: kāwanatanga",
+        "The Crown’s right to govern",
+        "Governance: the limits of what an organisation can decide on its own"
+      ],
+      [
+        "Article 2: tino rangatiratanga over taonga",
+        "Māori authority over their lands, villages and treasured things, which we read as including data and knowledge",
+        "Privacy and Accountability: who controls Māori data, and who can take it back"
+      ],
+      [
+        "Article 3: ōritetanga",
+        "Equal rights and protections",
+        "Equity: monitoring outcomes for Māori"
+      ],
+      [
+        "The statement made at Waitangi, often called the fourth article",
+        "Freedom of belief, including ritenga Māori (Māori custom). Recorded by William Colenso on 6 February 1840; not part of the official text, and whether to call it an article is debated.",
+        "A spirituality question across every dimension, pointing to Te Whare Tapa Whā (Sir Mason Durie), where taha wairua is one of the four walls of wellbeing"
+      ]
+    ],
+    "dimsHeading": "A statement and a question for each dimension",
+    "dimsCols": [
+      "Dimension",
+      "Statement",
+      "Question"
+    ],
+    "dims": [
+      [
+        "People",
+        "Involve Māori in decisions that affect them, and in decisions that affect the broader landscape.",
+        "Who are the rights holders for this knowledge, and how are they involved before the decision rather than after it? Who is at the table, and who is missing?"
+      ],
+      [
+        "Purpose",
+        "The decision should serve Māori interests as well as the organisation’s.",
+        "Does this create value for Māori, or only take from them? Would keeping what we have avoid the risk?"
+      ],
+      [
+        "Planet",
+        "Consider future generations, not only today’s users.",
+        "What will this cost te taiao over its whole life, and who carries that cost in future generations?"
+      ],
+      [
+        "Privacy",
+        "Māori data sovereignty is about control and access, not only storage. The Waitangi Tribunal’s Wai 2522 report found offshore access to Māori data needs active protection.",
+        "Who controls this data, who could access it, including from overseas, and can Māori withdraw it?"
+      ],
+      [
+        "Equity",
+        "Outcomes for Māori are monitored.",
+        "Will outcomes for Māori be monitored, and who sees the results?"
+      ],
+      [
+        "Accountability",
+        "One identifiable person answers for Māori data.",
+        "Is there a named person responsible, a register of Māori data and a harm register?"
+      ],
+      [
+        "Governance",
+        "Decisions about Māori data are shared, not taken alone.",
+        "How is power shared with rights holders over decisions about their data?"
+      ],
+      [
+        "Spirituality, across every dimension",
+        "Some knowledge is tapu and some is noa; sovereignty and spirituality go together.",
+        "Is any of this knowledge tapu? Who on the team can tell the difference, and has whakapapa been shared before data?"
+      ]
+    ],
+    "maoriRed": {
+      "heading": "Red lines for Māori data",
+      "startLabel": "The starting point from the Te Tiriti review:",
+      "start": [
+        "Don’t use my data without me.",
+        "Don’t use it for harm.",
+        "Don’t commercialise it without talking to me."
+      ],
+      "proposedLabel": "Proposed further red lines, our response to the review (being confirmed):",
+      "proposed": [
+        "No use of knowledge identified as tapu.",
+        "No use that feeds disinformation or harm, including through AI tools.",
+        "No commercial use without agreed credit and compensation.",
+        "No use without a way for Māori to withdraw their data.",
+        "No generative AI tool built without free, prior and informed consent."
+      ]
+    },
+    "wrong": {
+      "heading": "When things go wrong with Māori data",
+      "intro": "The test case: the compass is used, Māori data is used, and then Māori groups ask where the data came from, where the permission was, how it was used, and whether they were credited or rewarded. The decision log has to be able to answer.",
+      "steps": [
+        [
+          "Complaint",
+          "anyone can raise it, and it is logged."
+        ],
+        [
+          "Pause",
+          "use of the data stops while it is looked at."
+        ],
+        [
+          "Investigation",
+          "carried out with the rights holders, not only by Proxima."
+        ],
+        [
+          "Escalation",
+          "to executive level and, for a major breach, to the client’s board."
+        ],
+        [
+          "Restitution",
+          "putting things right in a way the rights holders accept, not only meeting legal obligations."
+        ]
+      ],
+      "note": "Scaled from a minor lapse to a major breach. We found no published breach process for Māori data, so these five steps are our proposal in response to the review and are being confirmed."
+    },
+    "names": "Names are written as their owners publish them, with macrons; this site coins or adapts no te reo Māori names.",
+    "flow": {
+      "trigger": "Māori data trigger, asked first",
+      "heldLabel": "Involved or unclear",
+      "held": "Full tier: identify the knowledge and its rights holders, hold sign-off until they agree a route, and seek permission at each later step.",
+      "clearLabel": "Not involved",
+      "clear": "Recorded in decision log field 4; continue to the tier questions."
+    }
+  },
+  "compass": {
+    "standfirst": "Ten dimensions, each with one key question; the four cardinal points are the core dimensions, and the other six are sub-dimensions. Each will carry a definition, success criteria and key questions; People is drafted and the rest are in progress.",
+    "note": "The key questions are drafts; the final wording is still being drafted and will replace them.",
+    "theory": "The framework draws on the OECD AI Principles, New Zealand’s Public Service AI Framework and Australia’s AI Ethics Principles.",
+    "lens": "Te Tiriti o Waitangi is the front door to the compass, and Māori data sovereignty is the foundation under every dimension. Each dimension carries a Te Tiriti statement and question, set out in [the Te Tiriti section](tiriti.html#dimension-statements).",
+    "tableCols": [
+      "Code",
+      "Dimension",
+      "Draft key question",
+      "Definition, success criteria and key question"
+    ],
+    "coreLabel": "Core dimension",
+    "subLabel": "Sub-dimension",
+    "cardNote": "A reference card with all ten dimensions and their draft key questions. Download it as an SVG file to print or share.",
+    "download": "Download the compass card (SVG)"
+  },
+  "dimensions": [
+    {
+      "code": "P1",
+      "name": "People",
+      "question": "Who gains, and who carries the cost or risk, inside and outside the organisation?",
+      "status": "drafted",
+      "kind": "core",
+      "angle": 0
+    },
+    {
+      "code": "P2",
+      "name": "Purpose",
+      "question": "Why do we need it, and would keeping, repairing or reusing what we have be enough?",
+      "status": "in progress",
+      "kind": "core",
+      "angle": 90
+    },
+    {
+      "code": "P3",
+      "name": "Planet",
+      "question": "What will it cost the planet to make, run and retire?",
+      "status": "in progress",
+      "kind": "core",
+      "angle": 180
+    },
+    {
+      "code": "P4",
+      "name": "Privacy",
+      "question": "What data does it collect, where is it kept, and who can see it?",
+      "status": "in progress",
+      "kind": "core",
+      "angle": 270
+    },
+    {
+      "code": "EQ",
+      "name": "Equity",
+      "question": "Does it work fairly for everyone it affects?",
+      "status": "in progress",
+      "kind": "sub",
+      "angle": 0
+    },
+    {
+      "code": "AC",
+      "name": "Accountability",
+      "question": "Who owns the decision, and who can step in if it goes wrong?",
+      "status": "in progress",
+      "kind": "sub",
+      "angle": 60
+    },
+    {
+      "code": "SE",
+      "name": "Security",
+      "question": "What happens if it fails, is breached or is misused?",
+      "status": "in progress",
+      "kind": "sub",
+      "angle": 120
+    },
+    {
+      "code": "AX",
+      "name": "Accessibility",
+      "question": "Can everyone use it, including people with disabilities?",
+      "status": "in progress",
+      "kind": "sub",
+      "angle": 180
+    },
+    {
+      "code": "GO",
+      "name": "Governance",
+      "question": "Are the rules, roles and oversight for this technology clear?",
+      "status": "in progress",
+      "kind": "sub",
+      "angle": 240
+    },
+    {
+      "code": "TR",
+      "name": "Transparency",
+      "question": "Can we explain how it works, and why we chose it?",
+      "status": "in progress",
+      "kind": "sub",
+      "angle": 300
+    }
+  ],
+  "wider": [
+    "People",
+    "Suppliers",
+    "Data",
+    "Energy",
+    "Environment"
+  ],
+  "model": {
+    "concept": "Draft concept, 17 November 2026",
+    "standfirst": "A compass wheel with the technology decision at the centre, the dimensions around it, and a wider-system ring for people, suppliers, data, energy and environment. A quick triage step comes first and opens only the dimensions that apply, so beginners are not faced with everything at once.",
+    "patterns": "The model borrows design patterns from the Danish Design Center’s Digital Ethics Compass, the UK’s Model for Responsible Innovation and MIT’s Considered Design cards.",
+    "openQuestion": "The MIT cards are CC BY-NC-SA; whether Proxima can adapt non-commercial patterns in a commercial tool is for Proxima to decide. This site does not resolve it.",
+    "next": "Next for the group: two or three layout options and a walkthrough for a consultant. The wheel on this page is Layout A.",
+    "note": "In the final model the triage will also open only the dimensions that apply; which triggers open which dimensions is still being drafted, so here you open dimensions yourself.",
+    "centre": [
+      "The technology",
+      "decision"
+    ],
+    "centreSub": "Including option zero",
+    "startLabel": "Start: option zero",
+    "rings": [
+      {
+        "name": "Ring A: core dimensions",
+        "text": "People, Purpose, Planet and Privacy, the four cardinal points."
+      },
+      {
+        "name": "Ring B: sub-dimensions",
+        "text": "Equity, Accountability, Security, Accessibility, Governance and Transparency."
+      },
+      {
+        "name": "Ring C: the wider system",
+        "text": "People, suppliers, data, energy and environment: who and what sits around the decision."
+      }
+    ],
+    "viewHeading": "Show the wheel at a tier",
+    "viewIntro": "The triage sets the tier, and the tier sets how much of the wheel you work through.",
+    "views": [
+      [
+        "none",
+        "Before triage"
+      ],
+      [
+        "quick",
+        "Quick"
+      ],
+      [
+        "standard",
+        "Standard"
+      ],
+      [
+        "full",
+        "Full"
+      ]
+    ],
+    "captions": {
+      "none": "Before triage: everything at once.",
+      "quick": "Quick: ring A is filled. Mapping the wider system starts at Standard.",
+      "standard": "Standard: rings A and B are filled, and ring C is mapped (hatched). At Standard and Full, map the people, suppliers and systems involved.",
+      "full": "Full: all three rings are filled. At Standard and Full, map the people, suppliers and systems involved."
+    },
+    "fillsHeading": "Rings filled at each tier",
+    "fillsCols": [
+      "Tier",
+      "Ring A",
+      "Ring B",
+      "Ring C"
+    ],
+    "fills": [
+      [
+        "Quick",
+        "Filled",
+        "Not yet",
+        "Not yet"
+      ],
+      [
+        "Standard",
+        "Filled",
+        "Filled",
+        "Mapped"
+      ],
+      [
+        "Full",
+        "Filled",
+        "Filled",
+        "Filled"
+      ]
+    ],
+    "walk": {
+      "heading": "Walk through as a consultant",
+      "intro": "Five stops for walking a client through the model.",
+      "stops": [
+        {
+          "label": "The centre",
+          "text": "Start with the decision, including option zero."
+        },
+        {
+          "label": "The triage",
+          "text": "First the Māori data trigger; then two questions set the tier."
+        },
+        {
+          "label": "The rings",
+          "text": "Open the dimensions that apply and ask their questions."
+        },
+        {
+          "label": "The wider ring",
+          "text": "At Standard and Full, map the people, suppliers and systems involved."
+        },
+        {
+          "label": "The outcome",
+          "text": "Decide Go, Go with conditions, Not now or No, and record it."
+        }
+      ],
+      "prev": "Previous stop",
+      "next": "Next stop",
+      "start": "Start the walk-through",
+      "end": "End the walk-through"
+    },
+    "triageLink": "Take a bearing on the home page"
+  },
+  "playbook": {
+    "standfirst": "The playbook turns any decision to buy, trial, renew or change digital technology into five steps. The tier sets how deep each step goes, and every decision leaves one record.",
+    "start": "Start: any decision to buy, trial, renew or change digital technology. Always include option zero: keep, repair, reuse or do nothing.",
+    "rules": "Unsure means go up a tier. Checks build up: Standard adds to Quick, and Full adds to both. Clients can ask for a higher tier.",
+    "maoriLine": "The Māori data trigger comes first at every tier. Involved or unclear sends the decision to Full and holds sign-off (see [Te Tiriti o Waitangi](tiriti.html#maori-data-trigger)).",
+    "tiersHeading": "Three tiers",
+    "tiersCols": [
+      "Tier",
+      "When it applies",
+      "Checks build up"
+    ],
+    "stepsHeading": "Five steps",
+    "steps": [
+      {
+        "name": "Identify",
+        "text": "What the decision is and why, who or what could be affected, and option zero. At Standard and Full, map the people, suppliers and systems involved."
+      },
+      {
+        "name": "Evaluate",
+        "text": "Benefits, harms and costs. Run the checklist for your tier, ask the vendor questions, choose the SDG target the decision touches and record a baseline."
+      },
+      {
+        "name": "Prioritise",
+        "text": "Pick the impacts that matter most, then act on, influence or monitor each."
+      },
+      {
+        "name": "Respond",
+        "text": "Check the red lines, then decide Go, Go with conditions, Not now or No, and get sign-off."
+      },
+      {
+        "name": "Review",
+        "text": "Name who follows up, what they measure and when. Compare with the baseline and check for costs shifted elsewhere. Review triggers: an incident, the end of security support, a change of vendor or terms."
+      }
+    ],
+    "panelLabel": "In the worked example (Standard)",
+    "panelIntro": "A 30-person Auckland firm, a video-call app that records meetings and writes AI summaries.",
+    "panels": {
+      "Identify": "Client conversations are personal information, so it is Standard and a privacy impact assessment comes first.",
+      "Evaluate": "Video-call apps are a ‘No excuse’ row in the Proxima Way, so the vendor is asked about staff hours and wellbeing; the RBA Code’s 60-hour cap is a minimum, not best practice (confirmed by Proxima, 18 November 2026).",
+      "Respond": "Go with conditions: the privacy impact assessment; written confirmation on training, storage and retention; the vendor’s answer on staff hours; an accessibility report. If any cannot be met, it becomes Not now.",
+      "Review": "Six months after go-live, or at the first trigger. Also a notice in every meeting invite plus an opt-out, and a check that transcripts are accurate for everyone who speaks."
+    },
+    "laneCells": {
+      "quick": {
+        "Evaluate": "checklist for your tier",
+        "Respond": "owner self-certifies",
+        "Review": "first trigger, plus a quarterly sample"
+      },
+      "standard": {
+        "Identify": "map the people, suppliers and systems involved",
+        "Evaluate": "checklist for your tier",
+        "Respond": "responsible-tech owner signs",
+        "Review": "six months or the first trigger"
+      },
+      "full": {
+        "Identify": "map the people, suppliers and systems involved",
+        "Evaluate": "checklist for your tier",
+        "Respond": "group review and executive sign-off",
+        "Review": "before go-live, three months, then yearly"
+      }
+    },
+    "baseCell": "Base step",
+    "everyTier": "Every tier:",
+    "gates": [
+      "PIA before personal information goes into an AI tool",
+      "vendor says where data is stored, how it is used, how we exit",
+      "every Proxima Way ‘No excuse’ row met"
+    ],
+    "gateCheck": "Check the red lines first",
+    "gateStop": "If any red line is hit: stop.",
+    "gateDecide": "Then decide",
+    "outcomes": [
+      "Go",
+      "Go with conditions",
+      "Not now",
+      "No"
+    ],
+    "vendorHeading": "Vendor and procurement questions",
+    "vendorIntro": "Five areas, asked at Evaluate: four for every decision, and a fifth on Māori data whenever the Māori data trigger is involved or unclear. Answer each question Yes, No, Unsure or N/A.",
+    "vendorFormIntro": "The four main areas are also in a Microsoft Form that a vendor can fill in.",
+    "vendorFormLink": "Answer the questions in the Microsoft Form",
+    "vendorPrivacy": "Your answers stay on this page; nothing is stored or sent anywhere.",
+    "vendorAnswers": [
+      "Yes",
+      "No",
+      "Unsure",
+      "N/A"
+    ],
+    "vendorFootnote": "Each Unsure becomes a task with an owner and a date. The small tags (Data, Energy, Environment, Suppliers, People) are the team’s draft tagging to the wheel’s wider ring.",
+    "tagsLabel": "Wider ring:",
+    "taskOwner": "Task owner (role title)",
+    "taskDate": "Due date",
+    "taskIntro": "Unsure becomes a task:",
+    "followHeading": "Follow-up tasks from Unsure answers",
+    "followEmpty": "No Unsure answers yet. Each Unsure answer adds a task here.",
+    "csvAnswers": "Download your answers (CSV)",
+    "csvBlank": "Download the blank questions (CSV)",
+    "printChecklist": "Print the vendor checklist",
+    "toolNote": "A working version of the playbook, a step-by-step tool that fills the decision log as you go, is being prototyped by the team (draft, in progress).",
+    "toolLink": "Open the working playbook prototype",
+    "logHeading": "Decision record",
+    "logIntro": "One record per decision. The five steps fill in its twelve fields as you go.",
+    "logFields": [
+      {
+        "n": 1,
+        "label": "number, date and status"
+      },
+      {
+        "n": 2,
+        "label": "the decision and its context"
+      },
+      {
+        "n": 3,
+        "label": "owner and who signs"
+      },
+      {
+        "n": 4,
+        "label": "the Māori data trigger: the answer, the rights holders, the permission given at each step, and how credit and compensation are handled",
+        "chip": true
+      },
+      {
+        "n": 5,
+        "label": "tier"
+      },
+      {
+        "n": 6,
+        "label": "options"
+      },
+      {
+        "n": 7,
+        "label": "evidence, with links to the checklist and vendor answers"
+      },
+      {
+        "n": 8,
+        "label": "outcome and reasons"
+      },
+      {
+        "n": 9,
+        "label": "Future-Fit goal and SDG target",
+        "note": "Which Future-Fit goals to use is an open question for Proxima."
+      },
+      {
+        "n": 10,
+        "label": "impact and monitoring"
+      },
+      {
+        "n": 11,
+        "label": "next steps and review date"
+      },
+      {
+        "n": 12,
+        "label": "dissent and what we learned"
+      }
+    ],
+    "logRules": [
+      "A reversed decision is marked superseded, never deleted.",
+      "Keep personal and Māori data out of the log.",
+      "Use role titles, not names."
+    ],
+    "stamp": "Superseded",
+    "stampCaption": "Reversed? Stamped superseded, kept on file.",
+    "exampleHeading": "The worked example as a record",
+    "exampleMissing": "Not filled in the draft example",
+    "formHeading": "Fill in a record",
+    "formIntro": "Saved in this browser only. Nothing is sent anywhere. Keep personal and Māori data out of the record, and use role titles, not names.",
+    "formSaved": "Saved in this browser only, {time}.",
+    "formBlocked": "Not saved: your browser blocked storage. The record works for this visit only.",
+    "formEmpty": "No record yet. Fill in the first field after you take a bearing.",
+    "formCopy": "Copy record as text",
+    "formCopied": "Record copied",
+    "formPrint": "Print record",
+    "formClear": "Clear record",
+    "formCleared": "Record cleared.",
+    "formUndo": "Undo clear",
+    "formRestored": "Record restored.",
+    "signoffHeading": "Sign-off and review by tier",
+    "signoffCols": [
+      "Tier",
+      "Who signs",
+      "When to review"
+    ],
+    "redHeading": "Red lines (stop)",
+    "redLines": [
+      "Personal information goes into an AI tool before a privacy impact assessment.",
+      "A vendor won’t say where data is stored, how it’s used or how we’d exit.",
+      "A Proxima Way ‘No excuse’ row isn’t met."
+    ],
+    "candHeading": "Candidates for Proxima to decide",
+    "candidates": [
+      "A person checks AI-assisted reports before decision-makers see them.",
+      "Biometrics need a documented proportionality assessment first, in line with the Office of the Privacy Commissioner’s Biometric Processing Privacy Code 2025."
+    ],
+    "candNote": "Each candidate is for Proxima to decide; neither is in the playbook yet.",
+    "maoriRedPointer": "Red lines for Māori data: three from the Te Tiriti review and five proposed in response. They are set out on [the Te Tiriti page](tiriti.html#maori-red-lines)."
+  },
+  "examples": {
+    "standfirst": "The same layout for every tier: a decision, its outcome, the conditions, and the review cadence. Depth is the only thing that changes.",
+    "items": [
+      {
+        "id": "ex-quick",
+        "tier": "quick",
+        "kicker": "From the draft decision log",
+        "decision": "A request for new laptops.",
+        "outcome": "Three batteries replaced, no new laptops.",
+        "body": "It follows the Proxima Way’s guidance not to upgrade a model that still works, and is logged against SDG target 12.5.",
+        "conditions": [],
+        "also": [],
+        "review": "At the first trigger, plus a quarterly sample.",
+        "illustrative": false,
+        "record": {
+          "2": "a request for new laptops",
+          "3": "decision owner, self-certifies (role title)",
+          "5": "Quick",
+          "6": "new laptops; option zero: repair, replacing three batteries",
+          "8": "three batteries replaced, no new laptops; the Proxima Way advises against upgrading a model that still works",
+          "9": "SDG target 12.5 (Future-Fit goal: open question for Proxima)",
+          "11": "review at the first trigger, plus a quarterly sample"
+        },
+        "sdgTarget": "12.5"
+      },
+      {
+        "id": "ex-standard",
+        "tier": "standard",
+        "kicker": "The playbook’s worked example",
+        "decision": "A 30-person Auckland firm wants a video-call app that records meetings and writes AI summaries.",
+        "outcome": "Go with conditions.",
+        "body": "Client conversations are personal information, so it is Standard and a privacy impact assessment comes first. Video-call apps are a ‘No excuse’ row in the Proxima Way, so the vendor is asked about staff hours and wellbeing; the RBA Code’s 60-hour cap is a minimum, not best practice (confirmed by Proxima, 18 November 2026).",
+        "conditionsHeading": "Conditions",
+        "conditions": [
+          "the privacy impact assessment",
+          "written confirmation on training, storage and retention",
+          "the vendor’s answer on staff hours",
+          "an accessibility report"
+        ],
+        "conditionsNote": "If any cannot be met, it becomes Not now.",
+        "alsoHeading": "Also",
+        "also": [
+          "a notice in every meeting invite plus an opt-out",
+          "a check that transcripts are accurate for everyone who speaks"
+        ],
+        "review": "Six months after go-live, or at the first trigger.",
+        "illustrative": false,
+        "record": {
+          "2": "a 30-person Auckland firm wants a video-call app that records meetings and writes AI summaries",
+          "3": "responsible-tech owner signs (role title)",
+          "5": "Standard",
+          "6": "the video-call app with conditions; option zero",
+          "8": "Go with conditions: PIA; written confirmation on training, storage and retention; staff hours answer; accessibility report",
+          "9": "Not set yet: which Future-Fit goals to use is an open question for Proxima.",
+          "11": "six months after go-live, or at the first trigger"
+        },
+        "sdgTarget": null
+      },
+      {
+        "id": "ex-full",
+        "tier": "full",
+        "kicker": "Illustrative: not in the playbook",
+        "decision": "AI screening of job applications.",
+        "outcome": "Illustrative: Full-tier controls.",
+        "body": "Decisions about people mean Full, as would biometrics, for example facial recognition for building access. Group review and executive sign-off; a documented proportionality assessment; affected people can ask for a human review; a named reviewer can intervene; serious failure and misuse scenarios are tested.",
+        "conditions": [],
+        "also": [],
+        "review": "Before go-live, at three months, then yearly.",
+        "illustrative": true,
+        "footnote": "Not yet written in the playbook; shown to illustrate the Full tier.",
+        "record": {
+          "2": "AI screening of job applications (illustrative)",
+          "3": "group review and executive sign-off (role titles)",
+          "5": "Full",
+          "6": "Not set yet: an open question for Proxima.",
+          "8": "Not set yet: an open question for Proxima.",
+          "9": "Not set yet: which Future-Fit goals to use is an open question for Proxima.",
+          "11": "before go-live, at three months, then yearly"
+        },
+        "sdgTarget": null
+      }
+    ],
+    "recordSummary": "Show as a decision-log record",
+    "recordNote": "Record view: team wording from the draft log’s facts.",
+    "takeThis": "Take this bearing",
+    "outcome": "Outcome",
+    "review": "Review",
+    "sdgTarget": "SDG target",
+    "matrixHeading": "Three decisions compared",
+    "matrixRows": [
+      "Decision",
+      "Trigger",
+      "Tier",
+      "First action",
+      "Outcome",
+      "Sign-off",
+      "Review",
+      "SDG target"
+    ],
+    "matrixCells": {
+      "quick": [
+        "A request for new laptops",
+        "no Standard or Full trigger",
+        "Quick",
+        null,
+        "three batteries replaced, no new laptops",
+        "decision owner self-certifies",
+        "at the first trigger, plus a quarterly sample",
+        "12.5"
+      ],
+      "standard": [
+        "A 30-person Auckland firm wants a video-call app that records meetings and writes AI summaries",
+        "personal information",
+        "Standard",
+        "privacy impact assessment",
+        "Go with conditions",
+        "responsible-tech owner signs",
+        "six months after go-live, or at the first trigger",
+        "chosen at Evaluate: not in the draft"
+      ],
+      "full": [
+        "AI screening of job applications (illustrative)",
+        "decisions about people",
+        "Full",
+        "documented proportionality assessment",
+        null,
+        "group review and executive sign-off",
+        "before go-live, at three months, then yearly",
+        null
+      ]
+    },
+    "notInDraft": "not in the draft"
+  },
+  "caseStudy": {
+    "heading": "Case study: Deloitte and DEWR, 2025",
+    "intro": "Proxima asked for a real case study. This one is a real event, as reported by news media in 2025; the analysis is the team’s.",
+    "happenedHeading": "What happened",
+    "happenedNote": "As reported by news media in 2025.",
+    "happened": [
+      "In 2025 Deloitte Australia delivered a report to the Department of Employment and Workplace Relations (DEWR).",
+      "The report contained made-up references and an invented court quote; generative AI had been used.",
+      "Deloitte refunded part of its fee."
+    ],
+    "caughtHeading": "Where the compass would have caught it",
+    "caughtNote": "Team analysis.",
+    "caught": [
+      {
+        "label": "At Evaluate: a vendor question",
+        "text": "The ‘AI and human oversight’ vendor questions: will you use AI on our work, and how is the output checked?",
+        "status": "Already in the draft playbook."
+      },
+      {
+        "label": "At Respond: a candidate red line",
+        "text": "A person checks AI-assisted reports before decision-makers see them.",
+        "status": "The red line is a candidate for Proxima to decide; it is not yet in the playbook."
+      }
+    ],
+    "closing": "Had the job been run through the compass and playbook, these two questions would have caught it."
+  },
+  "sdg": {
+    "standfirst": "The compass works towards two Sustainable Development Goals. This page shows the targets and indicators a decision touches, where the playbook touches them, and what a client could measure.",
+    "opening": "The goal labels on this site are plain text written by the team; no UN icons are used, and this site is not affiliated with the United Nations. Targets and indicators are from UN DESA (sdgs.un.org/goals), whose targets run to 2030.",
+    "goals": [
+      {
+        "n": "12",
+        "name": "Responsible consumption and production"
+      },
+      {
+        "n": "9",
+        "name": "Industry, innovation and infrastructure"
+      }
+    ],
+    "cols": [
+      "Target",
+      "Indicator",
+      "Where the playbook touches it",
+      "Proposed measure"
+    ],
+    "rows": [
+      {
+        "target": "12.2",
+        "text": "sustainable management and efficient use of natural resources",
+        "indicator": "indicator 12.2.1, material footprint",
+        "link": "option zero",
+        "measure": "average device service life",
+        "goal": "g12",
+        "linkTo": "playbook.html#five-steps",
+        "linkLabel": "see the Identify step"
+      },
+      {
+        "target": "12.5",
+        "text": "substantially reduce waste generation through prevention, reduction, recycling and reuse",
+        "indicator": "indicator 12.5.1, national recycling rate",
+        "link": "the device, repair and e-waste questions; take-back and data erasure",
+        "measure": "purchases avoided through option zero; share of retired devices reused rather than recycled",
+        "goal": "g12",
+        "linkTo": "playbook.html#vendor-energy",
+        "linkLabel": "see the questions"
+      },
+      {
+        "target": "12.6",
+        "text": "encourage companies to adopt sustainable practices and integrate sustainability information into their reporting",
+        "indicator": "indicator 12.6.1, number of companies publishing sustainability reports",
+        "link": "at the Full tier, suppliers are asked to report emissions and sustainability data",
+        "measure": "share of suppliers disclosing emissions",
+        "goal": "g12",
+        "linkTo": "playbook.html#vendor-questions",
+        "linkLabel": "see the questions"
+      },
+      {
+        "target": "12.7",
+        "text": "promote sustainable public procurement practices",
+        "indicator": "indicator 12.7.1, degree of sustainable public procurement policies and action plans",
+        "link": "the vendor questions become tender criteria",
+        "measure": null,
+        "goal": "g12",
+        "linkTo": "playbook.html#vendor-questions",
+        "linkLabel": "see the questions"
+      },
+      {
+        "target": "9.4",
+        "text": "upgrade infrastructure and retrofit industries for sustainability, resource-use efficiency and clean technologies",
+        "indicator": "indicator 9.4.1, CO2 emissions per unit of value added",
+        "link": "the energy, carbon and cloud questions (emissions per user; location-based cloud figures)",
+        "measure": "carbon per unit of work, following the Software Carbon Intensity specification",
+        "goal": "g9",
+        "linkTo": "playbook.html#vendor-energy",
+        "linkLabel": "see the questions"
+      }
+    ],
+    "measureMissing": "Not yet drafted",
+    "fallingBehindHeading": "Where the targets are falling behind",
+    "ewaste": {
+      "total": "62 million tonnes (62 Mt) of e-waste generated worldwide in 2022.",
+      "pct": 22.3,
+      "label": "22.3% documented as formally collected and recycled",
+      "rest": "the rest, 77.7%, not documented as formally collected and recycled"
+    },
+    "footprint": [
+      {
+        "device": "MacBook Air",
+        "pct": 71
+      },
+      {
+        "device": "Surface laptop",
+        "pct": 78
+      }
+    ],
+    "footprintAxis": "Production share of lifecycle emissions, as published by the manufacturers",
+    "analysisLabel": "Team analysis",
+    "analysisNote": "Manufacturing dominates a device’s footprint, so option zero and a longer service life act where the footprint is.",
+    "contextHeading": "Where to look next",
+    "pointer": "The UN SDG Report 2026 and Our World in Data’s SDG tracker report on goals that are falling behind; this site points to them without quoting their figures.",
+    "iso": "ISO links its AI management system standard, ISO/IEC 42001:2023, to SDGs 9 and 12.",
+    "futureFit": "Decision log field 9 links each decision to a Future-Fit Business Benchmark goal and an SDG target; which Future-Fit goals to use is a question for Proxima."
+  },
+  "next": {
+    "standfirst": "A compass is only useful if you keep taking bearings. This page sets out where the project stands, what is still being drafted, and what Proxima is asked to decide.",
+    "timelineHeading": "Where the project stands",
+    "timeline": [
+      {
+        "date": "13 November 2026",
+        "iso": "2026-11-13",
+        "text": "Proxima’s brief."
+      },
+      {
+        "date": "17 November 2026",
+        "iso": "2026-11-17",
+        "text": "The Visual Compass Model concept."
+      },
+      {
+        "date": "18 November 2026",
+        "iso": "2026-11-18",
+        "text": "Proxima confirms the RBA 60-hour cap is a minimum, not best practice."
+      },
+      {
+        "date": "26 November 2026",
+        "iso": "2026-11-26",
+        "text": "Mid-project review; agreed that the written piece will be an interactive website. This site is that written piece, in draft."
+      },
+      {
+        "date": "1 December 2026",
+        "iso": "2026-12-01",
+        "text": "Te Tiriti review with Potaua Biasiny-Tule."
+      },
+      {
+        "date": "6 December 2026",
+        "iso": "2026-12-06",
+        "text": "This draft of the website, with the changes from the Te Tiriti review."
+      },
+      {
+        "date": "Thursday 10 December 2026",
+        "iso": "2026-12-10",
+        "text": "Final presentation, 8pm NZDT."
+      },
+      {
+        "date": "Tuesday 15 December 2026",
+        "iso": "2026-12-15",
+        "text": "Written piece due."
+      }
+    ],
+    "horizon": [
+      {
+        "label": "After a Quick decision",
+        "text": "review at the first trigger, plus a quarterly sample"
+      },
+      {
+        "label": "After a Standard decision",
+        "text": "review six months after go-live, or at the first trigger"
+      },
+      {
+        "label": "After a Full decision",
+        "text": "review before go-live, at three months, then yearly"
+      },
+      {
+        "label": "2030",
+        "text": "the SDG target horizon (UN DESA)"
+      }
+    ],
+    "inProgressHeading": "In progress",
+    "inProgress": [
+      "Definitions, success criteria and key questions for the remaining dimensions (People drafted).",
+      "Two or three layout options and a walkthrough for a consultant.",
+      "The Full-tier worked example.",
+      "The Te Tiriti changes go back to Potaua Biasiny-Tule on 7 or 8 December, after his review on 1 December.",
+      "A te reo Māori language expert to check the article wording and terms."
+    ],
+    "forProximaHeading": "For Proxima to decide",
+    "forProxima": [
+      "Which Future-Fit goals the decision log uses.",
+      "Whether non-commercial design patterns (the MIT cards are CC BY-NC-SA) can be adapted in a commercial tool.",
+      "The two candidate red lines."
+    ],
+    "livingHeading": "The living tool",
+    "living": [
+      "Review by tier: Quick at the first trigger plus a quarterly sample; Standard at six months or the first trigger; Full before go-live, at three months, then yearly.",
+      "Review triggers: an incident, the end of security support, a change of vendor or terms.",
+      "The decision log as the client’s memory: one record per decision; superseded, never deleted; role titles, not names.",
+      "The SDG targets run to 2030 (UN DESA, sdgs.un.org), so the measures on the SDGs page are what a client can start recording now, giving a baseline at the first review."
+    ]
+  },
+  "sources": {
+    "perSection": {
+      "summary": "Proxima Consulting, The Proxima Way procurement hotspot guide; Future17 Team 20 drafts.",
+      "why": "Proxima Consulting, The Proxima Way procurement hotspot guide; Proxima Consulting (proxima.global); partner brief and meeting of 13 November 2026 (team notes). Drawing: team.",
+      "bearing": "Future17 Team 20, playbook draft (tiers, triggers and red lines); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes).",
+      "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Article wording to be checked by a language expert.",
+      "compass": "OECD AI Principles; New Zealand Public Service AI Framework; Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); reviewed by Potaua Biasiny-Tule, 1 December 2026. Drawing: team; the key questions are the team’s draft.",
+      "model": "Danish Design Center, The Digital Ethics Compass; UK Centre for Data Ethics and Innovation, Model for Responsible Innovation; MIT OpenCourseWare, Considered Design cards (CC BY-NC-SA); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; reviewed by Potaua Biasiny-Tule, 1 December 2026. Drawing: team, from the 17 November concept.",
+      "playbook": "Proxima Consulting, The Proxima Way procurement hotspot guide; Responsible Business Alliance, Code of Conduct; W3C, WCAG 2.2; Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025; Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
+      "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance, Code of Conduct; Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025 (the proportionality assessment in the illustrative Full example); W3C, WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); the Full example is the team’s illustration, not yet in the playbook.",
+      "caseStudy": "News reports on Deloitte and DEWR (2025); Future17 Team 20, playbook draft (vendor questions; candidate red lines); analysis: team.",
+      "sdgs": "UN DESA, SDG targets and indicators (sdgs.un.org); Global E-waste Monitor 2024 (ITU and UNITAR); Apple and Microsoft product environmental reports; ISO/IEC 42001:2023; Future-Fit Business Benchmark; Green Software Foundation, Software Carbon Intensity specification; pointers only: UN SDG Report 2026; Our World in Data SDG tracker. Measures proposed by the team.",
+      "next": "UN DESA, SDG targets and indicators (sdgs.un.org) for the 2030 horizon; Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025; MIT OpenCourseWare, Considered Design cards (CC BY-NC-SA); Future-Fit Business Benchmark; project schedule and partner feedback of 18 November 2026 (team notes); mid-project review, 26 November 2026 (team notes)."
+    },
+    "groups": [
+      {
+        "heading": "Partner",
+        "items": [
+          "Proxima Consulting, The Proxima Way procurement hotspot guide",
+          "Proxima Consulting (proxima.global)"
+        ]
+      },
+      {
+        "heading": "Principles and frameworks",
+        "items": [
+          "OECD AI Principles",
+          "New Zealand Public Service AI Framework",
+          "Australia’s AI Ethics Principles"
+        ]
+      },
+      {
+        "heading": "Design patterns",
+        "items": [
+          "Danish Design Center, The Digital Ethics Compass",
+          "UK Centre for Data Ethics and Innovation, Model for Responsible Innovation",
+          "MIT OpenCourseWare, Considered Design cards (CC BY-NC-SA)"
+        ]
+      },
+      {
+        "heading": "Standards and codes",
+        "items": [
+          "Responsible Business Alliance, Code of Conduct",
+          "Office of the Privacy Commissioner, Biometric Processing Privacy Code 2025",
+          "ISO/IEC 42001:2023",
+          "W3C, WCAG 2.2",
+          "Green Software Foundation, Software Carbon Intensity specification",
+          "Future-Fit Business Benchmark"
+        ]
+      },
+      {
+        "heading": "SDG data",
+        "items": [
+          "UN DESA, SDG targets and indicators (sdgs.un.org)",
+          "Global E-waste Monitor 2024 (ITU and UNITAR)",
+          "Apple and Microsoft product environmental reports",
+          "Pointers only: UN SDG Report 2026; Our World in Data SDG tracker"
+        ]
+      },
+      {
+        "heading": "Te Tiriti and Māori data",
+        "items": [
+          "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty",
+          "Te Kāhui Raraunga (2023), Māori Data Governance Model",
+          "Te Kāhui Raraunga (2025), Māori AI Governance Framework (CC BY-NC 4.0)",
+          "Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262)",
+          "Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522)",
+          "He Whakaputanga o te Rangatiratanga o Nu Tireni (1835)",
+          "United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31",
+          "Durie, Te Whare Tapa Whā (1982)",
+          "Data.govt.nz, Māori data and AI: guidance for business",
+          "Review with Potaua Biasiny-Tule, 1 December 2026 (team notes)"
+        ]
+      },
+      {
+        "heading": "Case study",
+        "items": [
+          "News reports on Deloitte and DEWR (2025)"
+        ]
+      }
+    ],
+    "notListed": "Stats NZ’s Algorithm Charter for Aotearoa New Zealand (2020) is not listed: nothing on this site draws on it.",
+    "ackHeading": "Acknowledgements",
+    "acknowledgements": "Thank you to Potaua Biasiny-Tule for reviewing the Te Tiriti content on 1 December 2026. The changes on this site are the team’s response to his review. They are being confirmed with him on 7 or 8 December 2026, so they are not his sign-off or endorsement. The te reo Māori wording still needs a language expert’s check.",
+    "colophonHeading": "Colophon",
+    "colophon": [
+      "Prepared by Future17 Team 20 (University of Auckland, Duke Kunshan University and universities in Saudi Arabia) for Proxima Consulting, Auckland, Aotearoa New Zealand, as part of the QS Future17 SDG Challenge.",
+      "Partner contact: Saskia Verraes, Proxima Consulting. Academic mentor: Prof Claudia Nisa, Duke Kunshan University.",
+      "Draft for discussion, 6 December 2026. Nothing here has been approved by Proxima Consulting, QS or the project’s mentors. Final presentation Thursday 10 December 2026, 8pm NZDT; written piece due Tuesday 15 December 2026.",
+      "Not affiliated with the United Nations; the SDG labels are plain text written by the team and no UN icons are used. No Proxima logo is used.",
+      "Built as a static website with no tracking, no cookies and no third-party requests. Fonts are the ones already on your device."
+    ]
+  },
+  "report": {
+    "title": "Responsible Technology Compass: the full report",
+    "intro": "The whole written piece on one page, in ten numbered sections, ready to print on A4. The interactive tools are on the other pages of the site; here they are printed as their rules and static content.",
+    "printButton": "Print report",
+    "contentsHeading": "Contents",
+    "routesHeading": "Three ways to read this",
+    "routes": [
+      {
+        "label": "10 seconds",
+        "text": "the title and section 01."
+      },
+      {
+        "label": "1 minute",
+        "text": "section 01, then take a bearing on the home page."
+      },
+      {
+        "label": "10 minutes",
+        "text": "sections 02 to 10 in order, then print it."
+      }
+    ],
+    "routesGuide": "Preparing for a client meeting? Start at 05 and 06. New to this? Start at 02 and 07.",
+    "toolNotes": {
+      "bearing": "On the website, the home page has the “Take a bearing” tool, which applies these rules to your answers and prints the result.",
+      "wheel": "On the website, the model page shows the wheel at each tier and steps through the walk-through.",
+      "vendor": "On the website, the playbook page lets you answer these questions, turns each Unsure into a task and downloads your answers as a CSV file.",
+      "log": "On the website, the playbook page has a fillable record that is saved in your browser only."
+    }
+  },
+  "figures": {
+    "instrument": {
+      "title": "One instrument, three parts",
+      "caption": "Three deliverables, one instrument: the framework is the reference card, the model is the wheel, the playbook is the procedure and its record.",
+      "source": "Drawing: team."
+    },
+    "method": {
+      "title": "The method on one line",
+      "caption": "The compass asks, the wheel shows how deep to go, the playbook decides and records, and the review brings you back.",
+      "source": "Drawing: team, from the playbook draft."
+    },
+    "north": {
+      "title": "North is option zero",
+      "caption": "Keep, repair, reuse or do nothing: the first option in every decision.",
+      "source": "Drawing: team, from The Proxima Way."
+    },
+    "gains": {
+      "title": "Who gains, who carries the cost",
+      "caption": "Systems thinking as Proxima asked for it: who gains, who carries the cost or risk, and what is shifted elsewhere.",
+      "source": "Drawing: team, from Proxima’s brief of 13 November 2026."
+    },
+    "trigger": {
+      "title": "The Māori data trigger, asked first at every tier",
+      "caption": "Involved or unclear goes to Full and holds sign-off; not involved continues to the tier questions.",
+      "source": "Playbook draft; Te Mana Raraunga (2018); Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes)."
+    },
+    "card": {
+      "title": "The compass card",
+      "caption": "A reference card: all ten dimensions at once, one key question at a time.",
+      "source": "Drawing: team; questions are the team’s draft; the framework draws on the OECD AI Principles, New Zealand’s Public Service AI Framework and Australia’s AI Ethics Principles."
+    },
+    "wheel": {
+      "title": "The wheel, before and after a bearing",
+      "caption": "The wheel before triage, and the rings filled at each tier.",
+      "source": "Drawing: team, from the 17 November concept; patterns borrowed from the Danish Design Center, the UK Centre for Data Ethics and Innovation and MIT OpenCourseWare (CC BY-NC-SA)."
+    },
+    "track": {
+      "title": "The track: five steps, three lanes",
+      "caption": "What each tier adds at each step, only where the draft says so; checks build up.",
+      "source": "Drawing: team, from the playbook draft; The Proxima Way (‘No excuse’ rows as red lines)."
+    },
+    "gate": {
+      "title": "The decision gate",
+      "caption": "Respond: the red lines are checked before any of the four outcomes.",
+      "source": "Drawing: team, from the playbook draft."
+    },
+    "record": {
+      "title": "The decision record, twelve fields",
+      "caption": "Twelve fields the five steps fill in as you go.",
+      "source": "Drawing: team, from the playbook draft; Future-Fit Business Benchmark for field 9."
+    },
+    "compare": {
+      "title": "Three decisions compared",
+      "caption": "Side by side: where the draft is explicit and where it is still empty.",
+      "source": "Draft decision log; playbook draft; the Full column is the team’s illustration."
+    },
+    "caught": {
+      "title": "Where the compass would have caught it",
+      "caption": "Two catch points: a vendor question already in the draft playbook, and a candidate red line for Proxima to decide.",
+      "source": "News reports on Deloitte and DEWR (2025); analysis: team."
+    },
+    "ledger": {
+      "title": "From target to measure",
+      "caption": "Goal, target, indicator, where the playbook touches it, and what a client could report.",
+      "source": "UN DESA, SDG targets and indicators (sdgs.un.org); measures proposed by the team; Green Software Foundation, Software Carbon Intensity specification."
+    },
+    "ewaste": {
+      "title": "E-waste, 2022",
+      "caption": "Only 22.3% documented as formally collected and recycled.",
+      "source": "Global E-waste Monitor 2024 (ITU and UNITAR)."
+    },
+    "footprint": {
+      "title": "Where a laptop’s footprint sits",
+      "caption": "Production is about 71% and about 78% of two laptops’ lifecycle emissions.",
+      "source": "Apple and Microsoft product environmental reports."
+    },
+    "horizon": {
+      "title": "From draft to the SDG horizon",
+      "caption": "Project dates, then the review cadences the playbook already contains.",
+      "source": "Drawing: team; project schedule; UN DESA, sdgs.un.org for the 2030 horizon."
+    }
+  },
+  "csv": {
+    "cols": [
+      "Area",
+      "Question",
+      "Answer",
+      "Task owner (role title)",
+      "Task due date"
+    ],
+    "blankCols": [
+      "Area",
+      "Question",
+      "Answer options",
+      "Note"
+    ],
+    "options": "Yes / No / Unsure / N/A",
+    "note": "each Unsure becomes a task with an owner and a date",
+    "file": "vendor-questions-draft.csv",
+    "answersFile": "vendor-answers-draft.csv"
+  },
+  "svgFiles": {
+    "card": "compass-card-draft.svg"
+  },
+  "kickers": {
+    "index.html": "Future17 Team 20 for Proxima Consulting · Draft",
+    "tiriti.html": "Foundation for all three deliverables",
+    "compass.html": "Deliverable 1 · Draft",
+    "model.html": "Deliverable 2 · Draft concept",
+    "playbook.html": "Deliverable 3 · Draft",
+    "examples.html": "Worked examples · Draft",
+    "sdgs.html": "Impact · Draft",
+    "next.html": "Next steps · Draft",
+    "sources.html": "Sources · Draft",
+    "report.html": "Full report · Draft for discussion"
+  },
+  "strips": {
+    "labels": [
+      "What this is",
+      "Who uses it",
+      "How it connects"
+    ],
+    "compass.html": [
+      "Ten dimensions, each with one draft key question: four core dimensions at the cardinal points and six sub-dimensions between them.",
+      "Proxima consultants and their clients, at the start of any technology decision. No background in technology ethics or sustainability is assumed.",
+      "The Visual Compass Model draws these dimensions as a wheel, and a bearing’s tier sets how many rings of it a decision works through."
+    ],
+    "model.html": [
+      "A wheel with the technology decision at the centre, the dimensions in rings around it, and a triage step before anything else.",
+      "Consultants talking a decision through with a client, especially people new to the framework, who see only the rings that apply.",
+      "Its rings hold the Compass Framework’s dimensions; the triage sets the tier that the playbook then follows."
+    ],
+    "playbook.html": [
+      "Five steps for any decision to buy, trial, renew or change digital technology, worked at one of three tiers.",
+      "Consultants and the client staff who own, sign off and later review the decision.",
+      "A bearing sets the tier, the tier sets how deep each step goes, and every decision ends in one decision record."
+    ]
+  },
+  "footer": {
+    "mapLabel": "Site map",
+    "groups": [
+      {
+        "label": "The compass",
+        "pages": [
+          "index.html",
+          "tiriti.html",
+          "compass.html",
+          "model.html",
+          "playbook.html"
+        ]
+      },
+      {
+        "label": "Around it",
+        "pages": [
+          "examples.html",
+          "sdgs.html",
+          "next.html",
+          "report.html"
+        ]
+      }
+    ],
+    "moreLabel": "About this draft",
+    "more": [
+      [
+        "sources.html",
+        "Sources and acknowledgements"
+      ],
+      [
+        "sources.html#colophon",
+        "Colophon and status"
+      ],
+      [
+        "index.html#take-a-bearing",
+        "Take a bearing"
+      ]
+    ]
+  },
+  "rail": {
+    "title": "On this page",
+    "report": "Full report (A4)"
+  }
+}

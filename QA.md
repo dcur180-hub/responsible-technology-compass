@@ -1,0 +1,86 @@
+# QA record
+
+Checked on 6 December 2026 against the local build, served at http://localhost:8791/site/. Chrome was used, through the desktop browser pane and headless print. Each item is **pass**, **fail** or **not checked**; a not-checked item is not a pass. "Auto" means checked by script; "manual" means checked by hand in the browser.
+
+## Automated
+
+| Check | Result | Notes |
+|---|---|---|
+| Triage logic: `node tests/run-triage-tests.cjs` | pass | 128 of 128 cases: every combination of the three answers (including Unsure and unanswered) with the client box on and off. The expected results come from an independent oracle. A mutation test that put back the old Unsure bug failed 3 cases, so the tests do catch it. |
+| Static checks: `node tests/check-site.mjs` | pass | 10 pages and 16 report figures. Covers `lang`, te reo in `lang="mi"`, one h1 and one main, heading order, labels, table captions, links and anchors, the external URL allow-list, CSP, no inline styles or scripts, sources lines, figure numbers and sources, and forbidden strings. A negative test showed it catches each class of problem. |
+| Weight (gzip) | pass | Home page plus all CSS and JS: 24 KB. report.html: 23 KB. No font files and no images except SVG. |
+| Copy greps: "...", "--", "Submit", "Learn more", straight quotes, "here" links | pass | None found in page text. |
+| Colour contrast of text tokens | pass | Computed: body 14.6:1, muted 7.7:1, links 6.6:1 (5.7:1 on the selected tint), green 4.8:1, red 7.3:1, ink on the yellow draft chip 9.5:1, control borders 5.2:1. Teal-500 (4.1:1) and grey-200 are used only for rules and borders, never for text. |
+
+## WCAG 2.2 AA (skill rules, section 5)
+
+| # | Check | Result | Notes |
+|---|---|---|---|
+| 1 | `lang="en-NZ"`; te reo in `lang="mi"` | pass | Auto. Pronunciation still needs a screen-reader user: not checked. |
+| 2 | Skip link first and working | pass | Auto: the first focusable element on every page. Manual: Enter lands in main. |
+| 3 | Landmarks | pass | Auto: one header, one main, one footer; both navs labelled. |
+| 4 | One h1, no skipped levels | pass | Auto. |
+| 5 | Every control named | pass | Auto. |
+| 6 | Keyboard only | pass | Manual. Bearing tool: empty submit, errors, arrow keys, take, preset, client box, copy, Start again. Wheel tier views and walk-through. Vendor questions: answer, tally, task rows, follow-ups. Decision record: type, Clear, Undo. No traps found. Not every link on every page was walked. |
+| 7 | Focus visible and not obscured | pass | Manual. The header is not sticky. In the vendor questions, the sticky tally never covered the focused control going backwards; scroll margin was then added so the question text also stays clear of it. |
+| 8 | Target size ≥24px | pass | Auto, all 10 pages at 375 px: no control under 24 px. Answer rows are 44 px. |
+| 9 | Contrast, all states | pass for tokens; hover, focus and selected states **not checked** with DevTools | See the computed ratios above. |
+| 10 | Colour not the only signal (achromatopsia) | not checked | Every status has a word as well as a colour, but no emulation run was done. |
+| 11 | Reflow at 320 px | pass | Auto: no horizontal scroll on any page at 320, 375 or 1280. |
+| 12 | Zoom 200% and 400% | not checked | |
+| 13 | Text spacing | pass | Auto, injected with a constructable stylesheet at 320 and 375 on all pages, with no overflow or clipping. The sources page h1 overflowed by 8 px first; fixed with `overflow-wrap`. |
+| 14 | Tables stack with roles | pass | Stacked below 700 px with explicit table, row and cell roles and data labels; checked visually at 375. |
+| 15 | SVG text alternatives | pass | Auto: the wheel and card have `role="img"` and a title, with a full table and text version next to them. |
+| 16 | Live regions exist at load | pass | `role="status"` regions are in the HTML. **Whether they are announced is not checked**: this needs NVDA. |
+| 17 | Errors identified and fixable | pass | Manual. Bearing tool: error text sits by each question, linked with `aria-describedby`, with `aria-invalid` on the question group, and focus moved to the first unanswered question. There is no separate error summary. |
+| 18 | Reduced motion and forced colours | not checked | Rules exist in the CSS but were not emulated. |
+| 19 | Consistent navigation and help | pass | The same header, nav and footer "About this draft" link on every page. |
+| 20 | Unique titles, meaningful link text | pass | Ten distinct titles; no "here" or "read more" links. |
+
+## Pre-delivery (skill rules, section 8)
+
+| # | Check | Result | Notes |
+|---|---|---|---|
+| 1 | Design plan tells removed | pass | Judgement: no card grid, gradients, emoji, eyebrows or numbered circles. |
+| 4 | Widths | pass at 320, 375, 768, 1280 and 1440 (no horizontal scroll on any page, rechecked after the design pass); phone landscape **not checked** | |
+| 7a | JS disabled | pass | Sandboxed with no scripts: all content reads, the three forms show as plain forms, JS-only controls stay hidden, and the noscript note shows. |
+| 7b | Storage blocked | pass (no crash) | In an opaque-origin sandbox where localStorage throws, there were no uncaught errors. The "not saved" message was not seen on screen. |
+| 8 | Console clean | pass | No errors on load or after using every tool. |
+| 9 | No third-party requests | pass | Auto, by CSP and the checker. **Lighthouse not run**: not checked. |
+| 10 | Print report.html as A4 | pass | Headless Chrome PDF: 34 A4 pages. Running head and "n of N" footer, figures and tables not split, URLs printed after external links, details expanded, no site footer repeated after the colophon. |
+| 10b | Print one item (bearing, vendor answers, decision record) | not checked | Print modes exist; not tried in a real print dialog. |
+| 12 | Screen-reader smoke test (NVDA) | not checked | Needs a human tester. |
+| 13 | Judgement pass at 375 and 1280 | pass | Screenshots reviewed after the design pass: home, compass and playbook at 1280, home at 375, playbook at 768. Home at 1280 is saved as screenshots/home-1280.png. |
+| 14 | Live deploy check | not checked | No live URL yet. After deploying, re-check the console, relative paths and a hard refresh on `#vendor-questions`. |
+
+## Design pass (6 December 2026, second round)
+
+What changed:
+
+- **Grid at 1000px and wider.** Text stays at 66ch. A right-hand column holds a sticky "On this page" list that highlights the current section, plus a draft note and links to the report and to print.
+- **Home.**
+  - The hero has a kicker, title, lede and actions, with the wheel SVG on the right.
+  - The bearing tool comes next: form on the left, result on the right. The result panel is sticky while it is shorter than the form.
+  - The three deliverables are shown in three columns, each with its key number.
+- **Deliverable pages** open with a three-column "what this is / who uses it / how it connects" strip.
+- **Type.**
+  - Body text is 18px from 1000px up.
+  - h1 runs from 2.25rem to 3.4rem.
+  - Section spacing is larger.
+- **Tables** have a tinted header row.
+- **Vendor questions** have a sticky answer bar with a progress bar, and areas grouped with a heading column.
+- **Footer** is dark teal, with the site map, status and source links.
+- **Cache-busting.** Asset URLs carry a content hash, so returning visitors never run stale scripts.
+
+| Check after the design pass | Result | Notes |
+|---|---|---|
+| Both test scripts | pass | 128 of 128 triage cases; static checker clean. |
+| Overflow at 320, 375, 768, 1280, 1440 | pass | All 10 pages. |
+| Text spacing and target sizes at 375 and 1280 | pass | All 10 pages. |
+| Bearing tool with real clicks and keys at 1280 | pass | Focus moves to the result heading. |
+| Vendor tally and progress bar, task rows | pass | |
+| Rail highlight while scrolling and after jumps | pass | A bug in the first version, a console error on rail pages, was found and fixed in this pass. |
+| Console on load and after use | pass | |
+| Report prints as A4 | pass | 34 pages; kicker and contents verified. |
+| Contrast of new colours | pass | White on dark teal 9.3:1; grey-200 footer text 6.2:1; heading teal on the table tint 8.0:1. |
+| Forced colours, zoom, NVDA, Lighthouse | not checked | As above. |

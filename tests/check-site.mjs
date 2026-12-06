@@ -1,0 +1,149 @@
+// Static checks on the built pages. Run from anywhere: node site/tests/check-site.mjs
+// No dependencies: a small tag scanner is enough for the HTML this site generates.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const C = JSON.parse(fs.readFileSync(path.join(SITE, 'src', 'content.json'), 'utf8'));
+const pages = fs.readdirSync(SITE).filter((f) => f.endsWith('.html'));
+const ALLOWED_EXTERNAL = new Set([C.links.msForm, C.links.prototype]);
+const VOID = new Set(['meta', 'link', 'img', 'input', 'br', 'hr', 'source', 'col', 'path', 'circle', 'rect', 'line', 'polygon', 'stop']);
+const FORBIDDEN = [
+  [/pending m[aā]ori review/i, '"pending Māori review"'],
+  [/\blead(s)?\b(?! to)/i, '"lead" (role title)'],
+  [/Wai 1835/, 'Wai 1835'],
+  [/South Africa/i, 'South Africa'],
+  [/\bSAST\b/, 'SAST'],
+  // Names that must never appear are kept in tests/private-names.txt (one per line, not published).
+  ...(() => {
+    const f = path.join(SITE, 'tests', 'private-names.txt');
+    if (!fs.existsSync(f)) return [];
+    const names = fs.readFileSync(f, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    return names.length ? [[new RegExp('\\b(' + names.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b'), 'private name']] : [];
+  })(),
+  [/viewport-fit|generator|C2PA/i, 'vendor/provenance meta'],
+  [/30 November 2026|26 Nov 2026|27 Nov 2026/, 'stale draft date']
+];
+const MI_RE = new RegExp('(?<![\\p{L}])(' + [...C.mi].sort((a, b) => b.length - a.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}])', 'iu');
+
+const problems = [];
+const note = (file, msg) => problems.push(`${file}: ${msg}`);
+const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)(?:="([^"]*)")?/g)].slice(1).map((m) => [m[1], m[2] ?? '']));
+
+const idsByPage = {};
+const parsed = {};
+for (const f of pages) {
+  const html = fs.readFileSync(path.join(SITE, f), 'utf8');
+  const tokens = [...html.matchAll(/<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w-]*)([^>]*)>|([^<]+)/g)];
+  parsed[f] = { html, tokens };
+  idsByPage[f] = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+}
+
+for (const f of pages) {
+  const { html, tokens } = parsed[f];
+  // language
+  if (!/<html lang="en-NZ">/.test(html)) note(f, 'html lang is not en-NZ');
+  // ids
+  const all = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const dup = all.filter((x, i) => all.indexOf(x) !== i);
+  if (dup.length) note(f, 'duplicate ids: ' + [...new Set(dup)].join(', '));
+  // landmarks
+  if ((html.match(/<main[\s>]/g) || []).length !== 1) note(f, 'not exactly one <main>');
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) note(f, 'not exactly one <h1>');
+  // CSP hygiene
+  if (/\sstyle="/.test(html)) note(f, 'inline style attribute (blocked by CSP)');
+  if (/<script(?![^>]*\ssrc=)[^>]*>/.test(html)) note(f, 'inline script');
+  if (!/http-equiv="Content-Security-Policy"/.test(html)) note(f, 'no CSP meta');
+
+  const stack = [];
+  let lastH = 0, inTitle = false, h2count = 0;
+  const labelFor = new Set([...html.matchAll(/<label[^>]*\sfor="([^"]+)"/g)].map((m) => m[1]));
+  let textOutsideMi = '';
+  for (const m of tokens) {
+    const [whole, close, nameRaw, rest, text] = m;
+    if (whole.startsWith('<!--')) continue;
+    if (text != null) {
+      if (inTitle) continue;
+      const inMi = stack.some((s) => s.lang === 'mi');
+      const inScriptOrStyle = stack.some((s) => s.name === 'script' || s.name === 'style');
+      if (!inMi && !inScriptOrStyle) textOutsideMi += decode(text) + ' ';
+      continue;
+    }
+    const name = nameRaw.toLowerCase();
+    if (close) {
+      if (name === 'title') inTitle = false;
+      for (let i = stack.length - 1; i >= 0; i--) { if (stack[i].name === name) { stack.length = i; break; } }
+      continue;
+    }
+    const a = attrs('<' + name + rest);
+    if (name === 'title' && !stack.some((s) => s.name === 'svg')) inTitle = true;
+    if (/^h[1-6]$/.test(name)) {
+      const lvl = +name[1];
+      if (!stack.some((s) => s.name === 'svg')) {
+        if (lastH && lvl > lastH + 1) note(f, `heading jumps from h${lastH} to h${lvl} (${a.id || ''})`);
+        if (lvl > 1 && !a.id) note(f, `h${lvl} without id`);
+        lastH = lvl;
+        if (lvl === 2) h2count++;
+      }
+    }
+    if (name === 'img' && !('alt' in a)) note(f, 'img without alt');
+    if (name === 'svg' && !('aria-hidden' in a) && !(a.role === 'img' && a['aria-labelledby'])) note(f, 'svg without aria-hidden or role=img + aria-labelledby');
+    if ((name === 'input' && a.type !== 'hidden') || name === 'select' || name === 'textarea') {
+      const wrapped = stack.some((s) => s.name === 'label');
+      if (!wrapped && !(a.id && labelFor.has(a.id)) && !a['aria-label'] && !a['aria-labelledby']) note(f, `${name} ${a.id || a.name} has no label`);
+    }
+    if (name === 'table') {
+      if (!/<caption/.test(html.slice(m.index, m.index + 400))) note(f, 'table without caption');
+    }
+    if (name === 'a' && 'href' in a) {
+      const href = a.href;
+      if (/^https?:/.test(href)) { if (!ALLOWED_EXTERNAL.has(decode(href))) note(f, 'unexpected external link ' + href); }
+      else if (href.startsWith('#')) { if (href.length > 1 && !idsByPage[f].has(href.slice(1))) note(f, 'broken anchor ' + href); }
+      else {
+        const [file, hash] = href.split('#');
+        const target = file.split('?')[0];
+        if (!fs.existsSync(path.join(SITE, target))) note(f, 'broken link ' + href);
+        else if (hash && target.endsWith('.html') && !idsByPage[target]?.has(hash)) note(f, 'broken anchor ' + href);
+      }
+    }
+    if ((name === 'link' || name === 'script' || name === 'img') && (a.href || a.src)) {
+      const u = (a.href || a.src).split('?')[0];
+      if (/^https?:|^\/\//.test(u)) note(f, 'third-party resource ' + u);
+      else if (!fs.existsSync(path.join(SITE, u))) note(f, 'missing resource ' + u);
+    }
+    if (!VOID.has(name) && !rest.trim().endsWith('/')) stack.push({ name, lang: a.lang });
+  }
+  // te reo outside lang="mi"
+  const leak = textOutsideMi.match(new RegExp(MI_RE.source, 'giu'));
+  if (leak) note(f, 'te reo not marked lang="mi": ' + [...new Set(leak)].join(', '));
+  // forbidden strings (whole file, including attributes)
+  for (const [re, label] of FORBIDDEN) { const m = html.match(re); if (m) note(f, `forbidden ${label}: "${m[0]}"`); }
+  // sources and figures
+  if (!/class="sources"/.test(html) && f !== 'sources.html') note(f, 'no sources line');
+  for (const fig of html.matchAll(/<figure[\s\S]*?<\/figure>/g)) {
+    if (!/class="fig-num"/.test(fig[0]) || !/class="fig-source"/.test(fig[0])) note(f, 'figure without number or source');
+  }
+  if (f === 'report.html') {
+    for (const sec of html.matchAll(/<section class="report-section[^"]*" aria-labelledby="([^"]+)">([\s\S]*?)<\/section>\n?(?=<section class="report-section|<\/main>)/g)) {
+      if (sec[1] !== 'contents' && sec[1] !== 'sources-and-colophon' && !/class="sources"/.test(sec[2])) note(f, `report section ${sec[1]} has no sources line`);
+    }
+  }
+}
+// assets
+for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'assets/site.css', 'assets/vendor-questions-draft.csv', 'assets/compass-card-draft.svg', 'src/content.json']) {
+  const s = fs.readFileSync(path.join(SITE, a), 'utf8');
+  for (const [re, label] of FORBIDDEN) { const m = s.match(re); if (m) note(a, `forbidden ${label}: "${m[0]}"`); }
+  if (/https?:\/\/(?!www\.w3\.org)/.test(s) && !a.endsWith('content.json')) {
+    const urls = s.match(/https?:\/\/[^\s"')]+/g).filter((u) => !u.startsWith('http://www.w3.org'));
+    if (urls.length) note(a, 'URL in asset: ' + urls.join(', '));
+  }
+}
+// figure numbering is continuous in the report
+const nums = [...parsed['report.html'].html.matchAll(/class="fig-num">Figure&nbsp;(\d+)\./g)].map((m) => +m[1]);
+if (nums.join() !== nums.map((_, i) => i + 1).join()) note('report.html', 'figure numbers not 1..n in order: ' + nums.join(','));
+
+console.log(`Checked ${pages.length} pages; ${nums.length} figures in the report.`);
+if (problems.length) { console.log(problems.join('\n')); process.exit(1); }
+console.log('No problems found.');
