@@ -47,7 +47,7 @@ Checked on 6 December 2026 against the local build, served at http://localhost:8
 | 7b | Storage blocked | pass (no crash) | In an opaque-origin sandbox where localStorage throws, there were no uncaught errors. The "not saved" message was not seen on screen. |
 | 8 | Console clean | pass | No errors on load or after using every tool. |
 | 9 | No third-party requests | pass | Auto, by CSP and the checker. **Lighthouse not run**: not checked. |
-| 10 | Print report.html as A4 | pass | Headless Chrome PDF: 34 A4 pages. Running head and "n of N" footer, figures and tables not split, URLs printed after external links, details expanded, no site footer repeated after the colophon. |
+| 10 | Print report.html as A4 | pass | Headless Chrome PDF: 34 A4 pages; 36 pages after the source list gained its links and a group of team documents (private headless Edge, 7 December 2026). Running head and "n of N" footer, figures and tables not split, URLs printed after external links, details expanded, no site footer repeated after the colophon. |
 | 10b | Print one item (bearing, vendor answers, decision record) | not checked | Print modes exist; not tried in a real print dialog. |
 | 12 | Screen-reader smoke test (NVDA) | not checked | Needs a human tester. |
 | 13 | Judgement pass at 375 and 1280 | pass | Screenshots reviewed after the design pass: home, compass and playbook at 1280, home at 375, playbook at 768. Home at 1280 is saved as screenshots/home-1280.png. |
