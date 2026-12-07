@@ -174,7 +174,7 @@ for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'asset
     if (C.playbook.laneCells[k].Review !== r) note('src/content.json', `playbook.laneCells.${k}.Review differs from tiers.${k}.reviewShort`);
     if (!C.next.living[0].includes(r)) note('src/content.json', `next.living[0] does not give the ${k} review as tiers.${k}.reviewShort`);
   }
-  if (/PIA/.test(JSON.stringify(C))) note('src/content.json', 'PIA is used; write privacy impact assessment');
+  if (/\bPIA\b/.test(JSON.stringify(C))) note('src/content.json', 'PIA is used; write privacy impact assessment');
   if (/walkthrough/i.test(JSON.stringify(C))) note('src/content.json', 'walkthrough: use walk-through');
 }
 // the source list: every address in it is rendered as a plain link on both pages that carry the list (no target, no rel), and the list is not left without links
