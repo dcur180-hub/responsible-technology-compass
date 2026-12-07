@@ -287,6 +287,7 @@
           say(status, C.incomplete, true);
         }
       } else if (state.incomplete && T.bearing(answers()).ready) {
+        ['maori', 'std', 'full'].forEach(clearError);
         clearStatus();
       }
     });
