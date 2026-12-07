@@ -1,4 +1,4 @@
-// Static checks on the built pages. Run from anywhere: node site/tests/check-site.mjs
+// Static checks on the built pages. Run from anywhere; from the folder that holds index.html: node tests/check-site.mjs
 // No dependencies: a small tag scanner is enough for the HTML this site generates.
 import fs from 'node:fs';
 import path from 'node:path';

@@ -217,6 +217,9 @@ main { min-width: 0; padding-top: var(--s7); }
 .chip-draft { background: var(--draft); border-color: #B49A10; color: var(--c-ink); }
 .chip-tiriti { color: var(--heading); }
 .chip-open { color: var(--c-slate); border-style: dashed; }
+/* a chip inside a link (the Te Tiriti chip outside tiriti.html) is underlined like other links */
+a > .chip { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover > .chip { text-decoration-thickness: 2px; }
 blockquote.pull {
   margin: var(--s5) 0; padding: 0 0 0 var(--s4); border-left: 3px solid var(--c-yellow);
   font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; color: var(--heading);

@@ -1,5 +1,5 @@
 // Checks assets/triage.js against every row of tests/triage-cases.md.
-// Run from the site folder: node tests/run-triage-tests.cjs
+// Run from the folder that holds index.html: node tests/run-triage-tests.cjs
 'use strict';
 const fs = require('fs');
 const path = require('path');

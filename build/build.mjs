@@ -1,5 +1,5 @@
 // Builds every page of the site from src/content.json. Node built-ins only.
-// Run from anywhere: node site/build/build.mjs
+// Run from anywhere; from the folder that holds index.html: node build/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
