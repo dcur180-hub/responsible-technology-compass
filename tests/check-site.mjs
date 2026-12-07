@@ -190,6 +190,16 @@ if (/\[[^\]]+\]\(http:/.test(JSON.stringify(C.sources.groups))) note('src/conten
 for (const b of fs.readFileSync(path.join(SITE, 'assets/tools.js'), 'utf8').matchAll(/<button\b[^>]*>/g)) {
   if (!/\stype="button"/.test(b[0])) note('assets/tools.js', 'button built by script without type="button": ' + b[0]);
 }
+// the print running head in the stylesheet is a second copy of the draft line, which a rebuild does not update
+if (!fs.readFileSync(path.join(SITE, 'assets/site.css'), 'utf8').includes(`${C.meta.title} · ${C.meta.draftLine}`)) note('assets/site.css', 'print running head does not match meta.title and meta.draftLine');
+// the home page title says the site is for Proxima, not by it
+if (!parsed['index.html'].html.includes(`<title>${C.meta.title} · ${C.meta.forLabel}`)) note('index.html', 'title does not use meta.forLabel');
+// outside its status line, every Te Tiriti chip links to that status line
+for (const [f, { html }] of Object.entries(parsed)) {
+  const all = (html.match(/class="chip chip-tiriti"/g) || []).length;
+  const ok = (html.match(/(?:href="(?:tiriti\.html)?#tiriti-status">|<p class="status-line" id="tiriti-status">)<span class="chip chip-tiriti"/g) || []).length;
+  if (all !== ok) note(f, `${all - ok} Te Tiriti chip(s) not linked to the status line`);
+}
 // figure numbering is continuous in the report
 const nums = [...parsed['report.html'].html.matchAll(/class="fig-num">Figure&nbsp;(\d+)\./g)].map((m) => +m[1]);
 if (nums.join() !== nums.map((_, i) => i + 1).join()) note('report.html', 'figure numbers not 1..n in order: ' + nums.join(','));

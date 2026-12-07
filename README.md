@@ -8,8 +8,8 @@ The written piece for Proxima Consulting, by Future17 Team 20, as a small static
 |---|---|
 | `index.html` | Home: the summary and "Take a bearing" (the triage tool) |
 | `tiriti.html` | Te Tiriti and Māori data |
-| `compass.html` | The Compass Framework: four core dimensions, six sub-dimensions, wider lenses |
-| `model.html` | The Visual Compass Model: the wheel, the compass card, the walk-through |
+| `compass.html` | The Compass Framework: four core dimensions, six sub-dimensions and the compass card |
+| `model.html` | The Visual Compass Model: the wheel, triage first, the walk-through |
 | `playbook.html` | The Implementation Playbook: the track, the vendor questions, the decision record |
 | `examples.html` | Three bearings (one per tier) and the Deloitte and DEWR case study |
 | `sdgs.html` | SDG targets and measures |
@@ -28,12 +28,12 @@ The written piece for Proxima Consulting, by Future17 Team 20, as a small static
 ## Editing and rebuilding
 
 1. Change the wording in `src/content.json`. In strings, `[text](page.html#id)` makes a link. Te reo terms listed in `mi` are given `lang="mi"` automatically.
-2. Rebuild and check (Node 18 or later, nothing to install):
+2. Rebuild and check from the folder that holds `index.html` (Node 18 or later, nothing to install):
 
 ```
-node site/build/build.mjs
-node site/tests/check-site.mjs
-node site/tests/run-triage-tests.cjs
+node build/build.mjs
+node tests/check-site.mjs
+node tests/run-triage-tests.cjs
 ```
 
 Asset URLs carry a content hash (`site.css?v=…`) so browsers never run a stale copy; the build updates it. `screenshots/` holds a reference screenshot of the home page.
@@ -48,19 +48,21 @@ Do not edit the generated `.html` files or `assets/data.js` by hand: the next bu
 - broken links or anchors, or any external URL other than the Microsoft Form, the playbook prototype and the addresses in the source list (allowed on `sources.html` and `report.html` only)
 - inline styles or scripts, which the Content Security Policy would block
 - a form that could be submitted, or a policy without `form-action 'none'` (nothing typed may reach the address bar)
-- a section or figure without a source line
+- a page or report section without a sources line, or a figure without a number and a source (the sections within a web page are not checked one by one)
+- a print running head in `assets/site.css` that does not match the title and draft line in `content.json`
+- a Te Tiriti status chip that does not link to the status line on the Te Tiriti page
 - the team's forbidden strings
 
 ## Viewing locally
 
-Open `index.html` directly in a browser: the site works from `file://`. Or serve the folder, for example `python -m http.server 8000` from inside `site/`, then go to http://localhost:8000/.
+Open `index.html` directly in a browser: the site works from `file://`. Or serve the folder, for example `python -m http.server 8000` from the folder that holds `index.html`, then go to http://localhost:8000/.
 
 ## Deploying
 
-Every path is relative, so the `site/` folder can be published as it is:
+Every path is relative, so the folder can be published as it is:
 
 - **GitHub Pages**: push the folder contents to a repository and set Pages to deploy from that branch and folder.
-- **Netlify or Cloudflare Pages**: drag the folder in, or connect the repository with no build command and `site` as the output directory.
-- **Vercel**: import the repository, framework preset "Other", no build command, output directory `site`.
+- **Netlify or Cloudflare Pages**: drag the folder in, or connect the repository with no build command and the repository root as the publish directory.
+- **Vercel**: import the repository, framework preset "Other", no build command, the repository root as the output directory.
 
 After deploying, open the live URL and repeat the checks in `QA.md` under "Live deploy".

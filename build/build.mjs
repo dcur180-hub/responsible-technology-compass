@@ -41,7 +41,9 @@ const UL = (items, cls) => `<ul${cls ? ` class="${cls}"` : ''}>${items.map((i) =
 const OL = (items, cls) => `<ol${cls ? ` class="${cls}"` : ''}>${items.map((i) => `<li>${t(i)}</li>`).join('')}</ol>`;
 const chip = (s, cls = '') => `<span class="chip${cls ? ' ' + cls : ''}">${t(s)}</span>`;
 const sources = (s) => `<p class="sources"><span class="sources-label">Sources:</span> ${t(s)}</p>`;
-const tiritiStatus = () => `<p class="status-line">${chip(C.chips.tiriti, 'chip-tiriti')} <span>${t("Status of the Te Tiriti content.")}</span></p>`;
+const tiritiStatus = () => `<p class="status-line" id="${uid('tiriti-status')}">${chip(C.chips.tiriti, 'chip-tiriti')} <span>${t("Status of the Te Tiriti content.")}</span></p>`;
+// Elsewhere the Te Tiriti chip links to that status line, which says who reviewed the content and what is pending.
+const tiritiChip = () => `<a href="tiriti.html#tiriti-status">${chip(C.chips.tiriti, 'chip-tiriti')}</a>`;
 
 /* ---------- figures ---------- */
 const FIG_ORDER = ['instrument', 'method', 'north', 'gains', 'trigger', 'card', 'wheel', 'track', 'gate', 'record', 'compare', 'caught', 'ledger', 'ewaste', 'footprint', 'horizon'];
@@ -252,7 +254,7 @@ const figGate = () => figure('gate', `<div class="gate">
 <div><p class="gate-head">${t(C.playbook.gateDecide)}</p>${UL(C.playbook.outcomes, 'outcomes')}</div>
 </div>`);
 function figRecord() {
-  const items = C.playbook.logFields.map((f) => `<li><span class="field-label">${t(cap1(f.label))}</span>${f.chip ? ' ' + chip(C.chips.tiriti, 'chip-tiriti') : ''}${f.note ? `<span class="field-note">${chip(C.chips.openQuestion, 'chip-open')} ${t(f.note)}</span>` : ''}</li>`).join('');
+  const items = C.playbook.logFields.map((f) => `<li><span class="field-label">${t(cap1(f.label))}</span>${f.chip ? ' ' + tiritiChip() : ''}${f.note ? `<span class="field-note">${chip(C.chips.openQuestion, 'chip-open')} ${t(f.note)}</span>` : ''}</li>`).join('');
   return figure('record', `<ol class="fields">${items}</ol><p class="stamp-note"><span class="stamp">${t(C.playbook.stamp)}</span> ${t(C.playbook.stampCaption)}</p>`);
 }
 function figCompare() {
@@ -421,7 +423,7 @@ function rLogForm(L) {
     const id = `log-f${x.n}`;
     const lbl = `<span class="field-n">${x.n}.</span> ${t(cap1(x.label))}`;
     if (x.n === 4) {
-      return `<fieldset class="log-field log-f4"><legend>${lbl} ${chip(C.chips.tiriti, 'chip-tiriti')}</legend>
+      return `<fieldset class="log-field log-f4"><legend>${lbl} ${tiritiChip()}</legend>
 <div class="options">${C.triage.questions[0].options.map(([v, l]) => `<label class="opt"><input type="radio" name="f4-answer" value="${v}"> ${t(l)}</label>`).join('')}</div>
 <label for="${id}">${t('Rights holders, permission given at each step, and how credit and compensation are handled')}</label>
 <textarea id="${id}" name="f4" rows="3" autocomplete="off"></textarea></fieldset>`;
@@ -607,11 +609,6 @@ const afterLede = (html, extra) => html.replace(/(<p class="lede">[\s\S]*?<\/p>)
 function pageHead({ file, h1, lede }) {
   return `<div class="page-head"><p class="page-kicker">${t(C.kickers[file])}</p><h1 id="top-heading">${t(h1)}</h1>${lede}</div>`;
 }
-function footer() {
-  const title = (pg) => t((C.nav.find((n) => n.page === pg) || {}).title || pg);
-  const groups = C.footer.groups.map((g) => `<div><p class="footer-head">${t(g.label)}</p><ul>${g.pages.map((pg) => `<li><a href="${pg}">${title(pg)}</a></li>`).join('')}</ul></div>`).join('');
-  return `${footer()}`;
-}
 function page({ file, title, h1, lede = '', body, withRail = true, cls = '', hero = '' }) {
   const main = (hero || pageHead({ file, h1, lede })) + body;
   const r = withRail ? rail(main) : '';
@@ -651,9 +648,7 @@ ${r}
 <p class="footer-title">${t(C.meta.title)} · ${t(C.meta.forLabel)} · ${t(C.meta.draftLine)}</p>
 <p>${t(C.meta.status)}</p>
 <ul class="footer-links">
-<li><a href="sources.html#colophon">About this draft</a></li>
-<li><a href="index.html#take-a-bearing">Take a bearing</a></li>
-<li><a href="report.html">Full report (A4)</a></li>
+${C.footer.links.map(([href, label]) => `<li><a href="${href}">${t(label)}</a></li>`).join('\n')}
 <li><button type="button" class="link-button" data-print="page" data-js hidden>Print this page</button></li>
 </ul>
 </div>
@@ -686,7 +681,7 @@ build('index.html', () => {
 ${P(H.standfirst, 'lede')}
 ${P(H.audience)}
 <p class="hero-actions"><a class="btn" href="#take-a-bearing">${t(H.heroActions.primary)}</a> <a class="btn btn-secondary" href="report.html">${t(H.heroActions.secondary)}</a></p>
-<p class="front-door">${t(H.tiritiLine)} <a href="tiriti.html">${t('Read the Te Tiriti o Waitangi page')}</a>. ${chip(C.chips.tiriti, 'chip-tiriti')}</p>
+<p class="front-door">${t(H.tiritiLine)} <a href="tiriti.html">${t('Read the Te Tiriti o Waitangi page')}</a>. ${tiritiChip()}</p>
 <p class="draft-line">${t(C.meta.draftLine)}. ${t(C.meta.byline)}.</p>
 </div>
 <div class="hero-art">${wheelSVG()}<p class="hero-art-note">${t(H.wheelNote)} <a href="model.html">${t(H.wheelLink)}</a></p></div>
@@ -696,7 +691,7 @@ ${P(H.audience)}
 <ol class="deliverables">${core.map((d) => `<li><p class="d-kicker">${t(d.kicker)}</p>${h(3, { html: `<a href="${d.page}">${t(d.title)}</a>` }, slug(d.title))}<p class="d-stat"><span class="d-num">${esc(d.num)}</span> ${t(d.unit)}</p><p>${t(d.text)}</p><p class="d-more"><a href="${d.page}">${t(d.more)}</a></p></li>`).join('')}</ol>
 ${h(3, H.alsoHeading, 'also-on-this-site')}<ul class="link-list">${H.also.map((d) => `<li><a href="${d.page}">${t(d.title)}</a><span>${t(d.text)}</span></li>`).join('')}</ul></section>`;
   return {
-    title: `${C.meta.title} · Proxima Consulting (draft)`,
+    title: `${C.meta.title} · ${C.meta.forLabel} (draft)`,
     withRail: false,
     cls: 'home',
     hero,

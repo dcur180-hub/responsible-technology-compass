@@ -1,18 +1,18 @@
 # QA record
 
-Checked on 6 December 2026 against the local build, served at http://localhost:8791/site/. Chrome was used, through the desktop browser pane and headless print. Each item is **pass**, **fail** or **not checked**; a not-checked item is not a pass. "Auto" means checked by script; "manual" means checked by hand in the browser.
+Checked on 6 December 2026 against the local build, served at http://localhost:8791/site/. Chrome was used, on screen and headless for print. Each item is **pass**, **fail** or **not checked**; a not-checked item is not a pass. "Auto" means checked by script; "manual" means checked by hand in the browser.
 
 ## Automated
 
 | Check | Result | Notes |
 |---|---|---|
 | Triage logic: `node tests/run-triage-tests.cjs` | pass | 128 of 128 cases: every combination of the three answers (including Unsure and unanswered) with the client box on and off. The expected results come from an independent oracle. A mutation test that put back the old Unsure bug failed 3 cases, so the tests do catch it. |
-| Static checks: `node tests/check-site.mjs` | pass | 10 pages and 16 report figures. Covers `lang`, te reo in `lang="mi"`, one h1 and one main, heading order, labels, table captions, links and anchors, the external URL allow-list, CSP, no inline styles or scripts, sources lines, figure numbers and sources, and forbidden strings. A negative test showed it catches each class of problem. |
-| Weight (gzip) | pass | Home page plus all CSS and JS: 24 KB. report.html: 23 KB. No font files and no images except SVG. |
+| Static checks: `node tests/check-site.mjs` | pass | 10 pages and 16 report figures. Covers `lang`, te reo in `lang="mi"`, one h1 and one main, heading order, labels, table captions, links and anchors, the external URL allow-list, CSP, no inline styles or scripts, sources lines, figure numbers and sources, the print running head against the draft line, links from the Te Tiriti status chip, and forbidden strings. A negative test showed it catches each class of problem. |
+| Weight (gzip) | pass | Home page plus all CSS and JS, including the generated `assets/data.js`: 28 KB (29,090 bytes at gzip level 9, measured 7 December 2026). report.html alone: 24 KB. No font files and no images except SVG. |
 | Copy greps: "...", "--", "Submit", "Learn more", straight quotes, "here" links | pass | None found in page text. |
 | Colour contrast of text tokens | pass | Computed: body 14.6:1, muted 7.7:1, links 6.6:1 (5.7:1 on the selected tint), green 4.8:1, red 7.3:1, ink on the yellow draft chip 9.5:1, control borders 5.2:1. Teal-500 (4.1:1) and grey-200 are used only for rules and borders, never for text. |
 
-## WCAG 2.2 AA (skill rules, section 5)
+## WCAG 2.2 AA checks
 
 | # | Check | Result | Notes |
 |---|---|---|---|
@@ -37,11 +37,11 @@ Checked on 6 December 2026 against the local build, served at http://localhost:8
 | 19 | Consistent navigation and help | pass | The same header, nav and footer "About this draft" link on every page. |
 | 20 | Unique titles, meaningful link text | pass | Ten distinct titles; no "here" or "read more" links. |
 
-## Pre-delivery (skill rules, section 8)
+## Pre-delivery checks
 
 | # | Check | Result | Notes |
 |---|---|---|---|
-| 1 | Design plan tells removed | pass | Judgement: no card grid, gradients, emoji, eyebrows or numbered circles. |
+| 1 | Design restraint | pass | Judgement: no card grid, gradients, emoji, eyebrows or numbered circles. |
 | 4 | Widths | pass at 320, 375, 768, 1280 and 1440 (no horizontal scroll on any page, rechecked after the design pass); phone landscape **not checked** | |
 | 7a | JS disabled | pass | Sandboxed with no scripts: all content reads, the three forms show as plain forms, JS-only controls stay hidden, and the noscript note shows. Enter in a field submits nothing and the address does not change (private headless Edge, 7 December 2026). |
 | 7b | Storage blocked | pass (no crash) | In an opaque-origin sandbox where localStorage throws, there were no uncaught errors. The "not saved" message was not seen on screen. |
@@ -51,7 +51,7 @@ Checked on 6 December 2026 against the local build, served at http://localhost:8
 | 10b | Print one item (bearing, vendor answers, decision record) | not checked | Print modes exist; not tried in a real print dialog. |
 | 12 | Screen-reader smoke test (NVDA) | not checked | Needs a human tester. |
 | 13 | Judgement pass at 375 and 1280 | pass | Screenshots reviewed after the design pass: home, compass and playbook at 1280, home at 375, playbook at 768. Home at 1280 is saved as screenshots/home-1280.png. |
-| 14 | Live deploy check | not checked | No live URL yet. After deploying, re-check the console, relative paths and a hard refresh on `#vendor-questions`. |
+| 14 | Live deploy check | not checked | Not yet run against the live address. There, re-check the console, relative paths and a hard refresh on `#vendor-questions`. |
 
 ## Design pass (6 December 2026, second round)
 
@@ -69,7 +69,7 @@ What changed:
   - Section spacing is larger.
 - **Tables** have a tinted header row.
 - **Vendor questions** have a sticky answer bar with a progress bar, and areas grouped with a heading column.
-- **Footer** is dark teal, with the site map, status and source links.
+- **Footer** is dark teal, with the title, the status note, links to About this draft, Take a bearing and the full report, and a Print this page button.
 - **Cache-busting.** Asset URLs carry a content hash, so returning visitors never run stale scripts.
 
 | Check after the design pass | Result | Notes |

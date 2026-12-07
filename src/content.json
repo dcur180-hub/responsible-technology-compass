@@ -6,7 +6,7 @@
     "dateISO": "2026-12-06",
     "draftLine": "Draft for discussion, 6 December 2026",
     "byline": "Prepared by Future17 Team 20 for Proxima Consulting, Auckland",
-    "status": "Prepared by Future17 Team 20 for Proxima Consulting as part of the QS Future17 SDG Challenge. Draft for discussion; nothing here has been approved by Proxima Consulting, QS or the project’s mentors. Not affiliated with the United Nations. No Proxima logo is used.",
+    "status": "Prepared by Future17 Team 20 for Proxima Consulting as part of the QS Future17 SDG Challenge. Draft for discussion; nothing here has been approved by Proxima Consulting, QS or the project’s mentors. Not affiliated with the United Nations.",
     "svgTitle": "Draft, Future17 Team 20 for Proxima Consulting",
     "closing": "Responsible Technology Compass · for Proxima Consulting · draft",
     "description": "A draft framework, visual model and playbook that help Proxima Consulting consultants and their clients make everyday technology decisions responsibly. Prepared by Future17 Team 20."
@@ -1670,41 +1670,18 @@
     ]
   },
   "footer": {
-    "mapLabel": "Site map",
-    "groups": [
-      {
-        "label": "The compass",
-        "pages": [
-          "index.html",
-          "tiriti.html",
-          "compass.html",
-          "model.html",
-          "playbook.html"
-        ]
-      },
-      {
-        "label": "Around it",
-        "pages": [
-          "examples.html",
-          "sdgs.html",
-          "next.html",
-          "report.html"
-        ]
-      }
-    ],
-    "moreLabel": "About this draft",
-    "more": [
-      [
-        "sources.html",
-        "Sources and acknowledgements"
-      ],
+    "links": [
       [
         "sources.html#colophon",
-        "Colophon and status"
+        "About this draft"
       ],
       [
         "index.html#take-a-bearing",
         "Take a bearing"
+      ],
+      [
+        "report.html",
+        "Full report (A4)"
       ]
     ]
   },

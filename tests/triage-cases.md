@@ -1,7 +1,7 @@
 # Triage cases for "Take a bearing"
 
 Every combination of the three answers and the client checkbox: 4 × 4 × 4 × 2 = 128 cases.
-`node tests/run-triage-tests.cjs` (run from the `site` folder) reads this table and checks `assets/triage.js` against every row.
+`node tests/run-triage-tests.cjs` (run from the folder that holds `index.html`) reads this table and checks `assets/triage.js` against every row.
 
 The expected results come from the rules in the site plan:
 
