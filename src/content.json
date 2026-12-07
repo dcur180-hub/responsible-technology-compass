@@ -734,7 +734,7 @@
     "standfirst": "A compass wheel with the technology decision at the centre, the dimensions around it, and a wider-system ring for people, suppliers, data, energy and environment. A short triage step comes first and sets the tier, and the tier sets how many rings a decision works through, so beginners are not faced with everything at once.",
     "patterns": "The model borrows design patterns from the Danish Design Center’s Digital Ethics Compass, the UK’s Model for Responsible Innovation and MIT’s Considered Design cards.",
     "openQuestion": "The MIT cards are CC BY-NC-SA; whether Proxima can adapt non-commercial patterns in a commercial tool is for Proxima to decide. This site does not resolve it.",
-    "next": "Next for the group: two or three layout options and a walkthrough for a consultant. The wheel on this page is Layout A.",
+    "next": "Next for the group: two or three layout options. The wheel on this page is Layout A.",
     "note": "In the final model the triage will also open only the dimensions that apply; which triggers open which dimensions is still being drafted, so here you open dimensions yourself.",
     "centre": [
       "The technology",
@@ -887,25 +887,25 @@
       "quick": {
         "Evaluate": "checklist for your tier",
         "Respond": "owner self-certifies",
-        "Review": "first trigger, plus a quarterly sample"
+        "Review": "at the first trigger, plus a quarterly sample"
       },
       "standard": {
         "Identify": "map the people, suppliers and systems involved",
         "Evaluate": "checklist for your tier",
         "Respond": "responsible-tech owner signs",
-        "Review": "six months or the first trigger"
+        "Review": "six months after go-live, or at the first trigger"
       },
       "full": {
         "Identify": "map the people, suppliers and systems involved",
         "Evaluate": "checklist for your tier",
         "Respond": "group review and executive sign-off",
-        "Review": "before go-live, three months, then yearly"
+        "Review": "before go-live, at three months, then yearly"
       }
     },
     "baseCell": "Base step",
     "everyTier": "Every tier:",
     "gates": [
-      "PIA before personal information goes into an AI tool",
+      "privacy impact assessment before personal information goes into an AI tool",
       "vendor says where data is stored, how it is used, how we exit",
       "every Proxima Way ‘No excuse’ row met"
     ],
@@ -920,9 +920,9 @@
     ],
     "vendorHeading": "Vendor and procurement questions",
     "vendorIntro": "Five areas, asked at Evaluate: four for every decision, and a fifth on Māori data whenever the Māori data trigger is involved or unclear. Answer each question Yes, No, Unsure or N/A.",
-    "vendorFormIntro": "The four main areas are also in a Microsoft Form that a vendor can fill in.",
+    "vendorFormIntro": "The four main areas are also in a Microsoft Form, a prototype that a vendor can fill in. Answers entered in the Form are sent to the Form’s owner.",
     "vendorFormLink": "Answer the questions in the Microsoft Form",
-    "vendorPrivacy": "Your answers are not stored or sent anywhere, so they are lost when you reload or close the page. Download your answers (CSV) before you leave.",
+    "vendorPrivacy": "Answers you give in the checklist below are not stored or sent anywhere, so they are lost when you reload or close the page. Download your answers (CSV) before you leave.",
     "vendorNoscript": "Counting answers, the owner and date fields for Unsure answers, the follow-up list and the answers download need JavaScript, which is turned off. You can still choose answers and print the page.",
     "vendorTally": "The four main areas: {main} of {mainTotal} answered. Area {n}: {maori} of {maoriTotal} answered.",
     "vendorTallyUnsure": "Unsure: {n}.",
@@ -1099,7 +1099,7 @@
           "3": "responsible-tech owner signs (role title)",
           "5": "Standard",
           "6": "the video-call app with conditions; option zero",
-          "8": "Go with conditions: PIA; written confirmation on training, storage and retention; staff hours answer; accessibility report",
+          "8": "Go with conditions: privacy impact assessment; written confirmation on training, storage and retention; staff hours answer; accessibility report",
           "9": "Not set yet: which Future-Fit goals to use is an open question for Proxima.",
           "11": "six months after go-live, or at the first trigger"
         },
@@ -1110,7 +1110,7 @@
         "tier": "full",
         "kicker": "Illustrative: not in the playbook",
         "decision": "AI screening of job applications.",
-        "outcome": "Illustrative: Full-tier controls.",
+        "outcome": "Not in the draft: the Full-tier example is still being written.",
         "body": "Decisions about people mean Full, as would biometrics, for example facial recognition for building access. Group review and executive sign-off; a documented proportionality assessment; affected people can ask for a human review; a named reviewer can intervene; serious failure and misuse scenarios are tested.",
         "conditions": [],
         "also": [],
@@ -1121,8 +1121,8 @@
           "2": "AI screening of job applications (illustrative)",
           "3": "group review and executive sign-off (role titles)",
           "5": "Full",
-          "6": "Not set yet: an open question for Proxima.",
-          "8": "Not set yet: an open question for Proxima.",
+          "6": "Not in the draft: the Full-tier example is still being written.",
+          "8": "Not in the draft: the Full-tier example is still being written.",
           "9": "Not set yet: which Future-Fit goals to use is an open question for Proxima.",
           "11": "before go-live, at three months, then yearly"
         },
@@ -1252,7 +1252,7 @@
         "target": "12.6",
         "text": "encourage companies to adopt sustainable practices and integrate sustainability information into their reporting",
         "indicator": "indicator 12.6.1, number of companies publishing sustainability reports",
-        "link": "at the Full tier, suppliers are asked to report emissions and sustainability data",
+        "link": "for every decision, suppliers are asked for the evidence behind their emissions claims",
         "measure": "share of suppliers disclosing emissions",
         "goal": "g12",
         "linkTo": "playbook.html#vendor-questions",
@@ -1371,7 +1371,7 @@
     "inProgressHeading": "In progress",
     "inProgress": [
       "Definitions, success criteria and key questions for the remaining dimensions (People drafted).",
-      "Two or three layout options and a walkthrough for a consultant.",
+      "Two or three layout options for the Visual Compass Model.",
       "The Full-tier worked example.",
       "The Te Tiriti changes go back to Potaua Biasiny-Tule on 7 or 8 December, after his review on 1 December.",
       "A te reo Māori language expert to check the article wording and terms."
@@ -1384,7 +1384,7 @@
     ],
     "livingHeading": "The living tool",
     "living": [
-      "Review by tier: Quick at the first trigger plus a quarterly sample; Standard at six months or the first trigger; Full before go-live, at three months, then yearly.",
+      "Review by tier: Quick at the first trigger, plus a quarterly sample; Standard six months after go-live, or at the first trigger; Full before go-live, at three months, then yearly.",
       "Review triggers: an incident, the end of security support, a change of vendor or terms.",
       "The decision log as the client’s memory: one record per decision; superseded, never deleted; role titles, not names.",
       "The SDGs run to 2030 (UN DESA, sdgs.un.org), so the measures on the SDGs page are what a client can start recording now, giving a baseline at the first review."
@@ -1515,7 +1515,7 @@
         "text": "section 01, then take a bearing on the home page."
       },
       {
-        "label": "10 minutes",
+        "label": "30 minutes",
         "text": "sections 02 to 10 in order, then print it."
       }
     ],
