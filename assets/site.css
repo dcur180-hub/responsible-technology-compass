@@ -359,6 +359,7 @@ table.track td, table.compare td { width: 26%; }
 @media (max-width: 699px) {
   table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display: block; width: auto; }
+  table.stack caption { display: block; }
   table.stack tr { padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
   table.stack th, table.stack td { border: 0; padding: var(--s1) 0; }
   table.stack td[data-label]:not([data-label=""])::before {
