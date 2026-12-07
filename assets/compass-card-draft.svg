@@ -1,9 +1,9 @@
-<svg viewBox="0 0 640 1206" width="640" height="1206" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 640 1138" width="640" height="1138" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title>The compass card (Draft, Future17 Team 20 for Proxima Consulting)</title>
-<rect width="640" height="1206" fill="#FFFFFF"/>
-<rect x="1" y="1" width="638" height="1204" fill="none" stroke="#0B4F54" stroke-width="2"/>
+<rect width="640" height="1138" fill="#FFFFFF"/>
+<rect x="1" y="1" width="638" height="1136" fill="none" stroke="#0B4F54" stroke-width="2"/>
 <text x="40" y="56" font-family="Charter, &quot;Bitstream Charter&quot;, &quot;Sitka Text&quot;, Cambria, Georgia, serif" font-size="28" font-weight="700" fill="#0B4F54">The compass card</text>
-<text x="40" y="84" font-size="15" fill="#44546A">Responsible Technology Compass · ten dimensions and their draft key questions</text>
+<text x="40" y="84" font-size="15" fill="#44546A">Responsible Technology Compass · ten dimensions and twenty decisions</text>
 <circle cx="320" cy="300" r="150" fill="#F1F4F3" stroke="#138B92" stroke-width="2"/>
 <circle cx="320" cy="300" r="62" fill="#0B4F54"/>
 <text x="320" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">The decision</text>
@@ -22,48 +22,35 @@
 <text x="320" y="488" text-anchor="middle" font-size="17" font-weight="700" fill="#0B4F54">P3 Planet</text>
 <circle cx="170" cy="300" r="7" fill="#0B4F54"/>
 <text x="148" y="306" text-anchor="end" font-size="17" font-weight="700" fill="#0B4F54">P4 Privacy</text>
-<text x="40" y="522" font-family="Charter, &quot;Bitstream Charter&quot;, &quot;Sitka Text&quot;, Cambria, Georgia, serif" font-size="19" font-weight="700" fill="#0B4F54">Core dimensions</text>
+<text x="40" y="522" font-family="Charter, &quot;Bitstream Charter&quot;, &quot;Sitka Text&quot;, Cambria, Georgia, serif" font-size="19" font-weight="700" fill="#0B4F54">Core dimensions and their decisions</text>
 <line x1="40" x2="600" y1="534" y2="534" stroke="#C9D6D5" stroke-width="1"/>
 <text x="40" y="562" font-size="16" font-weight="700" fill="#0B4F54">P1</text>
 <text x="80" y="562" font-size="16" font-weight="700" fill="#1D2B2F">People</text>
-<text x="210" y="562" font-size="15" fill="#1D2B2F">Who gains, and who carries the cost or risk,</text>
-<text x="210" y="583" font-size="15" fill="#1D2B2F">inside and outside the organisation?</text>
+<text x="210" y="562" font-size="15" fill="#1D2B2F">Impact · Communication · Collaboration</text>
+<text x="210" y="583" font-size="15" fill="#1D2B2F">Fairness and Accessibility · Redress</text>
 <text x="40" y="618" font-size="16" font-weight="700" fill="#0B4F54">P2</text>
 <text x="80" y="618" font-size="16" font-weight="700" fill="#1D2B2F">Purpose</text>
-<text x="210" y="618" font-size="15" fill="#1D2B2F">Why do we need it, and would keeping, repairing or</text>
-<text x="210" y="639" font-size="15" fill="#1D2B2F">reusing what we have be enough?</text>
+<text x="210" y="618" font-size="15" fill="#1D2B2F">Alignment · Necessity · Alternatives</text>
+<text x="210" y="639" font-size="15" fill="#1D2B2F">Benefits and Costs · Review and Exit</text>
 <text x="40" y="674" font-size="16" font-weight="700" fill="#0B4F54">P3</text>
 <text x="80" y="674" font-size="16" font-weight="700" fill="#1D2B2F">Planet</text>
-<text x="210" y="674" font-size="15" fill="#1D2B2F">What will it cost the planet to make, run and</text>
-<text x="210" y="695" font-size="15" fill="#1D2B2F">retire?</text>
-<text x="40" y="730" font-size="16" font-weight="700" fill="#0B4F54">P4</text>
-<text x="80" y="730" font-size="16" font-weight="700" fill="#1D2B2F">Privacy</text>
-<text x="210" y="730" font-size="15" fill="#1D2B2F">What data does it collect, where is it kept, and</text>
-<text x="210" y="751" font-size="15" fill="#1D2B2F">who can see it?</text>
-<text x="40" y="804" font-family="Charter, &quot;Bitstream Charter&quot;, &quot;Sitka Text&quot;, Cambria, Georgia, serif" font-size="19" font-weight="700" fill="#0B4F54">Sub-dimensions</text>
-<line x1="40" x2="600" y1="816" y2="816" stroke="#C9D6D5" stroke-width="1"/>
-<text x="40" y="844" font-size="16" font-weight="700" fill="#0B4F54">EQ</text>
-<text x="80" y="844" font-size="16" font-weight="700" fill="#1D2B2F">Equity</text>
-<text x="210" y="844" font-size="15" fill="#1D2B2F">Does it work fairly for everyone it affects?</text>
-<text x="40" y="879" font-size="16" font-weight="700" fill="#0B4F54">AC</text>
-<text x="80" y="879" font-size="16" font-weight="700" fill="#1D2B2F">Accountability</text>
-<text x="210" y="879" font-size="15" fill="#1D2B2F">Who owns the decision, and who can step in if it</text>
-<text x="210" y="900" font-size="15" fill="#1D2B2F">goes wrong?</text>
-<text x="40" y="935" font-size="16" font-weight="700" fill="#0B4F54">SE</text>
-<text x="80" y="935" font-size="16" font-weight="700" fill="#1D2B2F">Security</text>
-<text x="210" y="935" font-size="15" fill="#1D2B2F">What happens if it fails, is breached or is</text>
-<text x="210" y="956" font-size="15" fill="#1D2B2F">misused?</text>
-<text x="40" y="991" font-size="16" font-weight="700" fill="#0B4F54">AX</text>
-<text x="80" y="991" font-size="16" font-weight="700" fill="#1D2B2F">Accessibility</text>
-<text x="210" y="991" font-size="15" fill="#1D2B2F">Can everyone use it, including people with</text>
-<text x="210" y="1012" font-size="15" fill="#1D2B2F">disabilities?</text>
-<text x="40" y="1047" font-size="16" font-weight="700" fill="#0B4F54">GO</text>
-<text x="80" y="1047" font-size="16" font-weight="700" fill="#1D2B2F">Governance</text>
-<text x="210" y="1047" font-size="15" fill="#1D2B2F">Are the rules, roles and oversight for this</text>
-<text x="210" y="1068" font-size="15" fill="#1D2B2F">technology clear?</text>
-<text x="40" y="1103" font-size="16" font-weight="700" fill="#0B4F54">TR</text>
-<text x="80" y="1103" font-size="16" font-weight="700" fill="#1D2B2F">Transparency</text>
-<text x="210" y="1103" font-size="15" fill="#1D2B2F">Can we explain how it works, and why we chose it?</text>
-<text x="40" y="1156" font-size="13" fill="#44546A">Draft, Future17 Team 20 for Proxima Consulting · 6 December 2026.</text>
-<text x="40" y="1174" font-size="13" fill="#44546A">The key questions are drafts; the final wording will replace them.</text>
+<text x="210" y="674" font-size="15" fill="#1D2B2F">Lifecycle Effects</text>
+<text x="210" y="695" font-size="15" fill="#1D2B2F">Intergenerational and Non-human Effects</text>
+<text x="210" y="716" font-size="15" fill="#1D2B2F">Reduction · Claims and End of Life</text>
+<text x="210" y="737" font-size="15" fill="#1D2B2F">Commitments</text>
+<text x="40" y="772" font-size="16" font-weight="700" fill="#0B4F54">P4</text>
+<text x="80" y="772" font-size="16" font-weight="700" fill="#1D2B2F">Privacy</text>
+<text x="210" y="772" font-size="15" fill="#1D2B2F">Collection · Use and Sharing · Notice</text>
+<text x="210" y="793" font-size="15" fill="#1D2B2F">Rights and Retention · <tspan xml:lang="mi">Māori</tspan> Data Governance</text>
+<text x="40" y="846" font-family="Charter, &quot;Bitstream Charter&quot;, &quot;Sitka Text&quot;, Cambria, Georgia, serif" font-size="19" font-weight="700" fill="#0B4F54">Sub-dimensions</text>
+<line x1="40" x2="600" y1="858" y2="858" stroke="#C9D6D5" stroke-width="1"/>
+<text x="40" y="886" font-size="16" font-weight="700" fill="#0B4F54">EQ</text><text x="80" y="886" font-size="16" font-weight="700" fill="#1D2B2F">Equity</text>
+<text x="40" y="912" font-size="16" font-weight="700" fill="#0B4F54">AC</text><text x="80" y="912" font-size="16" font-weight="700" fill="#1D2B2F">Accountability</text>
+<text x="40" y="938" font-size="16" font-weight="700" fill="#0B4F54">SE</text><text x="80" y="938" font-size="16" font-weight="700" fill="#1D2B2F">Security</text>
+<text x="40" y="964" font-size="16" font-weight="700" fill="#0B4F54">AX</text><text x="80" y="964" font-size="16" font-weight="700" fill="#1D2B2F">Accessibility</text>
+<text x="40" y="990" font-size="16" font-weight="700" fill="#0B4F54">GO</text><text x="80" y="990" font-size="16" font-weight="700" fill="#1D2B2F">Governance</text>
+<text x="40" y="1016" font-size="16" font-weight="700" fill="#0B4F54">TR</text><text x="80" y="1016" font-size="16" font-weight="700" fill="#1D2B2F">Transparency</text>
+<text x="40" y="1046" font-size="15" fill="#1D2B2F">These apply across every core dimension.</text>
+<text x="40" y="1088" font-size="13" fill="#44546A">Draft, Future17 Team 20 for Proxima Consulting · 6 December 2026.</text>
+<text x="40" y="1106" font-size="13" fill="#44546A">The descriptions, target SDGs, decisions and definitions are as at 8 December 2026.</text>
 </svg>

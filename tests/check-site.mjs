@@ -14,7 +14,8 @@ const SOURCE_PAGES = new Set(['sources.html', 'report.html']);
 const VOID = new Set(['meta', 'link', 'img', 'input', 'br', 'hr', 'source', 'col', 'path', 'circle', 'rect', 'line', 'polygon', 'stop']);
 const FORBIDDEN = [
   [/pending m[aā]ori review/i, '"pending Māori review"'],
-  [/\blead(s)?\b(?! to)/i, '"lead" (role title)'],
+  // the verb is allowed: "lead to", and the framework document's "would lead the organisation to change course" (P2D5, verbatim)
+  [/\blead(s)?\b(?! to| the organisation to)/i, '"lead" (role title)'],
   [/Wai 1835/, 'Wai 1835'],
   [/South Africa/i, 'South Africa'],
   [/\bSAST\b/, 'SAST'],
@@ -199,6 +200,47 @@ for (const [f, { html }] of Object.entries(parsed)) {
   const all = (html.match(/class="chip chip-tiriti"/g) || []).length;
   const ok = (html.match(/(?:href="(?:tiriti\.html)?#tiriti-status">|<p class="status-line" id="tiriti-status">)<span class="chip chip-tiriti"/g) || []).length;
   if (all !== ok) note(f, `${all - ok} Te Tiriti chip(s) not linked to the status line`);
+}
+// the compass framework: the draft key questions are gone everywhere; each core dimension shows five decisions and its target SDG rows; each sub-dimension has a definition
+for (const f of [...pages, 'assets/compass-card-draft.svg', 'assets/data.js', 'assets/vendor-questions-draft.csv']) {
+  const s = parsed[f] ? parsed[f].html : fs.readFileSync(path.join(SITE, f), 'utf8');
+  const m = s.match(/key[\s\u00a0]+questions?/i) || s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').match(/key\s+questions?/i);
+  if (m) note(f, `mentions "${m[0]}"; the framework no longer has key questions`);
+}
+{
+  const SDG_ROWS = { P1: 3, P2: 2, P3: 3, P4: 2 };
+  const DIM_KEYS = { core: ['angle', 'code', 'decisions', 'description', 'kind', 'name', 'sdgs', 'sources'], sub: ['angle', 'code', 'definition', 'kind', 'name'] };
+  const allSourceLinks = new Set(C.sources.groups.flatMap((g) => g.items).flatMap((i) => [...i.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map((m) => m[1])));
+  for (const d of C.dimensions) {
+    const keys = Object.keys(d).sort().join();
+    if (keys !== DIM_KEYS[d.kind].join()) note('src/content.json', `dimension ${d.code} has fields ${keys}; expected ${DIM_KEYS[d.kind].join()}`);
+    if (d.kind === 'sub' && !(typeof d.definition === 'string' && d.definition.trim().length > 20)) note('src/content.json', `sub-dimension ${d.code} has no definition`);
+    if (d.kind === 'core') {
+      if (!Array.isArray(d.description) || d.description.length !== 2 || d.description.some((p) => !p.trim())) note('src/content.json', `core dimension ${d.code} does not have two description paragraphs`);
+      if ((d.decisions || []).length !== 5 || d.decisions.some((x, i) => x.code !== `${d.code}D${i + 1}` || !x.name || !x.text)) note('src/content.json', `core dimension ${d.code} does not have five decisions ${d.code}D1 to ${d.code}D5`);
+      if ((d.sdgs || []).length !== SDG_ROWS[d.code]) note('src/content.json', `core dimension ${d.code} has ${(d.sdgs || []).length} target SDGs; expected ${SDG_ROWS[d.code]}`);
+      for (const src of d.sources || []) if (!allSourceLinks.has(src.link)) note('src/content.json', `source of ${d.code} not in the source list: ${src.title}`);
+    }
+  }
+  for (const f of ['compass.html', 'report.html']) {
+    const html = parsed[f].html;
+    for (const d of C.dimensions) {
+      const id = 'dim-' + d.code.toLowerCase();
+      if (d.kind === 'core') {
+        const sec = (html.match(new RegExp(`<section class="block dim-block" id="${id}"[\\s\\S]*?</section>`)) || [''])[0];
+        if (!sec) { note(f, `no block for core dimension ${d.code}`); continue; }
+        const dec = (sec.match(/<div class="decision"/g) || []).length;
+        if (dec !== 5) note(f, `core dimension ${d.code} shows ${dec} decisions, not 5`);
+        const tbody = (sec.match(/<tbody[\s\S]*?<\/tbody>/) || [''])[0];
+        const rows = (tbody.match(/<tr\b/g) || []).length;
+        if (rows !== SDG_ROWS[d.code]) note(f, `core dimension ${d.code} shows ${rows} target SDG rows, not ${SDG_ROWS[d.code]}`);
+        if (!/class="sources"/.test(sec)) note(f, `core dimension ${d.code} block has no sources line`);
+      } else {
+        const def = html.match(new RegExp(`<div class="definition" id="${id}"><dt>[\\s\\S]*?</dt><dd>([\\s\\S]*?)</dd>`));
+        if (!def || !def[1].replace(/<[^>]+>/g, '').trim()) note(f, `sub-dimension ${d.code} has no definition`);
+      }
+    }
+  }
 }
 // figure numbering is continuous in the report
 const nums = [...parsed['report.html'].html.matchAll(/class="fig-num">Figure&nbsp;(\d+)\./g)].map((m) => +m[1]);

@@ -15,8 +15,12 @@ const MI_RE = new RegExp('(?<![\\p{L}])(' + [...C.mi].sort((a, b) => b.length - 
 const mi = (html) => html.replace(MI_RE, '<span lang="mi">$1</span>');
 const links = (html) => html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, href) => `<a href="${href}">${txt}</a>`);
 const nbsp = (html) => html.replace(/\b(SDGs?|Article|Figure|target|indicator|field|fields|Fig\.) (\d)/g, '$1&nbsp;$2');
-/** Text to HTML: escape, te reo spans, [links](href), non-breaking spaces. */
-const t = (s) => nbsp(links(mi(esc(s))));
+/** Text to HTML: escape, te reo spans, [links](href), non-breaking spaces. Link addresses are set aside first, so a te reo word in a URL is never wrapped. */
+const t = (s) => {
+  const hrefs = [];
+  const kept = esc(s).replace(/\]\(([^)\s]+)\)/g, (m, href) => `](\u0000${hrefs.push(href) - 1}\u0000)`);
+  return nbsp(links(mi(kept).replace(/\u0000(\d+)\u0000/g, (m, i) => hrefs[+i])));
+};
 const plain = (s) => String(s).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const attr = (s) => esc(plain(s));
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -161,7 +165,7 @@ function cardSVG() {
   parts.push(`<rect width="${W}" height="HEIGHT" fill="#FFFFFF"/>`);
   parts.push(`<rect x="1" y="1" width="${W - 2}" height="HEIGHT2" fill="none" stroke="#0B4F54" stroke-width="2"/>`);
   parts.push(`<text x="40" y="56" font-family="${SERIF}" font-size="28" font-weight="700" fill="#0B4F54">The compass card</text>`);
-  parts.push(`<text x="40" y="84" font-size="15" fill="#44546A">Responsible Technology Compass · ten dimensions and their draft key questions</text>`);
+  parts.push(`<text x="40" y="84" font-size="15" fill="#44546A">Responsible Technology Compass · ten dimensions and twenty decisions</text>`);
   parts.push(`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#F1F4F3" stroke="#138B92" stroke-width="2"/>`);
   parts.push(`<circle cx="${cx}" cy="${cy}" r="62" fill="#0B4F54"/>`);
   parts.push(`<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">The decision</text>`);
@@ -181,24 +185,37 @@ function cardSVG() {
     parts.push(`<text x="${lx}" y="${r1(ly + dy)}" text-anchor="${anchor}" font-size="17" font-weight="700" fill="#0B4F54">${d.code} ${t(d.name)}</text>`);
   }
   let y = cy + R + 72;
-  const block = (title, list) => {
+  const heading = (title) => {
     parts.push(`<text x="40" y="${y}" font-family="${SERIF}" font-size="19" font-weight="700" fill="#0B4F54">${title}</text>`);
     y += 12;
     parts.push(`<line x1="40" x2="${W - 40}" y1="${y}" y2="${y}" stroke="#C9D6D5" stroke-width="1"/>`);
     y += 28;
-    for (const d of list) {
-      const lines = wrap(d.question, 50);
-      parts.push(`<text x="40" y="${y}" font-size="16" font-weight="700" fill="#0B4F54">${d.code}</text>`);
-      parts.push(`<text x="80" y="${y}" font-size="16" font-weight="700" fill="#1D2B2F">${t(d.name)}</text>`);
-      lines.forEach((ln, i) => parts.push(`<text x="210" y="${y + i * 21}" font-size="15" fill="#1D2B2F">${t(ln)}</text>`));
-      y += Math.max(1, lines.length) * 21 + 14;
-    }
-    y += 18;
   };
-  block('Core dimensions', core);
-  block('Sub-dimensions', sub);
+  // Items packed into lines of at most n characters, joined by a middle dot; an item is never split unless it is longer than a line.
+  const pack = (items, n) => {
+    const out = []; let cur = '';
+    for (const it of items) {
+      const next = cur ? cur + ' · ' + it : it;
+      if (cur && next.length > n) { out.push(cur); cur = it; } else cur = next;
+    }
+    if (cur) out.push(cur);
+    return out.flatMap((ln) => (ln.length > n ? wrap(ln, n) : [ln]));
+  };
+  const row = (code, name, lines) => {
+    parts.push(`<text x="40" y="${y}" font-size="16" font-weight="700" fill="#0B4F54">${code}</text>`);
+    parts.push(`<text x="80" y="${y}" font-size="16" font-weight="700" fill="#1D2B2F">${t(name)}</text>`);
+    lines.forEach((ln, i) => parts.push(`<text x="210" y="${y + i * 21}" font-size="15" fill="#1D2B2F">${t(ln)}</text>`));
+    y += Math.max(1, lines.length) * 21 + 14;
+  };
+  heading('Core dimensions and their decisions');
+  for (const d of core) row(d.code, d.name, pack(d.decisions.map((x) => x.name), 46));
+  y += 18;
+  heading('Sub-dimensions');
+  for (const d of sub) { parts.push(`<text x="40" y="${y}" font-size="16" font-weight="700" fill="#0B4F54">${d.code}</text><text x="80" y="${y}" font-size="16" font-weight="700" fill="#1D2B2F">${t(d.name)}</text>`); y += 26; }
+  parts.push(`<text x="40" y="${y + 4}" font-size="15" fill="#1D2B2F">${t(C.compass.cardSubLine)}</text>`);
+  y += 46;
   parts.push(`<text x="40" y="${y}" font-size="13" fill="#44546A">Draft, Future17 Team 20 for Proxima Consulting · ${C.meta.date}.</text>`);
-  parts.push(`<text x="40" y="${y + 18}" font-size="13" fill="#44546A">The key questions are drafts; the final wording will replace them.</text>`);
+  parts.push(`<text x="40" y="${y + 18}" font-size="13" fill="#44546A">${t(C.compass.note)}</text>`);
   const H = y + 50;
   const body = parts.join('\n').replace('HEIGHT2', H - 2).replace('HEIGHT', H);
   return { H, svg: (attrs) => `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${SANS}" xmlns="http://www.w3.org/2000/svg"${attrs}>\n<title>The compass card (${esc(C.meta.svgTitle)})</title>\n${body}\n</svg>\n` };
@@ -206,7 +223,7 @@ function cardSVG() {
 
 /* ---------- figures: content ---------- */
 const figInstrument = () => figure('instrument', `<dl class="trio">
-<div><dt>The Compass Framework</dt><dd>The reference card: ten dimensions, each with a draft key question.</dd></div>
+<div><dt>The Compass Framework</dt><dd>The reference card: ten dimensions, with five decisions for each core dimension.</dd></div>
 <div><dt>The Visual Compass Model</dt><dd>The wheel: a triage first, then how deep the checks go.</dd></div>
 <div><dt>The Implementation Playbook</dt><dd>The procedure and its record: five steps, three tiers, one decision record.</dd></div>
 </dl>`);
@@ -232,7 +249,7 @@ const figTrigger = () => figure('trigger', `<div class="flow">
 <div class="flow-branch flow-held"><p class="flow-label"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg> ${t(C.tiriti.flow.heldLabel)}</p><p>${t(C.tiriti.flow.held)}</p></div>
 <div class="flow-branch flow-clear"><p class="flow-label"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 8.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg> ${t(C.tiriti.flow.clearLabel)}</p><p>${t(C.tiriti.flow.clear)}</p></div>
 </div></div>`);
-const figCard = () => figure('card', `<img class="card-img" src="assets/${C.svgFiles.card}" width="640" height="${CARD.H}" alt="The compass card: a dial with the four core dimensions at north, east, south and west and the six sub-dimensions inside it, followed by each dimension’s draft key question. The table on this page has the same content.">`, 'fig-card');
+const figCard = () => figure('card', `<img class="card-img" src="assets/${C.svgFiles.card}" width="640" height="${CARD.H}" alt="The compass card: a dial with the four core dimensions at north, east, south and west and the six sub-dimensions inside it, followed by the names of each core dimension’s five decisions and the six sub-dimensions, which apply across every core dimension. This page sets out the same content in full.">`, 'fig-card');
 const figWheel = (mode) => figure('wheel', wheelSVG() + (mode === 'page' ? `<p class="wheel-caption" id="wheel-caption" aria-live="polite">${t(C.model.captions.none)}</p>` : ''), 'fig-wheel');
 function figTrack() {
   const steps = C.playbook.steps;
@@ -331,16 +348,33 @@ function rTiriti(L) {
 }
 function rCompass(L) {
   const s = C.compass;
+  const core = C.dimensions.filter((d) => d.kind === 'core');
+  const sub = C.dimensions.filter((d) => d.kind === 'sub');
+  const anchor = (d) => 'dim-' + d.code.toLowerCase();
   const rows = C.dimensions.map((d) => [
-    { html: `<strong>${d.code}</strong>` },
-    `${t(d.name)}<span class="cell-note">${t(d.kind === 'core' ? s.coreLabel : s.subLabel)}</span>`,
-    t(d.question),
-    t(cap1(d.status))
+    { html: `<a href="#${anchor(d)}"><strong>${d.code}</strong></a>` },
+    t(d.name),
+    t(d.kind === 'core' ? s.coreLabel : s.subLabel),
+    t(d.kind === 'core' ? d.description[0] : d.definition)
   ]);
+  const block = (d) => {
+    const hid = slug(d.code + ' ' + d.name);
+    const sdgRows = d.sdgs.map((x) => [{ html: `<strong>${t(x.target)}</strong> (${t(x.goal)})` }, t(x.text)]);
+    return `<section class="block dim-block" id="${uid(anchor(d))}" aria-labelledby="${hid}">` + h(L + 1, `${d.code} ${d.name}`, hid) +
+      d.description.map((p) => P(p)).join('') +
+      `<p class="part-head">${t(s.sdgHeading)}</p>` +
+      table({ caption: `${d.name}: ${s.sdgHeading.toLowerCase().replace('sdgs', 'SDGs')}`, cols: s.sdgCols, rows: sdgRows, captionHidden: true, cls: 'dim-sdgs' }) +
+      `<p class="part-head">${t(s.decisionsLead)}</p>` +
+      `<dl class="rings decisions">${d.decisions.map((x) => `<div class="decision" id="${uid(x.code.toLowerCase())}"><dt>${t(x.name)} <span class="muted">(${x.code})</span></dt><dd>${t(x.text)}</dd></div>`).join('')}</dl>` +
+      sources(d.sources.map((x) => x.title).join('; ')) + `</section>`;
+  };
   return P(s.standfirst, 'lede') + P(s.theory) + P(s.lens) +
     h(L, 'Ten dimensions', 'dimensions') +
-    table({ caption: 'The ten dimensions, their draft key questions and status', cols: s.tableCols, rows, rowIds: C.dimensions.map((d) => 'dim-' + d.code.toLowerCase()) }) +
+    table({ caption: s.tableCaption, cols: s.tableCols, rows, cls: 'dim-summary' }) +
     P(s.note, 'note') +
+    h(L, s.coreHeading, 'core-dimensions') + core.map(block).join('') +
+    h(L, s.subHeading, 'sub-dimensions') + P(s.subIntro) + P(s.subNote, 'note') +
+    `<dl class="rings definitions">${sub.map((d) => `<div class="definition" id="${uid(anchor(d))}"><dt>${t(d.name)} <span class="muted">(${d.code})</span></dt><dd>${t(d.definition)}</dd></div>`).join('')}</dl>` +
     h(L, 'The compass card', 'compass-card') + P(s.cardNote) + figCard() +
     `<p><a class="btn btn-secondary" href="assets/${C.svgFiles.card}" download="${C.svgFiles.card}">${t(s.download)}</a></p>` +
     sources(C.sources.perSection.compass);
@@ -739,7 +773,7 @@ const reportDesc = {
   'in-one-minute': 'aim, users, scope, method, the three deliverables and status',
   'why-a-compass': 'the brief, what Proxima asked for, the Proxima Way',
   'te-tiriti': 'the front door to the compass and the foundation under it',
-  'compass-framework': 'ten dimensions and their draft key questions',
+  'compass-framework': 'ten dimensions, their descriptions and decisions',
   'visual-compass-model': 'a wheel with a triage first',
   'implementation-playbook': 'tiers, five steps, vendor questions, decision record, sign-off, red lines',
   'three-bearings': 'one worked example per tier, compared',
