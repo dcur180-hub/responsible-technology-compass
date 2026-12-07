@@ -399,12 +399,14 @@ function rVendorForm(L) {
   }).join('');
   return `<form id="vendor-form" class="tool" action="#vendor-questions" novalidate>
 <button type="submit" disabled hidden></button>
-<div class="tally-bar"><p class="tally" id="vendor-tally" role="status">0 of ${qi} answered.</p><progress id="vendor-progress" max="${qi}" value="0" aria-hidden="true" data-js hidden></progress></div>
+<noscript><p class="note">${t(p.vendorNoscript)}</p></noscript>
+<p class="note tool-failed" hidden>${t(C.tools.failed)}</p>
+<div class="tally-bar" data-js hidden><p class="tally" id="vendor-tally" role="status"></p><progress id="vendor-progress" max="${qi}" value="0" aria-hidden="true" data-js hidden></progress></div>
 ${areas}
 </form>
-<div class="tool-after">` +
+<div class="tool-after"><div data-js hidden>` +
     h(L + 1, p.followHeading, 'follow-up-tasks') +
-    `<ul id="vendor-followups" class="followups"><li class="muted">${t(p.followEmpty)}</li></ul>
+    `<ul id="vendor-followups" class="followups"><li class="muted">${t(p.followEmpty)}</li></ul></div>
 <div class="actions">
 <button type="button" class="btn" id="vendor-csv" data-js hidden>${t(p.csvAnswers)}</button>
 <a class="btn btn-secondary" href="assets/${C.csv.file}" download="${C.csv.file}">${t(p.csvBlank)}</a>
@@ -438,6 +440,7 @@ function rLogForm(L) {
 <p class="print-only print-head">Decision record · ${t(C.meta.title)} · draft template</p>
 <p class="hint">${t(p.formIntro)}</p>
 <noscript><p class="note">Saving, copying and clearing the record need JavaScript. You can still type in the fields and print the page.</p></noscript>
+<p class="note tool-failed" hidden>${t(C.tools.failed)}</p>
 <div class="log-grid">${f.map(field).join('')}</div>
 <p class="save-state" id="log-save">${t(p.formEmpty)}</p>
 <div class="actions" data-js hidden>
@@ -558,6 +561,7 @@ ${x.help ? `<p class="hint" id="${helpId}">${t(x.help)}</p>` : ''}
   }).join('');
   return `<p>${t(q.intro)}</p>
 <noscript><p class="note">${t(q.noscript)}</p></noscript>
+<p class="note tool-failed" hidden>${t(C.tools.failed)}</p>
 <div class="presets" data-js hidden><p class="presets-intro" id="presets-intro">${t(q.presetsIntro)}</p>
 <ul class="preset-list" aria-labelledby="presets-intro">${C.presets.map((p) => `<li><button type="button" class="btn btn-secondary" data-preset="${p.id}">${t(p.label)}</button></li>`).join('')}</ul></div>
 <div class="bearing-tool">
@@ -570,7 +574,7 @@ ${fs}
 <div class="bearing-out">
 <p class="print-only print-head">${t(C.meta.title)} · draft bearing</p>
 <div id="bearing-result" class="bearing-card" hidden></div>
-<p class="bearing-empty" id="bearing-empty">${t('Your bearing appears here once you have answered the questions and pressed “Take the bearing”.')}</p>
+<p class="bearing-empty" id="bearing-empty" data-js hidden>${t('Your bearing appears here once you have answered the questions and pressed “Take the bearing”.')}</p>
 <p class="action-status" id="bearing-status" role="status"></p>
 <div class="copy-fallback" id="bearing-fallback" hidden></div>
 </div>
@@ -582,7 +586,7 @@ ${sources(C.sources.perSection.bearing)}`;
 /* ---------- page shell ---------- */
 // Content hash on asset URLs, so a browser never runs a stale copy after an update.
 const ver = (f) => { const p = path.join(SITE, f); return fs.existsSync(p) ? crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0, 8) : '0'; };
-const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+const CSP = "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 function navList(current) {
   return `<ul>${C.nav.map((n) => `<li><a href="${n.page}"${n.page === current ? ' aria-current="page"' : ''}>${t(n.title)}</a></li>`).join('')}</ul>`;
 }
@@ -798,11 +802,12 @@ const data = {
   redLines: C.playbook.redLines,
   maoriRedStart: C.tiriti.maoriRed.start,
   examples: Object.fromEntries(C.examples.items.map((e) => [e.tier, e.id])),
-  vendor: C.vendor.map((a) => ({ area: a.area, questions: a.questions })),
+  vendor: C.vendor.map((a) => ({ id: a.id, area: a.area, questions: a.questions })),
   vendorAnswers: C.playbook.vendorAnswers,
   csv: C.csv,
-  log: { fields: C.playbook.logFields.map((f) => ({ n: f.n, label: f.label })), saved: C.playbook.formSaved, blocked: C.playbook.formBlocked, empty: C.playbook.formEmpty, copied: C.playbook.formCopied, cleared: C.playbook.formCleared, restored: C.playbook.formRestored, f4Options: C.triage.questions[0].options },
-  vendorText: { followEmpty: C.playbook.followEmpty, owner: C.playbook.taskOwner, date: C.playbook.taskDate },
+  tools: C.tools,
+  log: { fields: C.playbook.logFields.map((f) => ({ n: f.n, label: f.label })), saved: C.playbook.formSaved, blocked: C.playbook.formBlocked, empty: C.playbook.formEmpty, copied: C.playbook.formCopied, cleared: C.playbook.formCleared, restored: C.playbook.formRestored, tooLong: C.playbook.formTooLong, savedNoTime: C.playbook.formSavedNoTime, alreadyEmpty: C.playbook.formAlreadyEmpty, undoHint: C.playbook.formUndoHint, copyTitle: C.playbook.formCopyTitle, f4Options: C.triage.questions[0].options },
+  vendorText: { followEmpty: C.playbook.followEmpty, owner: C.playbook.taskOwner, date: C.playbook.taskDate, notSet: C.playbook.vendorNotSet, tally: C.playbook.vendorTally, tallyUnsure: C.playbook.vendorTallyUnsure, tallyNo: C.playbook.vendorTallyNo, downloaded: C.playbook.vendorDownloaded },
   model: { captions: C.model.captions, stops: C.model.walk.stops, walk: C.model.walk }
 };
 fs.writeFileSync(path.join(SITE, 'assets', 'data.js'), '/* Generated by build/build.mjs from src/content.json. Do not edit by hand. */\nwindow.COMPASS = ' + JSON.stringify(data) + ';\n', 'utf8');

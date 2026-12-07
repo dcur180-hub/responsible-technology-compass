@@ -62,6 +62,7 @@ for (const f of pages) {
   if (/\sstyle="/.test(html)) note(f, 'inline style attribute (blocked by CSP)');
   if (/<script(?![^>]*\ssrc=)[^>]*>/.test(html)) note(f, 'inline script');
   if (!/http-equiv="Content-Security-Policy"/.test(html)) note(f, 'no CSP meta');
+  if (/img-src[^;"]*data:/.test(html)) note(f, 'CSP allows data: images, which nothing uses');
   // forms: nothing typed may reach the address bar or the host, with scripts on, off or failing
   if (!/form-action 'none'/.test(html)) note(f, "CSP does not set form-action 'none'");
   if (/<(button|input|select|textarea)\b[^>]*\sform(action)?=/.test(html)) note(f, 'control with a form or formaction attribute');

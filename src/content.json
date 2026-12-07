@@ -267,7 +267,7 @@
       }
     ],
     "clientHigher": "The client asks for a higher tier.",
-    "unsureNote": "Unsure means go up a tier: an Unsure answer counts as Yes.",
+    "unsureNote": "An Unsure answer counts as Yes.",
     "take": "Take the bearing",
     "clear": "Start again",
     "presetsIntro": "Or start from a real decision:",
@@ -276,8 +276,8 @@
       "std": "Choose Yes, No or Unsure for the Standard triggers.",
       "full": "Choose Yes, No or Unsure for the Full triggers."
     },
-    "presetPrompt": "Questions 2 and 3 are filled in for “{label}”. Now answer question 1, the Māori data trigger, and take the bearing.",
-    "presetDone": "Questions 2 and 3 are filled in for “{label}”, and your answer to question 1 is kept.",
+    "presetPrompt": "The tier questions are filled in for “{label}”. Now answer question 1, the Māori data trigger, and take the bearing.",
+    "presetDone": "The tier questions are filled in for “{label}”, and your answer to question 1 is kept.",
     "rulesHeading": "How the tier is set",
     "rules": [
       "Question 1, the Māori data trigger, is always answered first. Involved or Unclear sends the decision to Full on its own: sign-off is held until the rights holders agree a route, permission is sought at each later step, and the Māori data red lines are added. Not involved is recorded in decision log field 4.",
@@ -300,7 +300,7 @@
         "clear": "Not involved; recorded in decision log field 4."
       },
       "raisedMaori": "Māori data or knowledge is involved or unclear, so the decision goes to Full: full eyes, full disclosure.",
-      "raisedUnsure": "Unsure means go up a tier: your Unsure answer raised the tier.",
+      "raisedUnsure": "Your Unsure answer counted as Yes and raised the tier.",
       "raisedClient": "Raised one tier at the client’s request.",
       "clientCannot": "The client asked for a higher tier, but Full is already the highest tier.",
       "maoriRedPrefix": "Māori data:",
@@ -312,7 +312,12 @@
       "print": "Print bearing",
       "illustrative": "(illustrative)",
       "changed": "Your answers changed. The bearing has been updated.",
-      "incomplete": "Your answers changed and the bearing is no longer complete. Answer the questions marked below, then take the bearing again."
+      "incomplete": "Your answers changed and the bearing is no longer complete. Answer the marked questions, then take the bearing again.",
+      "presetClient": "The client box is cleared.",
+      "whyUnsure": {
+        "standard": "You answered Unsure on the Standard triggers: personal information, heavy reliance on one supplier, or material energy or hardware impacts.",
+        "full": "You answered Unsure on the Full triggers: serious or hard-to-reverse harm, decisions about people (eligibility, pricing, hiring, access), or biometrics."
+      }
     },
     "copyTemplate": [
       "Responsible Technology Compass · draft bearing · {date}",
@@ -839,7 +844,7 @@
   "playbook": {
     "standfirst": "The playbook turns any decision to buy, trial, renew or change digital technology into five steps. The tier sets how deep each step goes, and every decision leaves one record.",
     "start": "Start: any decision to buy, trial, renew or change digital technology. Always include option zero: keep, repair, reuse or do nothing.",
-    "rules": "Unsure means go up a tier. Checks build up: Standard adds to Quick, and Full adds to both. Clients can ask for a higher tier.",
+    "rules": "Unsure counts as Yes. Checks build up: Standard adds to Quick, and Full adds to both. Clients can ask for a higher tier.",
     "maoriLine": "The Māori data trigger comes first at every tier. Involved or unclear sends the decision to Full and holds sign-off (see [Te Tiriti o Waitangi](tiriti.html#maori-data-trigger)).",
     "tiersHeading": "Three tiers",
     "tiersCols": [
@@ -917,7 +922,13 @@
     "vendorIntro": "Five areas, asked at Evaluate: four for every decision, and a fifth on Māori data whenever the Māori data trigger is involved or unclear. Answer each question Yes, No, Unsure or N/A.",
     "vendorFormIntro": "The four main areas are also in a Microsoft Form that a vendor can fill in.",
     "vendorFormLink": "Answer the questions in the Microsoft Form",
-    "vendorPrivacy": "Your answers stay on this page; nothing is stored or sent anywhere.",
+    "vendorPrivacy": "Your answers are not stored or sent anywhere, so they are lost when you reload or close the page. Download your answers (CSV) before you leave.",
+    "vendorNoscript": "Counting answers, the owner and date fields for Unsure answers, the follow-up list and the answers download need JavaScript, which is turned off. You can still choose answers and print the page.",
+    "vendorTally": "The four main areas: {main} of {mainTotal} answered. Area {n}: {maori} of {maoriTotal} answered.",
+    "vendorTallyUnsure": "Unsure: {n}.",
+    "vendorTallyNo": "No: {n}.",
+    "vendorNotSet": "not set yet",
+    "vendorDownloaded": "Your answers are ready as {file}.",
     "vendorAnswers": [
       "Yes",
       "No",
@@ -1011,6 +1022,11 @@
     "formCleared": "Record cleared.",
     "formUndo": "Undo clear",
     "formRestored": "Record restored.",
+    "formTooLong": "Not saved: the record is too long to keep in this browser, so no copy is kept here. Copy it as text before you leave the page.",
+    "formSavedNoTime": "Saved in this browser only.",
+    "formAlreadyEmpty": "The record is already empty.",
+    "formUndoHint": "Use “Undo clear” to bring it back.",
+    "formCopyTitle": "Decision record (draft template)",
     "signoffHeading": "Sign-off and review by tier",
     "signoffCols": [
       "Tier",
@@ -1592,6 +1608,10 @@
       "caption": "Project dates, then the review cadences the playbook already contains.",
       "source": "Drawing: team; project schedule; UN DESA, sdgs.un.org for the 2030 horizon."
     }
+  },
+  "tools": {
+    "failed": "This tool did not load. Reload the page.",
+    "copyPrompt": "Press Ctrl+C (or Cmd+C) to copy."
   },
   "csv": {
     "cols": [
