@@ -374,7 +374,7 @@ function rCompass(L) {
     P(s.note, 'note') +
     h(L, s.coreHeading, 'core-dimensions') + core.map(block).join('') +
     h(L, s.subHeading, 'sub-dimensions') + P(s.subIntro) + P(s.subNote, 'note') +
-    `<dl class="rings definitions">${sub.map((d) => `<div class="definition" id="${uid(anchor(d))}"><dt>${t(d.name)} <span class="muted">(${d.code})</span></dt><dd>${t(d.definition)}</dd></div>`).join('')}</dl>` +
+    `<dl class="rings definitions">${sub.map((d) => `<div class="definition" id="${uid(anchor(d))}"><dt>${t(d.name)} <span class="muted">(${d.code})</span></dt><dd>${t(d.definition)}</dd></div>`).join('')}</dl>` + sources(s.subSources) +
     h(L, 'The compass card', 'compass-card') + P(s.cardNote) + figCard() +
     `<p><a class="btn btn-secondary" href="assets/${C.svgFiles.card}" download="${C.svgFiles.card}">${t(s.download)}</a></p>` +
     sources(C.sources.perSection.compass);

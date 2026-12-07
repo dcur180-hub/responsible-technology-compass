@@ -52,7 +52,7 @@ Do not edit the generated `.html` files or `assets/data.js` by hand: the next bu
 - a print running head in `assets/site.css` that does not match the title and draft line in `content.json`
 - a Te Tiriti status chip that does not link to the status line on the Te Tiriti page
 - the team's forbidden strings
-- any mention of key questions on a page, the compass card, `assets/data.js` or the CSV
+- a page, the compass card, `assets/data.js` or the CSV that still mentions the retired draft question for each dimension
 - a core dimension without two description paragraphs, its target SDG rows (3, 2, 3, 2) and exactly five decisions, in `content.json` and on the compass page and report; a sub-dimension without a definition; a dimension source missing from the source list
 
 ## Viewing locally
