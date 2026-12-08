@@ -333,16 +333,26 @@ function rTiriti(L) {
     h(L, 'The Māori data trigger', 'maori-data-trigger') +
     P(s.triggerLead) + `<blockquote class="pull trigger"><p>${t(s.trigger)}</p></blockquote>` + P(s.triggerRule) + figTrigger() +
     found +
+    h(L, s.partners.heading, 'maori-partners') + P(s.partners.intro) + UL(s.partners.items) +
+    h(L, s.tapu.heading, 'who-decides-tapu') + s.tapu.text.map((p) => P(p)).join('') +
     h(L, s.articlesHeading, 'articles') +
     table({ caption: s.articlesHeading, cols: s.articlesCols, rows: s.articles.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1]), t(r[2])]), captionHidden: true }) +
     P(s.articlesNote, 'note') +
     h(L, s.dimsHeading, 'dimension-statements') +
     table({ caption: s.dimsHeading, cols: s.dimsCols, rows: s.dims.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1]), t(r[2])]), captionHidden: true }) +
+    `<section class="block" aria-labelledby="maori-data-example">` + h(L, s.example.heading, 'maori-data-example') + P(s.example.intro) +
+    h(L + 1, s.example.hypoHeading, 'maori-example-decision') +
+    `<p class="kicker">${chip(C.chips.illustrative)}</p>` + P(s.example.hypoLead) +
+    `<ol class="steps-plain">${s.example.steps.map(([a, b]) => `<li><strong>${t(a)}:</strong> ${t(b)}</li>`).join('')}</ol>` +
+    h(L + 1, s.example.precedentHeading, 'maori-example-precedent') + s.example.precedent.map((p) => P(p)).join('') +
+    sources(s.example.sources) + `</section>` +
     h(L, s.maoriRed.heading, 'maori-red-lines') +
     P(s.maoriRed.startLabel) + UL(s.maoriRed.start, 'redlines') +
     P(s.maoriRed.proposedLabel) + UL(s.maoriRed.proposed, 'redlines') +
     h(L, s.wrong.heading, 'when-things-go-wrong') + P(s.wrong.intro) +
     `<ol class="steps-plain">${s.wrong.steps.map(([a, b]) => `<li><strong>${t(a)}:</strong> ${t(b)}</li>`).join('')}</ol>` + P(s.wrong.note, 'note') +
+    h(L, s.checklist.heading, 'maori-data-checklist') + `<p>${chip(C.chips.draft)} ${t(s.checklist.intro)}</p>` +
+    table({ caption: s.checklist.heading, cols: s.checklist.cols, rows: s.checklist.rows.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1]), t(r[2])]), captionHidden: true }) +
     h(L, 'Names', 'names') + P(s.names) +
     sources(C.sources.perSection.tiriti);
 }
@@ -351,26 +361,30 @@ function rCompass(L) {
   const core = C.dimensions.filter((d) => d.kind === 'core');
   const sub = C.dimensions.filter((d) => d.kind === 'sub');
   const anchor = (d) => 'dim-' + d.code.toLowerCase();
-  const rows = C.dimensions.map((d) => [
-    { html: `<a href="#${anchor(d)}"><strong>${d.code}</strong></a>` },
-    t(d.name),
-    t(d.kind === 'core' ? s.coreLabel : s.subLabel),
-    t(d.kind === 'core' ? d.description[0] : d.definition)
-  ]);
+  const codeCell = (d) => ({ html: `<a href="#${anchor(d)}"><strong>${d.code}</strong></a>` });
+  const coreRows = core.map((d) => [codeCell(d), t(d.name), t(d.description[0]), t(d.sdgs.map((x) => x.target).join(', '))]);
+  const subRows = sub.map((d) => [codeCell(d), t(d.name), t(d.definition)]);
+  const lensFor = (d) => C.tiriti.dims.find((r) => r[0] === d.name);
   const block = (d) => {
     const hid = slug(d.code + ' ' + d.name);
     const sdgRows = d.sdgs.map((x) => [{ html: `<strong>${t(x.target)}</strong> (${t(x.goal)})` }, t(x.text)]);
+    const lens = lensFor(d);
     return `<section class="block dim-block" id="${uid(anchor(d))}" aria-labelledby="${hid}">` + h(L + 1, `${d.code} ${d.name}`, hid) +
       d.description.map((p) => P(p)).join('') +
+      (lens ? `<div class="lens-box"><p class="part-head">${t(s.lensHead)}</p><p>${t(lens[1])}</p><p><em>${t(lens[2])}</em></p></div>` : '') +
       `<p class="part-head">${t(s.sdgHeading)}</p>` +
       table({ caption: `${d.name}: ${s.sdgHeading.toLowerCase().replace('sdgs', 'SDGs')}`, cols: s.sdgCols, rows: sdgRows, captionHidden: true, cls: 'dim-sdgs' }) +
       `<p class="part-head">${t(s.decisionsLead)}</p>` +
       `<dl class="rings decisions">${d.decisions.map((x) => `<div class="decision" id="${uid(x.code.toLowerCase())}"><dt>${t(x.name)} <span class="muted">(${x.code})</span></dt><dd>${t(x.text)}</dd></div>`).join('')}</dl>` +
       sources(d.sources.map((x) => x.title).join('; ')) + `</section>`;
   };
-  return P(s.standfirst, 'lede') + P(s.theory) + P(s.lens) +
+  return P(s.standfirst, 'lede') +
+    h(L, s.rationaleHeading, 'rationale') +
+    s.rationale.map((r) => h(L + 1, r.label, 'rationale-' + slug(r.label)) + r.text.map((p) => P(p)).join('')).join('') +
+    sources(s.rationaleSources) + P(s.lens) +
     h(L, 'Ten dimensions', 'dimensions') +
-    table({ caption: s.tableCaption, cols: s.tableCols, rows, cls: 'dim-summary' }) +
+    table({ caption: s.coreTableCaption, cols: s.coreTableCols, rows: coreRows, cls: 'dim-summary' }) +
+    table({ caption: s.subTableCaption, cols: s.subTableCols, rows: subRows, cls: 'dim-summary' }) +
     P(s.note, 'note') +
     h(L, s.coreHeading, 'core-dimensions') + core.map(block).join('') +
     h(L, s.subHeading, 'sub-dimensions') + P(s.subIntro) + P(s.subNote, 'note') +
@@ -396,6 +410,7 @@ function rModel(L, mode) {
 <button type="button" class="btn" id="walk-next">${t(s.walk.start)}</button>
 <p class="walk-status" id="walk-status" role="status"></p></div>` : '';
   return `<p class="status-line">${chip(s.concept)}</p>` + P(s.standfirst, 'lede') +
+    `<div class="lens-box"><p class="part-head">${t(s.lensLabel)}</p><p>${t(s.lens)}</p></div>` +
     `<div class="wheel-layout">${figWheel(mode)}<div class="wheel-side">${views}` +
     h(L, 'Three rings', 'three-rings') + `<dl class="rings">${s.rings.map((r) => `<div><dt>${t(r.name)}</dt><dd>${t(r.text)}</dd></div>`).join('')}</dl></div></div>` +
     h(L, 'Triage first', 'triage-first') +
@@ -517,7 +532,8 @@ function rPlaybook(L, mode) {
     table({ caption: 'The worked example (Standard) as a decision record', cols: ['Field', 'What it holds', 'Worked example'], rows: exRows }) +
     (mode === 'page' ? h(L + 1, p.formHeading, 'fill-in-a-record') + rLogForm(L) : P(C.report.toolNotes.log, 'note')) + `</section>` +
     `<section class="block" aria-labelledby="sign-off">` + h(L, p.signoffHeading, 'sign-off') +
-    table({ caption: p.signoffHeading, cols: p.signoffCols, rows: signRows, captionHidden: true }) + `</section>` +
+    table({ caption: p.signoffHeading, cols: p.signoffCols, rows: signRows, captionHidden: true }) +
+    h(L + 1, p.dualHeading, 'dual-authorisation') + p.dual.map((x) => P(x)).join('') + `</section>` +
     `<section class="block" aria-labelledby="red-lines">` + h(L, p.redHeading, 'red-lines') +
     `<ul class="redlines">${p.redLines.map((r) => `<li><svg class="icon stop-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 1h6l4 4v6l-4 4H5l-4-4V5z" fill="currentColor"/></svg> ${t(r)}</li>`).join('')}</ul>` +
     h(L + 1, p.candHeading, 'candidates') + `<p>${chip(C.chips.openQuestion, 'chip-open')} ${t(p.candNote)}</p>` + UL(p.candidates) +

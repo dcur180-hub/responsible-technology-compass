@@ -205,6 +205,10 @@ main { min-width: 0; padding-top: var(--s7); }
 .draft-line { font-size: 0.9375rem; color: var(--text-muted); }
 .front-door { border-left: 3px solid var(--rule-strong); padding: var(--s1) 0 var(--s1) var(--s4); }
 .review-note { font-size: 1rem; }
+.lens-box { border-left: 4px solid var(--c-teal-500); background: var(--panel); padding: var(--s3) var(--s4); margin: var(--s4) 0; max-width: var(--measure); }
+.lens-box > p { margin: 0 0 var(--s2); }
+.lens-box > p:last-child { margin-bottom: 0; }
+.lens-box .part-head { margin-top: 0; }
 .kicker { font-size: 0.9375rem; color: var(--text-muted); margin-bottom: var(--s3); }
 .part-head { font-weight: 700; margin: var(--s4) 0 var(--s2); }
 .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font-size: 0.9375rem; color: var(--text-muted); }
