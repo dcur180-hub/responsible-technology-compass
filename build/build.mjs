@@ -45,8 +45,8 @@ const UL = (items, cls) => `<ul${cls ? ` class="${cls}"` : ''}>${items.map((i) =
 const OL = (items, cls) => `<ol${cls ? ` class="${cls}"` : ''}>${items.map((i) => `<li>${t(i)}</li>`).join('')}</ol>`;
 const chip = (s, cls = '') => `<span class="chip${cls ? ' ' + cls : ''}">${t(s)}</span>`;
 const sources = (s) => `<p class="sources"><span class="sources-label">Sources:</span> ${t(s)}</p>`;
-const tiritiStatus = () => `<p class="status-line" id="${uid('tiriti-status')}">${chip(C.chips.tiriti, 'chip-tiriti')} <span>${t("Status of the Te Tiriti content.")}</span></p>`;
-// Elsewhere the Te Tiriti chip links to that status line, which says who reviewed the content and what is pending.
+const tiritiStatus = () => `<p class="status-line" id="${uid('tiriti-status')}">${chip(C.chips.tiriti, 'chip-tiriti')} <span>${t("Status of the Māori data content.")}</span></p>`;
+// Elsewhere the Māori data chip links to that status line, which says who reviewed the content and what is pending.
 const tiritiChip = () => `<a href="tiriti.html#tiriti-status">${chip(C.chips.tiriti, 'chip-tiriti')}</a>`;
 
 /* ---------- figures ---------- */
@@ -55,11 +55,12 @@ const FIGNUM = Object.fromEntries(FIG_ORDER.map((k, i) => [k, i + 1]));
 function figure(key, inner, cls = '') {
   const f = C.figures[key];
   const n = FIGNUM[key];
-  const src = /^(Drawing|Source|Facts)/.test(f.source) ? f.source : 'Source: ' + f.source;
+  // The team's own drawings carry no source line (8 Dec); a note (e.g. "illustrative") can stand in its place.
+  const src = f.source ? (/^(Drawing|Source|Facts)/.test(f.source) ? f.source : 'Source: ' + f.source) : (f.note || '');
   const id = uid('fig-' + key);
   return `<figure class="fig${cls ? ' ' + cls : ''}" id="${id}" aria-labelledby="${id}-cap">
 <div class="fig-body">${inner}</div>
-<figcaption id="${id}-cap"><span class="fig-num">Figure&nbsp;${n}.</span> <span class="fig-title">${t(f.title)}.</span> ${t(f.caption)} <span class="fig-source">${t(src)}</span></figcaption>
+<figcaption id="${id}-cap"><span class="fig-num">Figure&nbsp;${n}.</span> <span class="fig-title">${t(f.title)}.</span> ${t(f.caption)}${src ? ` <span class="fig-source">${t(src)}</span>` : ''}</figcaption>
 </figure>`;
 }
 
@@ -329,7 +330,7 @@ function rWhy(L) {
 function rTiriti(L) {
   const s = C.tiriti;
   const found = s.found.map((f) => h(L, f.label) + f.text.map((p) => P(p)).join('')).join('');
-  return tiritiStatus() + P(s.review, 'review-note') +
+  return P(s.renameNote, 'note') + tiritiStatus() + P(s.review, 'review-note') +
     h(L, 'The Māori data trigger', 'maori-data-trigger') +
     P(s.triggerLead) + `<blockquote class="pull trigger"><p>${t(s.trigger)}</p></blockquote>` + P(s.triggerRule) + figTrigger() +
     found +
@@ -643,7 +644,8 @@ ${sources(C.sources.perSection.bearing)}`;
 const ver = (f) => { const p = path.join(SITE, f); return fs.existsSync(p) ? crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0, 8) : '0'; };
 const CSP = "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 function navList(current) {
-  return `<ul>${C.nav.map((n) => `<li><a href="${n.page}"${n.page === current ? ' aria-current="page"' : ''}>${t(n.title)}</a></li>`).join('')}</ul>`;
+  // one span per label: the links are inline-flex, which would drop the space after a lang="mi" word ("Māori data")
+  return `<ul>${C.nav.map((n) => `<li><a href="${n.page}"${n.page === current ? ' aria-current="page"' : ''}><span>${t(n.title)}</span></a></li>`).join('')}</ul>`;
 }
 function rail(mainHtml) {
   const items = [...mainHtml.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => `<li><a href="#${m[1]}">${m[2].replace(/<a [^>]*>|<\/a>/g, '')}</a></li>`);
@@ -734,7 +736,7 @@ build('index.html', () => {
 ${P(H.standfirst, 'lede')}
 ${P(H.audience)}
 <p class="hero-actions"><a class="btn" href="#take-a-bearing">${t(H.heroActions.primary)}</a> <a class="btn btn-secondary" href="report.html">${t(H.heroActions.secondary)}</a></p>
-<p class="front-door">${t(H.tiritiLine)} <a href="tiriti.html">${t('Read the Te Tiriti o Waitangi page')}</a>. ${tiritiChip()}</p>
+<p class="front-door">${t(H.tiritiLine)} <a href="tiriti.html">${t('Read the Māori data page')}</a>. ${tiritiChip()}</p>
 <p class="draft-line">${t(C.meta.draftLine)}. ${t(C.meta.byline)}.</p>
 </div>
 <div class="hero-art">${wheelSVG()}<p class="hero-art-note">${t(H.wheelNote)} <a href="model.html">${t(H.wheelLink)}</a></p></div>
@@ -757,8 +759,8 @@ ${h(3, H.alsoHeading, 'also-on-this-site')}<ul class="link-list">${H.also.map((d
 });
 
 build('tiriti.html', () => ({
-  title: `Te Tiriti o Waitangi · ${C.meta.title}`,
-  h1: 'Te Tiriti o Waitangi: the front door and the foundation',
+  title: `Māori data · ${C.meta.title}`,
+  h1: 'Māori data is the front door and the foundation',
   lede: P(C.tiriti.approach, 'lede'),
   body: rTiriti(2)
 }));
@@ -779,7 +781,7 @@ build('sources.html', () => ({ title: `Sources and colophon · ${C.meta.title}`,
 const REPORT = [
   { id: 'in-one-minute', title: 'In one minute', page: 'index.html', render: () => rSummary() },
   { id: 'why-a-compass', title: 'Why a compass', page: null, render: () => rWhy(3) },
-  { id: 'te-tiriti', title: 'Te Tiriti o Waitangi', page: 'tiriti.html', render: () => P(C.tiriti.approach, 'lede') + rTiriti(3), brk: true },
+  { id: 'te-tiriti', title: 'Māori data', page: 'tiriti.html', render: () => P(C.tiriti.approach, 'lede') + rTiriti(3), brk: true },
   { id: 'compass-framework', title: 'The Compass Framework', page: 'compass.html', render: () => rCompass(3), brk: true },
   { id: 'visual-compass-model', title: 'The Visual Compass Model', page: 'model.html', render: () => rModel(3, 'report'), brk: true },
   { id: 'implementation-playbook', title: 'The Implementation Playbook', page: 'playbook.html', render: () => rPlaybook(3, 'report'), brk: true },

@@ -7,7 +7,7 @@ The written piece for Proxima Consulting, by Future17 Team 20, as a small static
 | Path | What it is |
 |---|---|
 | `index.html` | Home: the summary and "Take a bearing" (the triage tool) |
-| `tiriti.html` | Te Tiriti and Māori data |
+| `tiriti.html` | Māori data (renamed from Te Tiriti on 8 December 2026; the file name and anchors are unchanged so existing links still work) |
 | `compass.html` | The Compass Framework: four core dimensions, six sub-dimensions and the compass card |
 | `model.html` | The Visual Compass Model: the wheel, triage first, the walk-through |
 | `playbook.html` | The Implementation Playbook: the track, the vendor questions, the decision record |
@@ -48,10 +48,10 @@ Do not edit the generated `.html` files or `assets/data.js` by hand: the next bu
 - broken links or anchors, or any external URL other than the Microsoft Form, the playbook prototype and the addresses in the source list (allowed on `sources.html` and `report.html` only)
 - inline styles or scripts, which the Content Security Policy would block
 - a form that could be submitted, or a policy without `form-action 'none'` (nothing typed may reach the address bar)
-- a page or report section without a sources line, or a figure without a number and a source (the sections within a web page are not checked one by one)
+- a page or report section without a sources line, or a figure without a number and a source (the sections within a web page are not checked one by one). A figure whose only source was the team itself has an empty `source` in `content.json` and no source line
 - a print running head in `assets/site.css` that does not match the title and draft line in `content.json`
-- a Te Tiriti status chip that does not link to the status line on the Te Tiriti page
-- the team's forbidden strings
+- a Māori data status chip that does not link to the status line on the Māori data page
+- the team's forbidden strings, including "procurement hotspot" (it is only ever The Proxima Way) and "research brief"
 - a page, the compass card, `assets/data.js` or the CSV that still mentions the retired draft question for each dimension
 - a core dimension without two description paragraphs, its target SDG rows (3, 2, 3, 2) and exactly five decisions, in `content.json` and on the compass page and report; a sub-dimension without a definition; a dimension source missing from the source list
 

@@ -30,7 +30,10 @@ const FORBIDDEN = [
     return names.length ? [[new RegExp('\\b(' + names.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b'), 'private name']] : [];
   })(),
   [/viewport-fit|generator|C2PA/i, 'vendor/provenance meta'],
-  [/30 November 2026|26 Nov 2026|27 Nov 2026/, 'stale draft date']
+  [/30 November 2026|26 Nov 2026|27 Nov 2026/, 'stale draft date'],
+  // 8 Dec deck feedback: The Proxima Way is only ever The Proxima Way (Proxima's own guidance), and the 14 Nov research brief is not cited.
+  [/procurement hotspot/i, '"procurement hotspot guide" (call it The Proxima Way)'],
+  [/research brief/i, 'research brief citation']
 ];
 const MI_RE = new RegExp('(?<![\\p{L}])(' + [...C.mi].sort((a, b) => b.length - a.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}])', 'iu');
 
@@ -144,7 +147,10 @@ for (const f of pages) {
   // sources and figures
   if (!/class="sources"/.test(html) && f !== 'sources.html') note(f, 'no sources line');
   for (const fig of html.matchAll(/<figure[\s\S]*?<\/figure>/g)) {
-    if (!/class="fig-num"/.test(fig[0]) || !/class="fig-source"/.test(fig[0])) note(f, 'figure without number or source');
+    // a figure whose only source was the team itself has its source left empty in content.json (8 Dec); every other figure needs one
+    const key = (fig[0].match(/<figure[^>]* id="fig-([a-z]+)/) || [])[1];
+    const teamOnly = !!(key && C.figures[key] && !C.figures[key].source);
+    if (!/class="fig-num"/.test(fig[0]) || (!teamOnly && !/class="fig-source"/.test(fig[0]))) note(f, 'figure without number or source');
   }
   if (f === 'report.html') {
     for (const sec of html.matchAll(/<section class="report-section[^"]*" aria-labelledby="([^"]+)">([\s\S]*?)<\/section>\n?(?=<section class="report-section|<\/main>)/g)) {

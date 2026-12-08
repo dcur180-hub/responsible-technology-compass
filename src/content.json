@@ -74,7 +74,7 @@
     },
     {
       "page": "tiriti.html",
-      "title": "Te Tiriti"
+      "title": "Māori data"
     },
     {
       "page": "compass.html",
@@ -113,14 +113,14 @@
     "headline": "A compass for everyday technology decisions",
     "standfirst": "Three draft tools for Proxima consultants and their clients: a framework of ten dimensions, a visual model with a triage step first, and a playbook that turns any decision to buy, trial, renew or change digital technology, software, cloud, data or devices, into five steps, starting with whether to buy at all.",
     "audience": "It is written for Proxima consultants working with clients, and assumes no background in technology ethics or sustainability. Each tool can be used on its own; together they take a decision from the first question to a signed, reviewable record.",
-    "tiritiLine": "Te Tiriti o Waitangi is the front door to the compass: the Māori data trigger is asked first, before any other question, and Māori data sovereignty sits under every dimension.",
+    "tiritiLine": "Māori data is the front door and the foundation of the compass: it is asked about first, before any other question, and decided with Māori. Māori data sovereignty sits under every dimension.",
     "deliverablesHeading": "The three deliverables",
-    "deliverablesIntro": "Te Tiriti o Waitangi frames all three, so its page comes first.",
+    "deliverablesIntro": "Māori data frames all three, so its page comes first.",
     "deliverables": [
       {
         "page": "tiriti.html",
-        "title": "Te Tiriti o Waitangi",
-        "text": "The front door and the foundation: the Māori data trigger, the articles, a statement and a question for each dimension, and red lines for Māori data."
+        "title": "Māori data",
+        "text": "The front door and the foundation: the Māori data trigger, Te Tiriti’s articles, a statement and a question for each dimension, and red lines for Māori data."
       },
       {
         "page": "compass.html",
@@ -134,9 +134,9 @@
       {
         "page": "model.html",
         "title": "The Visual Compass Model",
-        "text": "A wheel with three rings and a triage step before anything else.",
+        "text": "A proposal of three visual models — concentric rings, systems mapping, and a decision tree.",
         "num": "3",
-        "unit": "rings around one decision",
+        "unit": "visual models proposed",
         "kicker": "Deliverable 2",
         "more": "Open the model"
       },
@@ -177,8 +177,8 @@
     "summary": [
       "Aim: to help organisations turn their ethical, sustainability and governance commitments into everyday decisions about digital technology.",
       "For Proxima consultants working with clients, who are assumed to be beginners. Scope: software, cloud, data and devices, not only AI. Method: systems thinking, asking who gains, who carries the cost or risk, and which costs are shifted elsewhere.",
-      "Three deliverables. The Compass Framework: four core dimensions and six sub-dimensions. The Visual Compass Model: a wheel with a triage step first. The Implementation Playbook: three tiers, five steps, vendor questions and a decision log.",
-      "Te Tiriti o Waitangi is the front door: the Māori data trigger is asked first, and Māori data sovereignty sits under every dimension.",
+      "Three deliverables. The Compass Framework: four core dimensions and six sub-dimensions. The Visual Compass Model: a proposal of three visual models — concentric rings, systems mapping, and a decision tree. The Implementation Playbook: three tiers, five steps, vendor questions and a decision log.",
+      "Māori data is the front door and the foundation: it is asked about first, and decided with Māori, and Māori data sovereignty sits under every dimension.",
       "The idea that runs through all three is option zero: keep, repair, reuse or do nothing. It is anchored in the Proxima Way’s own words: ‘Our standard buying philosophy is that we do not buy.’",
       "Status: everything here is a draft for discussion, dated 6 December 2026, after the mid-project review on 26 November 2026 and the Te Tiriti review with Potaua Biasiny-Tule on 1 December 2026. The final presentation is on Thursday 10 December 2026 at 8pm NZDT. The written piece, agreed on 26 November to be an interactive website, is due on Tuesday 15 December 2026."
     ],
@@ -200,10 +200,10 @@
       ],
       "quote": {
         "text": "Our standard buying philosophy is that we do not buy.",
-        "attribution": "The Proxima Way, Proxima’s procurement hotspot guide"
+        "attribution": "The Proxima Way"
       },
       "facts": [
-        "The Proxima Way is Proxima’s procurement hotspot guide. Some of its rows are marked ‘No excuse’; video-call apps are one of them.",
+        "The Proxima Way is Proxima’s own guidance. Some of its rows are marked ‘No excuse’; video-call apps are one of them.",
         "It advises against upgrading a model that still works."
       ],
       "closing": "So, in the team’s reading of the Proxima Way, the compass points north to option zero: keep, repair, reuse or do nothing. Every other direction has to earn it. These tools are written the way Proxima works, as a critical friend: they ask before they advise."
@@ -510,7 +510,7 @@
     }
   },
   "tiriti": {
-    "approach": "Every use of the compass starts with one question: are Māori, Māori data or Māori knowledge involved? The answer shapes everything after it, and Māori data sovereignty sits under every dimension.",
+    "approach": "It is asked about first, and decided with Māori. Every use of the compass starts with one question: are Māori, Māori data or Māori knowledge involved? The answer shapes everything after it, and Māori data sovereignty sits under every dimension.",
     "review": "Reviewed by Potaua Biasiny-Tule on 1 December 2026. These changes are our response to his review. We took him through them on 8 December 2026, and our response to his follow-up feedback is on this page: a full Māori data example, who decides what is tapu, finding Māori partners and a companion checklist for Māori data. None of this is his sign-off or endorsement. Before commercial use, Proxima should have the te reo Māori wording reviewed by an expert.",
     "triggerLead": "The Māori data trigger, asked first at every tier:",
     "trigger": "‘Does this create, collect, buy, store, share or train on data or knowledge about or from Māori, and how will that data and knowledge be protected?’",
@@ -519,7 +519,7 @@
       {
         "label": "The front door",
         "text": [
-          "Te Tiriti frames the whole compass rather than sitting in one segment of it. The Māori data trigger is the first gate in the triage, before the tier questions."
+          "Māori data frames the whole compass rather than sitting in one segment of it. It is asked about first: the Māori data trigger is the first gate in the triage, before the tier questions."
         ]
       },
       {
@@ -768,13 +768,14 @@
           "When things go wrong with Māori data"
         ]
       ]
-    }
+    },
+    "renameNote": "We renamed this from Te Tiriti to Māori data, as Potaua Biasiny-Tule suggested in our 8 Dec follow-up review."
   },
   "compass": {
     "standfirst": "Ten dimensions: the four cardinal points are the core dimensions, and the other six are sub-dimensions. Each core dimension has a description, target SDGs and five decisions; each sub-dimension has a definition.",
     "note": "The descriptions, target SDGs, decisions and definitions are as at 8 December 2026.",
     "theory": "The framework draws on the OECD AI Principles, New Zealand’s Public Service AI Framework and Australia’s AI Ethics Principles.",
-    "lens": "Te Tiriti o Waitangi is the front door to the compass, and Māori data sovereignty is the foundation under every dimension. Each core dimension below carries its Māori data lens, and every dimension’s Te Tiriti statement and question is set out in [the Te Tiriti section](tiriti.html#dimension-statements).",
+    "lens": "Each core dimension below carries its Māori data lens, because Māori data sovereignty sits under every dimension. Every dimension’s Māori data statement and question is set out in [the Māori data section](tiriti.html#dimension-statements).",
     "tableCaption": "The ten dimensions at a glance",
     "tableCols": [
       "Code",
@@ -803,7 +804,7 @@
       {
         "label": "Principles",
         "text": [
-          "The compass draws on earlier frameworks for responsible AI and digital technology. People, Purpose and Privacy come from the OECD AI Principles, New Zealand’s Public Service AI Framework, and Māori frameworks for mauri and Māori data governance.",
+          "The compass builds on recognised AI principles and Māori frameworks. People, Purpose and Privacy come from the OECD AI Principles, New Zealand’s Public Service AI Framework, and Māori frameworks for mauri and Māori data governance.",
           "Those frameworks say little about the environment, so the team proposed Planet as a core dimension, in consideration of the mana of New Zealand’s land and resources and the UN Environment Programme’s work on sustainable digitalisation.",
           "The six sub-dimensions draw on the OECD AI Principles and the Public Service AI Framework. They have no SDGs or success criteria of their own: they guide how an organisation approaches each core dimension."
         ]
@@ -811,7 +812,7 @@
       {
         "label": "Māori data",
         "text": [
-          "Local organisations are separate from Te Tiriti o Waitangi’s Crown–Māori relationship, but the framework recognises the importance of sustained and constructive relationships with whānau Māori and their taonga katoa, including Māori data sovereignty and knowledge, which a technology may use or affect.",
+          "Māori data is the front door and the foundation: it is asked about first, and decided with Māori. Local organisations are separate from Te Tiriti o Waitangi’s Crown–Māori relationship, but the framework recognises the importance of sustained and constructive relationships with whānau Māori and their taonga katoa, including Māori data sovereignty and knowledge, which a technology may use or affect.",
           "Iwi and hapū interests are distinct from general stakeholder interests. Using the compass should, in good faith, support shared decision-making with whānau Māori and iwi, protecting and respecting their taonga, tikanga, land, resources and each iwi’s perspective of tino rangatiratanga."
         ]
       },
@@ -838,7 +839,7 @@
       "Definition"
     ],
     "lensHead": "Māori data lens",
-    "lensNote": "From the Te Tiriti statements for each dimension."
+    "lensNote": "From the Māori data statements for each dimension."
   },
   "dimensions": [
     {
@@ -1309,13 +1310,13 @@
     },
     "triageLink": "Take a bearing on the home page",
     "lensLabel": "The Māori data lens",
-    "lens": "Te Tiriti frames the whole wheel rather than one segment of it. The Māori data trigger is asked before any ring is opened. If Māori data is involved or unclear, the decision goes to Full, every ring applies, and sign-off is held until the rights holders agree a route. Each dimension on the wheel also carries a Te Tiriti statement and question, set out in [the Te Tiriti section](tiriti.html#dimension-statements)."
+    "lens": "Māori data frames the whole wheel rather than one segment of it. The Māori data trigger is asked before any ring is opened. If Māori data is involved or unclear, the decision goes to Full, every ring applies, and sign-off is held until the rights holders agree a route. Each dimension on the wheel also carries a Māori data statement and question, set out in [the Māori data section](tiriti.html#dimension-statements)."
   },
   "playbook": {
     "standfirst": "The playbook turns any decision to buy, trial, renew or change digital technology into five steps. The tier sets how deep each step goes, and every decision leaves one record.",
     "start": "Start: any decision to buy, trial, renew or change digital technology. Always include option zero: keep, repair, reuse or do nothing.",
     "rules": "Unsure counts as Yes. Checks build up: Standard adds to Quick, and Full adds to both. Clients can ask for a higher tier.",
-    "maoriLine": "The Māori data trigger comes first at every tier. Involved or unclear sends the decision to Full and holds sign-off (see [Te Tiriti o Waitangi](tiriti.html#maori-data-trigger)). A companion checklist for Māori data is proposed (see [the checklist](tiriti.html#maori-data-checklist)).",
+    "maoriLine": "The Māori data trigger comes first at every tier. Involved or unclear sends the decision to Full and holds sign-off (see [Māori data](tiriti.html#maori-data-trigger)). A companion checklist for Māori data is proposed (see [the checklist](tiriti.html#maori-data-checklist)).",
     "tiersHeading": "Three tiers",
     "tiersCols": [
       "Tier",
@@ -1515,7 +1516,7 @@
       "Biometrics need a documented proportionality assessment first, in line with the Office of the Privacy Commissioner’s Biometric Processing Privacy Code 2025."
     ],
     "candNote": "Each candidate is for Proxima to decide; neither is in the playbook yet.",
-    "maoriRedPointer": "Red lines for Māori data: three from the Te Tiriti review and five proposed in response. They are set out on [the Te Tiriti page](tiriti.html#maori-red-lines).",
+    "maoriRedPointer": "Red lines for Māori data: three from the Te Tiriti review and five proposed in response. They are set out on [the Māori data page](tiriti.html#maori-red-lines).",
     "dualHeading": "Dual authorisation for Māori data (proposed)",
     "dual": [
       "The client’s executive team keeps the final decision. When the Māori data trigger is involved or unclear, the decision also needs the rights holders’ agreement to the route, so it is authorised twice: by the rights holders and by the executive.",
@@ -1875,13 +1876,13 @@
   },
   "sources": {
     "perSection": {
-      "summary": "Proxima Consulting, The Proxima Way procurement hotspot guide; Future17 Team 20 drafts.",
-      "why": "Proxima Consulting, The Proxima Way procurement hotspot guide; Proxima Consulting, company website (proxima.global); partner brief and meeting of 13 November 2026 (team notes). Drawing: team.",
+      "summary": "Proxima Consulting, The Proxima Way; Future17 Team 20 drafts.",
+      "why": "Proxima Consulting, The Proxima Way; Proxima Consulting, company website (proxima.global); partner brief and meeting of 13 November 2026 (team notes). Drawing: team.",
       "bearing": "Future17 Team 20, playbook draft (tiers, triggers and red lines); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes).",
       "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). An expert should check the te reo Māori wording before commercial use. Follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Te Hiku Media, Kaitiakitanga Licence; IEEE Spectrum, on Te Hiku Media’s speech recognition; Kukutai et al. (2024), Science.",
       "compass": "OECD (2019, updated 2024), OECD AI Principles; New Zealand Public Service AI Framework; Australian Government Department of Industry, Science and Resources (2019), Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); Future17 Team 20, framework document (section 1, the rationale, as at 8 December 2026) (descriptions as at 8 December 2026), with the sources listed under each core dimension. Drawing: team.",
       "model": "Danish Design Center (2021), The Digital Ethics Compass; UK Department for Science, Innovation and Technology (2024), The Model for Responsible Innovation; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
-      "playbook": "Proxima Consulting, The Proxima Way procurement hotspot guide; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; Future17 Team 20, vendor assessment questionnaire (Microsoft Forms prototype, as at 8 December 2026) for the five main vendor areas; Future17 Team 20, playbook prototype (tier rule and review triggers, as at 8 December 2026); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
+      "playbook": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; Future17 Team 20, vendor assessment questionnaire (Microsoft Forms prototype, as at 8 December 2026) for the five main vendor areas; Future17 Team 20, playbook prototype (tier rule and review triggers, as at 8 December 2026); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
       "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025 (for biometrics, which the illustrative Full example mentions; the Code covers biometric information only); W3C (2024), WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); the Full example is the team’s illustration, not yet in the playbook.",
       "caseStudy": "Associated Press, via NY1 (7 October 2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors; The Register (6 October 2025), Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report; Information Age, ACS (7 October 2025), Deloitte to refund government over AI errors; CFO Dive (21 October 2025), Deloitte refunds over $60K for report with AI errors, Australian government says; Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (dewr.gov.au, updated 3 February 2026); Future17 Team 20, playbook draft (vendor questions; candidate red lines); analysis: team.",
       "sdgs": "UN DESA, SDG targets and indicators (sdgs.un.org); ITU and UNITAR (2024), The Global E-waste Monitor 2024; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ISO (2023), web page for ISO/IEC 42001:2023 (iso.org); Future-Fit Foundation (2021), Future-Fit Business Benchmark; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; pointers only: United Nations (2026), The Sustainable Development Goals Report 2026; Our World in Data, SDG Tracker. Measures proposed by the team.",
@@ -1891,7 +1892,7 @@
       {
         "heading": "Partner",
         "items": [
-          "Proxima Consulting, The Proxima Way procurement hotspot guide",
+          "Proxima Consulting, The Proxima Way",
           "Proxima Consulting, [company website](https://www.proxima.global/)"
         ]
       },
@@ -2048,12 +2049,12 @@
     "instrument": {
       "title": "One instrument, three parts",
       "caption": "Three deliverables, one instrument: the framework is the reference card, the model is the wheel, the playbook is the procedure and its record.",
-      "source": "Drawing: team."
+      "source": ""
     },
     "method": {
       "title": "The method on one line",
       "caption": "The compass asks, the wheel shows how deep to go, the playbook decides and records, and the review brings you back.",
-      "source": "Drawing: team, from the playbook draft."
+      "source": ""
     },
     "north": {
       "title": "North is option zero",
@@ -2088,7 +2089,7 @@
     "gate": {
       "title": "The decision gate",
       "caption": "Respond: the red lines are checked before any of the four outcomes.",
-      "source": "Drawing: team, from the playbook draft."
+      "source": ""
     },
     "record": {
       "title": "The decision record, twelve fields",
@@ -2098,7 +2099,8 @@
     "compare": {
       "title": "Three decisions compared",
       "caption": "Side by side: where the draft is explicit and where it is still empty.",
-      "source": "Draft decision log; playbook draft; the Full column is the team’s illustration."
+      "source": "",
+      "note": "The Full column is the team’s illustration."
     },
     "caught": {
       "title": "Where the compass could have caught it",
