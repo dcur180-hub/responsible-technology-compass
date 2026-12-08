@@ -284,7 +284,21 @@
         "help": ""
       }
     ],
-    "clientHigher": "The client asks for a higher tier.",
+    "clientHigher": "Does the client ask for a higher tier?",
+    "clientOptions": [
+      [
+        "none",
+        "No"
+      ],
+      [
+        "standard",
+        "At least Standard"
+      ],
+      [
+        "full",
+        "Full"
+      ]
+    ],
     "unsureNote": "An Unsure answer counts as Yes.",
     "take": "Take the bearing",
     "clear": "Start again",
@@ -302,7 +316,7 @@
       "Yes or Unsure on the Standard triggers sets the tier to Standard.",
       "Yes or Unsure on the Full triggers sets the tier to Full. The Standard question is not needed then.",
       "If no trigger applies, the tier is Quick.",
-      "If the client asks for a higher tier, the tier goes up one step. Full is the highest tier, so a Full decision stays at Full."
+      "The triggers set the minimum tier. The client can ask for a higher one: at least Standard, or Full."
     ],
     "noscript": "The bearing is worked out in your browser with JavaScript, which is turned off. The [tier rules](#tier-rules) below give the same result by hand.",
     "card": {
@@ -319,8 +333,8 @@
       },
       "raisedMaori": "Māori data or knowledge is involved or unclear, so the decision goes to Full: full eyes, full disclosure.",
       "raisedUnsure": "Your Unsure answer counted as Yes and raised the tier.",
-      "raisedClient": "Raised one tier at the client’s request.",
-      "clientCannot": "The client asked for a higher tier, but Full is already the highest tier.",
+      "raisedClient": "Raised at the client’s request.",
+      "clientCannot": "The client asked for a higher tier, but the triggers already set this tier or a higher one.",
       "maoriRedPrefix": "Māori data:",
       "maoriRedMore": "Five further red lines for Māori data are proposed (being confirmed).",
       "seeExample": "Read the worked example for {tier}",
@@ -331,7 +345,7 @@
       "illustrative": "(illustrative)",
       "changed": "Your answers changed. The bearing has been updated.",
       "incomplete": "Your answers changed and the bearing is no longer complete. Answer the marked questions, then take the bearing again.",
-      "presetClient": "The client box is cleared.",
+      "presetClient": "The client request is reset to No.",
       "whyUnsure": {
         "standard": "You answered Unsure on the Standard triggers: personal information, heavy reliance on one supplier, or material energy or hardware impacts.",
         "full": "You answered Unsure on the Full triggers: serious or hard-to-reverse harm, decisions about people (eligibility, pricing, hiring, access), or biometrics."
@@ -357,9 +371,10 @@
         "Data"
       ],
       "questions": [
-        "Where is data stored?",
-        "Can we export it and confirm deletion on exit?",
-        "Is multi-factor authentication enforced, what were the latest security test results, and how fast are breach notices?"
+        "Does the technology collect or process personal data?",
+        "Is personal data stored or processed overseas?",
+        "Is there a documented data retention and deletion policy?",
+        "Are security, safety and reliability controls documented?"
       ]
     },
     {
@@ -370,10 +385,9 @@
         "Environment"
       ],
       "questions": [
-        "What evidence supports emissions claims?",
-        "Energy or emissions per user; location-based as well as market-based cloud emissions.",
-        "How are devices repaired, recovered or recycled?",
-        "Take-back and data erasure in the order; refurbished first, TCO Certified or EPEAT."
+        "Do you measure the energy consumption of the technology?",
+        "Can you provide information about associated carbon emissions?",
+        "Do you have a hardware reuse or e-waste management policy?"
       ]
     },
     {
@@ -384,10 +398,10 @@
         "People"
       ],
       "questions": [
-        "What are staff hours and conditions (the RBA Code of Conduct as a minimum)?",
-        "Latest modern slavery statement.",
-        "Are captions and keyboard access supported?",
-        "An Accessibility Conformance Report against WCAG 2.2 AA."
+        "Do you assess labour risks in your supply chain?",
+        "Do you have a supplier code of conduct?",
+        "Can you provide supporting evidence of supplier compliance?",
+        "Has the technology been assessed for accessibility?"
       ]
     },
     {
@@ -398,10 +412,20 @@
         "People"
       ],
       "questions": [
-        "What data was used to train it?",
-        "Training use switched off in writing.",
-        "How is bias tested, and who checks outputs?",
-        "A named person can switch it off."
+        "Does the technology use AI or automated decision-making?",
+        "Do you conduct bias testing where applicable?",
+        "Can you provide information about training data and human oversight?"
+      ]
+    },
+    {
+      "id": "vendor-exit",
+      "area": "Exit",
+      "tags": [
+        "Data",
+        "Suppliers"
+      ],
+      "questions": [
+        "If we stop using the service, can we export our data, confirm its deletion (including backups) and get support during the transition?"
       ]
     },
     {
@@ -1318,7 +1342,7 @@
       },
       {
         "name": "Review",
-        "text": "Name who follows up, what they measure and when. Compare with the baseline and check for costs shifted elsewhere. Review triggers: an incident, the end of security support, a change of vendor or terms."
+        "text": "Name who follows up, what they measure and when. Compare with the baseline and check for costs shifted elsewhere. Review triggers: a change of vendor, model or terms, or new AI features switched on; new use or new data; an incident or complaint; the end of security support; contract renewal; a change in the law."
       }
     ],
     "panelLabel": "In the worked example (Standard)",
@@ -1365,12 +1389,12 @@
       "No"
     ],
     "vendorHeading": "Vendor and procurement questions",
-    "vendorIntro": "Five areas, asked at Evaluate: four for every decision, and a fifth on Māori data whenever the Māori data trigger is involved or unclear. Answer each question Yes, No, Unsure or N/A.",
-    "vendorFormIntro": "The four main areas are also in a Microsoft Form, a prototype that a vendor can fill in. Answers entered in the Form are sent to the Form’s owner.",
+    "vendorIntro": "Six areas, asked at Evaluate: five for every decision, and a sixth on Māori data whenever the Māori data trigger is involved or unclear. Answer each question Yes, No, Unsure or N/A.",
+    "vendorFormIntro": "The first five areas are also in a Microsoft Form, a prototype that a vendor can fill in, with a box in each area for evidence and gaps. Answers entered in the Form are sent to the Form’s owner.",
     "vendorFormLink": "Answer the questions in the Microsoft Form",
     "vendorPrivacy": "Answers you give in the checklist below are not stored or sent anywhere, so they are lost when you reload or close the page. Download your answers (CSV) before you leave.",
     "vendorNoscript": "Counting answers, the owner and date fields for Unsure answers, the follow-up list and the answers download need JavaScript, which is turned off. You can still choose answers and print the page.",
-    "vendorTally": "The four main areas: {main} of {mainTotal} answered. Area {n}: {maori} of {maoriTotal} answered.",
+    "vendorTally": "The five main areas: {main} of {mainTotal} answered. Māori data: {maori} of {maoriTotal} answered.",
     "vendorTallyUnsure": "Unsure: {n}.",
     "vendorTallyNo": "No: {n}.",
     "vendorNotSet": "not set yet",
@@ -1649,7 +1673,7 @@
     "caught": [
       {
         "label": "At Evaluate: a vendor question",
-        "text": "From the ‘AI and human oversight’ vendor questions: How is bias tested, and who checks outputs?",
+        "text": "From the ‘AI and human oversight’ vendor questions: Can you provide information about training data and human oversight?",
         "status": "Already in the draft playbook."
       },
       {
@@ -1694,7 +1718,7 @@
         "target": "12.5",
         "text": "substantially reduce waste generation through prevention, reduction, recycling and reuse",
         "indicator": "indicator 12.5.1, national recycling rate, tons of material recycled",
-        "link": "the device, repair and e-waste questions; take-back and data erasure",
+        "link": "the hardware reuse and e-waste question",
         "measure": "purchases avoided through option zero; share of retired devices reused rather than recycled",
         "goal": "g12",
         "linkTo": "playbook.html#vendor-energy",
@@ -1724,7 +1748,7 @@
         "target": "9.4",
         "text": "upgrade infrastructure and retrofit industries for sustainability, resource-use efficiency and clean technologies",
         "indicator": "indicator 9.4.1, CO₂ emission per unit of value added",
-        "link": "the energy, carbon and cloud questions (emissions per user; location-based cloud figures)",
+        "link": "the energy and carbon emissions questions",
         "measure": "carbon per unit of work, following the Software Carbon Intensity specification",
         "goal": "g9",
         "linkTo": "playbook.html#vendor-energy",
@@ -1844,7 +1868,7 @@
     "livingHeading": "The living tool",
     "living": [
       "Review by tier: Quick at the first trigger, plus a quarterly sample; Standard six months after go-live, or at the first trigger; Full before go-live, at three months, then yearly.",
-      "Review triggers: an incident, the end of security support, a change of vendor or terms.",
+      "Review triggers: a change of vendor, model or terms, or new AI features switched on; new use or new data; an incident or complaint; the end of security support; contract renewal; a change in the law.",
       "The decision log as the client’s memory: one record per decision; superseded, never deleted; role titles, not names.",
       "The SDGs run to 2030 (UN DESA, sdgs.un.org), so the measures on the SDGs page are what a client can start recording now, giving a baseline at the first review."
     ]
@@ -1857,7 +1881,7 @@
       "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). An expert should check the te reo Māori wording before commercial use. Follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Te Hiku Media, Kaitiakitanga Licence; IEEE Spectrum, on Te Hiku Media’s speech recognition; Kukutai et al. (2024), Science.",
       "compass": "OECD (2019, updated 2024), OECD AI Principles; New Zealand Public Service AI Framework; Australian Government Department of Industry, Science and Resources (2019), Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); Future17 Team 20, framework document (section 1, the rationale, as at 8 December 2026) (descriptions as at 8 December 2026), with the sources listed under each core dimension. Drawing: team.",
       "model": "Danish Design Center (2021), The Digital Ethics Compass; UK Department for Science, Innovation and Technology (2024), The Model for Responsible Innovation; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
-      "playbook": "Proxima Consulting, The Proxima Way procurement hotspot guide; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; TCO Development, TCO Certified, and Global Electronics Council, EPEAT (the two labels named in the vendor questions); UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
+      "playbook": "Proxima Consulting, The Proxima Way procurement hotspot guide; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; Future17 Team 20, vendor assessment questionnaire (Microsoft Forms prototype, as at 8 December 2026) for the five main vendor areas; Future17 Team 20, playbook prototype (tier rule and review triggers, as at 8 December 2026); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
       "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025 (for biometrics, which the illustrative Full example mentions; the Code covers biometric information only); W3C (2024), WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); the Full example is the team’s illustration, not yet in the playbook.",
       "caseStudy": "Associated Press, via NY1 (7 October 2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors; The Register (6 October 2025), Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report; Information Age, ACS (7 October 2025), Deloitte to refund government over AI errors; CFO Dive (21 October 2025), Deloitte refunds over $60K for report with AI errors, Australian government says; Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (dewr.gov.au, updated 3 February 2026); Future17 Team 20, playbook draft (vendor questions; candidate red lines); analysis: team.",
       "sdgs": "UN DESA, SDG targets and indicators (sdgs.un.org); ITU and UNITAR (2024), The Global E-waste Monitor 2024; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ISO (2023), web page for ISO/IEC 42001:2023 (iso.org); Future-Fit Foundation (2021), Future-Fit Business Benchmark; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; pointers only: United Nations (2026), The Sustainable Development Goals Report 2026; Our World in Data, SDG Tracker. Measures proposed by the team.",
@@ -1922,9 +1946,7 @@
           "ISO (2023), [web page for ISO/IEC 42001:2023](https://www.iso.org/standard/42001), edition 1",
           "W3C (2024), [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation of 12 December 2024",
           "Green Software Foundation (2024), [Software Carbon Intensity (SCI) Specification](https://sci.greensoftware.foundation/), version 1.1.0",
-          "Future-Fit Foundation (2021), [Future-Fit Business Benchmark](https://futurefitbusiness.org/downloads-resources-future-fit-business/), Release 2 (Methodology Guide version 2.3, July 2021)",
-          "TCO Development, [TCO Certified](https://tcocertified.com/) (named in the vendor questions)",
-          "Global Electronics Council, [EPEAT](https://www.epeat.net/) (named in the vendor questions)"
+          "Future-Fit Foundation (2021), [Future-Fit Business Benchmark](https://futurefitbusiness.org/downloads-resources-future-fit-business/), Release 2 (Methodology Guide version 2.3, July 2021)"
         ]
       },
       {
@@ -1970,6 +1992,8 @@
         "heading": "Team documents and notes (unpublished)",
         "items": [
           "Future17 Team 20 (2026), playbook draft and draft decision log",
+          "Future17 Team 20 (2026), vendor assessment questionnaire, Microsoft Forms prototype (as at 8 December 2026)",
+          "Future17 Team 20 (2026), playbook prototype (as at 8 December 2026)",
           "Future17 Team 20 (2026), framework document (descriptions as at 8 December 2026)",
           "Future17 Team 20, concept for the model, 17 November 2026",
           "Partner brief and meeting of 13 November 2026 (team notes)",

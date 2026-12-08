@@ -8,6 +8,7 @@ const triage = require(path.join(__dirname, '..', 'assets', 'triage.js'));
 const md = fs.readFileSync(path.join(__dirname, 'triage-cases.md'), 'utf8');
 const rows = md.split('\n').filter((l) => /^\| \d+ \|/.test(l));
 const answer = { '—': null, 'Involved': 'involved', 'Not involved': 'not', 'Unclear': 'unclear', 'Yes': 'yes', 'No': 'no', 'Unsure': 'unsure' };
+const request = { 'No': 'none', 'At least Standard': 'standard', 'Full': 'full' };
 const qName = { maori: 'Q1', std: 'Q2', full: 'Q3' };
 const yn = (b) => (b ? 'yes' : 'no');
 
@@ -15,7 +16,7 @@ let failed = 0;
 for (const line of rows) {
   const c = line.split('|').slice(1, -1).map((x) => x.trim());
   const [n, m, s, f, client, bearing, held, unsure, raisedClient, cannot, todo] = c;
-  const r = triage.bearing({ maori: answer[m], std: answer[s], full: answer[f], client: client === 'yes' });
+  const r = triage.bearing({ maori: answer[m], std: answer[s], full: answer[f], client: request[client] });
   let got;
   if (!r.ready) {
     got = ['none', '—', '—', '—', '—', r.missing.map((k) => qName[k]).join(' ')];

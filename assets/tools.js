@@ -143,7 +143,7 @@
     var state = { shown: false, preset: null, last: null, incomplete: false };
 
     function val(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : null; }
-    function answers() { return { maori: val('maori'), std: val('std'), full: val('full'), client: form.elements.client.checked }; }
+    function answers() { return { maori: val('maori'), std: val('std'), full: val('full'), client: val('client') }; }
     function setRadio(name, v) { $$('input[name="' + name + '"]', form).forEach(function (r) { r.checked = r.value === v; }); }
     function firstRadio(name) { return form.querySelector('input[name="' + name + '"]'); }
     function preset(id) { return (D.presets || []).filter(function (p) { return p.id === id; })[0] || null; }
@@ -246,8 +246,8 @@
       if (!p) return;
       setRadio('std', p.std);
       setRadio('full', p.full);
-      var boxCleared = form.elements.client.checked ? ' ' + C.presetClient : '';
-      form.elements.client.checked = false;
+      var boxCleared = val('client') && val('client') !== 'none' ? ' ' + C.presetClient : '';
+      setRadio('client', 'none');
       state.preset = id;
       clearError('std');
       clearError('full');
@@ -273,7 +273,7 @@
       if (n === 'maori' || n === 'std' || n === 'full') clearError(n);
       if (n === 'maori') setPrompt(null);
       if (n === 'full' && (val('full') === 'yes' || val('full') === 'unsure')) clearError('std');
-      // The client box does not change the example, so an illustrative example keeps its label.
+      // The client request does not change the example, so an illustrative example keeps its label.
       if (n === 'std' || n === 'full') state.preset = null;
       if (state.shown) {
         var r = T.bearing(answers());

@@ -6,7 +6,7 @@ Checked on 6 December 2026 against the local build, served at http://localhost:8
 
 | Check | Result | Notes |
 |---|---|---|
-| Triage logic: `node tests/run-triage-tests.cjs` | pass | 128 of 128 cases: every combination of the three answers (including Unsure and unanswered) with the client box on and off. The expected results come from an independent oracle. A mutation test that put back the old Unsure bug failed 3 cases, so the tests do catch it. |
+| Triage logic: `node tests/run-triage-tests.cjs` | pass | 192 of 192 cases: every combination of the three answers (including Unsure and unanswered) with each client request (No, At least Standard, Full). The expected results come from an independent oracle. A mutation test that put back the old Unsure bug failed 3 cases of the earlier 128-case table; on 8 Dec, putting back the old one-step client rule failed 8 of the 192. |
 | Static checks: `node tests/check-site.mjs` | pass | 10 pages and 16 report figures. Covers `lang`, te reo in `lang="mi"`, one h1 and one main, heading order, labels, table captions, links and anchors, the external URL allow-list, CSP, no inline styles or scripts, sources lines, figure numbers and sources, the print running head against the draft line, links from the Te Tiriti status chip, and forbidden strings. A negative test showed it catches each class of problem. |
 | Weight (gzip) | pass | Home page plus all CSS and JS, including the generated `assets/data.js`: 28 KB (29,090 bytes at gzip level 9, measured 7 December 2026). report.html alone: 24 KB. No font files and no images except SVG. |
 | Copy greps: "...", "--", "Submit", "Learn more", straight quotes, "here" links | pass | None found in page text. |
@@ -21,7 +21,7 @@ Checked on 6 December 2026 against the local build, served at http://localhost:8
 | 3 | Landmarks | pass | Auto: one header, one main, one footer; both navs labelled. |
 | 4 | One h1, no skipped levels | pass | Auto. |
 | 5 | Every control named | pass | Auto. |
-| 6 | Keyboard only | pass | Manual. Bearing tool: empty submit, errors, arrow keys, take, preset, client box, copy, Start again. Wheel tier views and walk-through. Vendor questions: answer, tally, task rows, follow-ups. Decision record: type, Clear, Undo. No traps found. Not every link on every page was walked. |
+| 6 | Keyboard only | pass | Manual. Bearing tool: empty submit, errors, arrow keys, take, preset, client request, copy, Start again. Wheel tier views and walk-through. Vendor questions: answer, tally, task rows, follow-ups. Decision record: type, Clear, Undo. No traps found. Not every link on every page was walked. |
 | 7 | Focus visible and not obscured | pass | Manual. The header is not sticky. In the vendor questions, the sticky tally never covered the focused control going backwards; scroll margin was then added so the question text also stays clear of it. |
 | 8 | Target size ≥24px | pass | Auto, all 10 pages at 375 px: no control under 24 px. Answer rows are 44 px. |
 | 9 | Contrast, all states | pass for tokens; hover, focus and selected states **not checked** with DevTools | See the computed ratios above. |

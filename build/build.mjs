@@ -396,7 +396,7 @@ function rCompass(L) {
 function rTriageStatic(L) {
   const q = C.triage;
   return `<ol class="questions">${q.questions.map((x) => `<li><strong>${t(x.legend)}.</strong> ${t(x.text)} <span class="muted">(${x.options.map((o) => o[1]).join(', ')})</span></li>`).join('')}</ol>` +
-    `<p>${t(q.clientHigher)} <span class="muted">(${t('a checkbox')})</span></p>` +
+    `<p>${t(q.clientHigher)} <span class="muted">(${q.clientOptions.map((o) => t(o[1])).join(', ')})</span></p>` +
     h(L + 1, q.rulesHeading) + OL(q.rules, 'rules');
 }
 function rModel(L, mode) {
@@ -446,7 +446,7 @@ function rVendorForm(L) {
 <label for="vq-${n}-date">${t(p.taskDate)}</label><input type="date" id="vq-${n}-date" name="vq-${n}-date" autocomplete="off"></div></div>
 </fieldset>`;
     }).join('');
-    return `<section class="vendor-area" aria-labelledby="${a.id}"><div class="area-head"><p class="area-count">Area ${ai + 1} of ${C.vendor.length} · ${a.questions.length} questions</p>` + h(L + 1, a.area, a.id) + (a.note ? P(a.note, 'note') : '') + `<p class="tags">${t(p.tagsLabel)} ${t(a.tags.join(', '))}</p></div><div class="area-qs">` + qs + `</div></section>`;
+    return `<section class="vendor-area" aria-labelledby="${a.id}"><div class="area-head"><p class="area-count">Area ${ai + 1} of ${C.vendor.length} · ${a.questions.length} question${a.questions.length === 1 ? '' : 's'}</p>` + h(L + 1, a.area, a.id) + (a.note ? P(a.note, 'note') : '') + `<p class="tags">${t(p.tagsLabel)} ${t(a.tags.join(', '))}</p></div><div class="area-qs">` + qs + `</div></section>`;
   }).join('');
   return `<form id="vendor-form" class="tool" action="#vendor-questions" novalidate>
 <button type="submit" disabled hidden></button>
@@ -619,7 +619,10 @@ ${x.help ? `<p class="hint" id="${helpId}">${t(x.help)}</p>` : ''}
 <div class="bearing-tool">
 <form id="bearing-form" class="tool" action="#tier-rules" novalidate>
 ${fs}
-<div class="client"><label class="opt opt-check"><input type="checkbox" name="client" value="yes"> ${t(q.clientHigher)}</label></div>
+<fieldset class="q client" id="q-client">
+<legend><span class="q-legend">${t(q.clientHigher)}</span></legend>
+<div class="options">${q.clientOptions.map(([v, l]) => `<label class="opt"><input type="radio" name="client" value="${v}"${v === 'none' ? ' checked' : ''}> ${t(l)}</label>`).join('')}</div>
+</fieldset>
 <p class="hint">${t(q.unsureNote)}</p>
 <div class="actions"><button type="submit" class="btn" data-js hidden disabled>${t(q.take)}</button> <button type="button" class="btn btn-secondary" id="bearing-clear" data-js hidden>${t(q.clear)}</button></div>
 </form>

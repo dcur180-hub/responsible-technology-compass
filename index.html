@@ -10,9 +10,9 @@
 <title>Responsible Technology Compass · for Proxima Consulting (draft)</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=27610169">
-<script src="assets/data.js?v=af8d6561" defer></script>
-<script src="assets/triage.js?v=81af2652" defer></script>
-<script src="assets/tools.js?v=8559faec" defer></script>
+<script src="assets/data.js?v=64c7c103" defer></script>
+<script src="assets/triage.js?v=d4bed19e" defer></script>
+<script src="assets/tools.js?v=3c7dd43f" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +81,10 @@
 <p class="error" id="err-full" hidden></p>
 <div class="options"><label class="opt"><input type="radio" name="full" value="yes"> Yes</label><label class="opt"><input type="radio" name="full" value="no"> No</label><label class="opt"><input type="radio" name="full" value="unsure"> Unsure</label></div>
 </fieldset>
-<div class="client"><label class="opt opt-check"><input type="checkbox" name="client" value="yes"> The client asks for a higher tier.</label></div>
+<fieldset class="q client" id="q-client">
+<legend><span class="q-legend">Does the client ask for a higher tier?</span></legend>
+<div class="options"><label class="opt"><input type="radio" name="client" value="none" checked> No</label><label class="opt"><input type="radio" name="client" value="standard"> At least Standard</label><label class="opt"><input type="radio" name="client" value="full"> Full</label></div>
+</fieldset>
 <p class="hint">An Unsure answer counts as Yes.</p>
 <div class="actions"><button type="submit" class="btn" data-js hidden disabled>Take the bearing</button> <button type="button" class="btn btn-secondary" id="bearing-clear" data-js hidden>Start again</button></div>
 </form>
@@ -93,7 +96,7 @@
 <div class="copy-fallback" id="bearing-fallback" hidden></div>
 </div>
 </div>
-<section class="block" aria-labelledby="tier-rules"><h3 id="tier-rules">How the tier is set</h3><ol class="rules"><li>Question 1, the <span lang="mi">Māori</span> data trigger, is always answered first. Involved or Unclear sends the decision to Full on its own: sign-off is held until the rights holders agree a route, permission is sought at each later step, and the <span lang="mi">Māori</span> data red lines are added. Not involved is recorded in decision log field&nbsp;4.</li><li>Yes or Unsure on the Standard triggers sets the tier to Standard.</li><li>Yes or Unsure on the Full triggers sets the tier to Full. The Standard question is not needed then.</li><li>If no trigger applies, the tier is Quick.</li><li>If the client asks for a higher tier, the tier goes up one step. Full is the highest tier, so a Full decision stays at Full.</li></ol></section>
+<section class="block" aria-labelledby="tier-rules"><h3 id="tier-rules">How the tier is set</h3><ol class="rules"><li>Question 1, the <span lang="mi">Māori</span> data trigger, is always answered first. Involved or Unclear sends the decision to Full on its own: sign-off is held until the rights holders agree a route, permission is sought at each later step, and the <span lang="mi">Māori</span> data red lines are added. Not involved is recorded in decision log field&nbsp;4.</li><li>Yes or Unsure on the Standard triggers sets the tier to Standard.</li><li>Yes or Unsure on the Full triggers sets the tier to Full. The Standard question is not needed then.</li><li>If no trigger applies, the tier is Quick.</li><li>The triggers set the minimum tier. The client can ask for a higher one: at least Standard, or Full.</li></ol></section>
 <p class="sources"><span class="sources-label">Sources:</span> Future17 Team 20, playbook draft (tiers, triggers and red lines); <span lang="mi">Te Mana Raraunga</span> (2018) and <span lang="mi">Te Kāhui Raraunga</span> (2023, 2025) for the <span lang="mi">Māori</span> data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes).</p></section><section class="block" aria-labelledby="deliverables"><h2 id="deliverables">The three deliverables</h2>
 <p class="front-door"><strong>Start here:</strong> <a href="tiriti.html"><span lang="mi">Te Tiriti o Waitangi</span></a>. The front door and the foundation: the <span lang="mi">Māori</span> data trigger, the articles, a statement and a question for each dimension, and red lines for <span lang="mi">Māori</span> data. <span lang="mi">Te Tiriti o Waitangi</span> frames all three, so its page comes first.</p>
 <ol class="deliverables"><li><p class="d-kicker">Deliverable 1</p><h3 id="the-compass-framework"><a href="compass.html">The Compass Framework</a></h3><p class="d-stat"><span class="d-num">10</span> dimensions</p><p>Four core dimensions, each with target SDGs and five decisions, and six sub-dimensions.</p><p class="d-more"><a href="compass.html">Open the framework</a></p></li><li><p class="d-kicker">Deliverable 2</p><h3 id="the-visual-compass-model"><a href="model.html">The Visual Compass Model</a></h3><p class="d-stat"><span class="d-num">3</span> rings around one decision</p><p>A wheel with three rings and a triage step before anything else.</p><p class="d-more"><a href="model.html">Open the model</a></p></li><li><p class="d-kicker">Deliverable 3</p><h3 id="the-implementation-playbook"><a href="playbook.html">The Implementation Playbook</a></h3><p class="d-stat"><span class="d-num">5</span> steps, at one of three tiers</p><p>Three tiers, five steps, vendor questions, a decision record, sign-off and red lines.</p><p class="d-more"><a href="playbook.html">Open the playbook</a></p></li></ol>
