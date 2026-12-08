@@ -487,7 +487,7 @@
   },
   "tiriti": {
     "approach": "Every use of the compass starts with one question: are Māori, Māori data or Māori knowledge involved? The answer shapes everything after it, and Māori data sovereignty sits under every dimension.",
-    "review": "Reviewed by Potaua Biasiny-Tule on 1 December 2026. These changes are our response to his review. We took him through them on 8 December 2026, and our response to his follow-up feedback is on this page: a full Māori data example, who decides what is tapu, finding Māori partners and a companion checklist for Māori data. None of this is his sign-off or endorsement. The te reo Māori wording still needs a language expert’s check.",
+    "review": "Reviewed by Potaua Biasiny-Tule on 1 December 2026. These changes are our response to his review. We took him through them on 8 December 2026, and our response to his follow-up feedback is on this page: a full Māori data example, who decides what is tapu, finding Māori partners and a companion checklist for Māori data. None of this is his sign-off or endorsement. Before commercial use, Proxima should have the te reo Māori wording reviewed by an expert.",
     "triggerLead": "The Māori data trigger, asked first at every tier:",
     "trigger": "‘Does this create, collect, buy, store, share or train on data or knowledge about or from Māori, and how will that data and knowledge be protected?’",
     "triggerRule": "Answer involved, not involved or unclear; decision log field 4 records it. If involved or unclear, scrutiny rises sharply: the decision goes to Full, sign-off is held until the rights holders agree a route, and permission is sought at each later step, not once.",
@@ -513,7 +513,7 @@
       }
     ],
     "articlesHeading": "Te Tiriti’s articles in the compass",
-    "articlesNote": "Wording to be checked against the text by a language expert before use.",
+    "articlesNote": "Before commercial use, Proxima should have this wording reviewed by an expert.",
     "articlesCols": [
       "Article",
       "What it protects",
@@ -655,7 +655,7 @@
       "heading": "Who decides what is tapu",
       "text": [
         "Not Proxima, and not the client. Whether knowledge is tapu or noa is for the rights holders and the Māori partner groups who hold it to say, so the question goes to them, case by case.",
-        "Our 8 December follow-up review also pointed to the Māori Language Commission as a place to check what is considered tapu and noa."
+        "In our 8 December follow-up review, Potaua Biasiny-Tule recommended the Māori Language Commission as an organisation Proxima could connect with to help decide what is tapu and what is noa."
       ]
     },
     "example": {
@@ -1267,7 +1267,7 @@
         },
         {
           "label": "The rings",
-          "text": "Open the dimensions that apply and ask their questions."
+          "text": "Open the dimensions that apply and work through them."
         },
         {
           "label": "The wider ring",
@@ -1830,8 +1830,7 @@
       "Success criteria, drafted for People only, are not part of this version of the framework.",
       "Two or three layout options for the Visual Compass Model.",
       "The Full-tier worked example.",
-      "Our response to the 8 December follow-up review: the companion checklist for Māori data, dual authorisation, and relationships with Māori partners.",
-      "A te reo Māori language expert to check the article wording and terms."
+      "Our response to the 8 December follow-up review: the companion checklist for Māori data, dual authorisation, and relationships with Māori partners."
     ],
     "forProximaHeading": "For Proxima to decide",
     "forProxima": [
@@ -1839,7 +1838,9 @@
       "Whether non-commercial design patterns (the MIT cards are CC BY-NC-SA) can be adapted in a commercial tool.",
       "The two candidate red lines.",
       "Building a relationship with Ngāti Whātua, and bringing in expert Māori consulting beyond Proxima.",
-      "Whether to adopt dual authorisation for decisions involving Māori data."
+      "Whether to adopt dual authorisation for decisions involving Māori data.",
+      "Connecting with the Māori Language Commission on what is tapu and what is noa.",
+      "An expert review of the te reo Māori wording before commercial use."
     ],
     "livingHeading": "The living tool",
     "living": [
@@ -1854,7 +1855,7 @@
       "summary": "Proxima Consulting, The Proxima Way procurement hotspot guide; Future17 Team 20 drafts.",
       "why": "Proxima Consulting, The Proxima Way procurement hotspot guide; Proxima Consulting, company website (proxima.global); partner brief and meeting of 13 November 2026 (team notes). Drawing: team.",
       "bearing": "Future17 Team 20, playbook draft (tiers, triggers and red lines); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes).",
-      "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Article wording to be checked by a language expert. Follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Te Hiku Media, Kaitiakitanga Licence; IEEE Spectrum, on Te Hiku Media’s speech recognition; Kukutai et al. (2024), Science.",
+      "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). An expert should check the te reo Māori wording before commercial use. Follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Te Hiku Media, Kaitiakitanga Licence; IEEE Spectrum, on Te Hiku Media’s speech recognition; Kukutai et al. (2024), Science.",
       "compass": "OECD (2019, updated 2024), OECD AI Principles; New Zealand Public Service AI Framework; Australian Government Department of Industry, Science and Resources (2019), Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); Future17 Team 20, framework document (section 1, the rationale, as at 8 December 2026) (descriptions as at 8 December 2026), with the sources listed under each core dimension. Drawing: team.",
       "model": "Danish Design Center (2021), The Digital Ethics Compass; UK Department for Science, Innovation and Technology (2024), The Model for Responsible Innovation; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
       "playbook": "Proxima Consulting, The Proxima Way procurement hotspot guide; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; TCO Development, TCO Certified, and Global Electronics Council, EPEAT (the two labels named in the vendor questions); UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
@@ -1982,7 +1983,7 @@
       }
     ],
     "ackHeading": "Acknowledgements",
-    "acknowledgements": "Thank you to Potaua Biasiny-Tule for reviewing the Te Tiriti content on 1 December 2026. The changes on this site are the team’s response to his review. We took him through them on 8 December 2026 and have added our response to his follow-up feedback. None of this is his sign-off or endorsement. The te reo Māori wording still needs a language expert’s check.",
+    "acknowledgements": "Thank you to Potaua Biasiny-Tule for reviewing the Te Tiriti content on 1 December 2026. The changes on this site are the team’s response to his review. We took him through them on 8 December 2026 and have added our response to his follow-up feedback. None of this is his sign-off or endorsement. Before commercial use, Proxima should have the te reo Māori wording reviewed by an expert.",
     "colophonHeading": "Colophon",
     "colophon": [
       "Prepared by Future17 Team 20 (University of Auckland, Duke Kunshan University and universities in Saudi Arabia) for Proxima Consulting, Auckland, Aotearoa New Zealand, as part of the QS Future17 SDG Challenge.",
