@@ -2207,5 +2207,160 @@
   "rail": {
     "title": "On this page",
     "report": "Full report (A4)"
+  },
+  "exports": {
+    "siteUrl": "https://dcur180-hub.github.io/responsible-technology-compass/",
+    "creator": "Future17 Team 20",
+    "onlineLabel": "Online version:",
+    "docxNote": "This is the editable copy. It holds the text and tables; the drawings are in the PDF and on the website.",
+    "homeLabel": "Download:",
+    "framework": {
+      "page": "print-framework.html",
+      "for": "compass.html",
+      "kicker": "Responsible Technology Compass · Deliverable 1",
+      "title": "The Compass Framework",
+      "subtitle": "Ten dimensions for everyday technology decisions: four core dimensions, each with target SDGs and five decisions, and six sub-dimensions.",
+      "about": "This report sets out the framework: why it is built this way, each core dimension with its description, target SDGs and five decisions, the six sub-dimensions, the compass card, and the Māori data statement and question for each dimension.",
+      "printNote": "This page is the print layout that the PDF and Word files are made from. [Open the Compass Framework page](compass.html) for the interactive version.",
+      "heading": "Download the Compass Framework",
+      "intro": "The framework as a report to print or share, and as a Word document you can edit.",
+      "files": [
+        {
+          "file": "compass-framework-draft.pdf",
+          "label": "PDF report",
+          "kind": "pdf"
+        },
+        {
+          "file": "compass-framework-draft.docx",
+          "label": "Editable document (Word)",
+          "kind": "docx"
+        },
+        {
+          "file": "compass-card-draft.svg",
+          "label": "Compass card (SVG drawing)",
+          "kind": "svg"
+        }
+      ],
+      "referencesHeading": "References",
+      "referenceGroups": [
+        "Principles and frameworks",
+        "Compass Framework: sources for the core dimensions",
+        "Te Tiriti and Māori data",
+        "SDG data"
+      ]
+    },
+    "model": {
+      "page": "print-poster.html",
+      "for": "model.html",
+      "kicker": "Responsible Technology Compass · Deliverable 2",
+      "title": "The Visual Compass Model",
+      "subtitle": "A wheel with the technology decision at the centre, the dimensions in rings around it, and a triage step before anything else.",
+      "printNote": "This page is the poster layout that the PDF and the image are made from. [Open the Visual Compass Model page](model.html) for the interactive version.",
+      "heading": "Download the Visual Compass Model",
+      "intro": "A poster to print at A3, and the same poster as an image for screens and slides. The interactive wheel on this page is the digital version.",
+      "files": [
+        {
+          "file": "visual-compass-model-poster-a3-draft.pdf",
+          "label": "Poster (PDF, A3)",
+          "kind": "pdf"
+        },
+        {
+          "file": "visual-compass-model-poster-draft.png",
+          "label": "Poster image for screens and slides (PNG)",
+          "kind": "png"
+        }
+      ],
+      "step1": "Māori data comes first",
+      "step2": "The triage sets the tier",
+      "step3": "The tier sets the rings",
+      "tierRule": "The triggers set the minimum tier; the client can ask for a higher one.",
+      "ringsHeading": "Three rings",
+      "zeroHeading": "Start at option zero",
+      "walkHeading": "Walk a client through it"
+    },
+    "playbook": {
+      "page": "print-playbook.html",
+      "for": "playbook.html",
+      "kicker": "Responsible Technology Compass · Deliverable 3",
+      "title": "The Implementation Playbook",
+      "subtitle": "A step-by-step guide for any decision to buy, trial, renew or change digital technology, with templates, checklists and decision tools.",
+      "printNote": "This page is the print layout that the PDF and Word files are made from. [Open the Implementation Playbook page](playbook.html) for the interactive version.",
+      "heading": "Download the Implementation Playbook",
+      "intro": "The step-by-step guide with its templates, checklists and decision tools, as a PDF to print and as a Word document you can edit. The vendor questions are also a spreadsheet file.",
+      "files": [
+        {
+          "file": "implementation-playbook-draft.pdf",
+          "label": "Step-by-step guide (PDF)",
+          "kind": "pdf"
+        },
+        {
+          "file": "implementation-playbook-draft.docx",
+          "label": "Editable guide, templates and checklists (Word)",
+          "kind": "docx"
+        },
+        {
+          "file": "vendor-questions-draft.csv",
+          "label": "Vendor questions (CSV, opens in Excel)",
+          "kind": "csv"
+        }
+      ],
+      "partsHeading": "What is in this guide",
+      "parts": [
+        "Part 1, the guide: three tiers, five steps, vendor questions, the decision record, sign-off and red lines.",
+        "Part 2, decision tools: the triage worksheet that sets the tier, and how the tier sets the rings of the wheel.",
+        "Part 3, templates: a blank decision record and the vendor questions.",
+        "Part 4, checklists: the decision gate before Respond, the red lines for Māori data, and the companion checklist for Māori data."
+      ],
+      "part1": "Part 1: the guide",
+      "part2": "Part 2: decision tools",
+      "triageHeading": "Take a bearing: the triage worksheet",
+      "triageIntro": "Answer the questions in order, then read the tier from the rules. On the website, the home page has the same tool and applies the rules for you.",
+      "triageCols": [
+        "Question",
+        "Answer"
+      ],
+      "rulesHeading": "How to read the answers",
+      "resultHeading": "The result",
+      "resultCols": [
+        "Item",
+        "Entry"
+      ],
+      "resultRows": [
+        "Tier set by the triggers (the minimum)",
+        "Tier agreed with the client",
+        "Recorded in decision log field 4 and field 5 by (name and date)"
+      ],
+      "ringsHeading": "How the tier sets the rings",
+      "ringsIntro": "The tier sets how much of the Visual Compass Model a decision works through.",
+      "part3": "Part 3: templates",
+      "recordHeading": "Decision record template",
+      "recordIntro": "Keep one record per decision and fill it in as you work through the five steps.",
+      "recordCols": [
+        "Field",
+        "Entry"
+      ],
+      "vendorHeading": "Vendor questions template",
+      "vendorIntro": "Ask the vendor, or answer from their documents. Mark one answer for each question. Every Unsure becomes a task with an owner and a date.",
+      "vendorCols": [
+        "Question",
+        "Answer",
+        "Notes and evidence"
+      ],
+      "part4": "Part 4: checklists",
+      "gateHeading": "The decision gate before Respond",
+      "gateIntro": "Check the red lines first. If any red line is hit, stop.",
+      "redCheck": "No red line is hit:",
+      "gateChecks": "The gate checks are met:",
+      "outcomeLabel": "Outcome:",
+      "maoriHeading": "Red lines for Māori data",
+      "maoriIntro": "When the Māori data trigger is involved or unclear, check these as well. The first three come from the Te Tiriti review; the rest are our proposed response and are being confirmed.",
+      "companionDone": "Done",
+      "referencesHeading": "References",
+      "referenceGroups": [
+        "Partner",
+        "Standards and codes",
+        "Te Tiriti and Māori data"
+      ]
+    }
   }
 }

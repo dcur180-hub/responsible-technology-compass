@@ -3,6 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { unzipStored } from '../build/docx.mjs';
+import { EXPORT_JOBS, exportHash } from '../build/export-hash.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = JSON.parse(fs.readFileSync(path.join(SITE, 'src', 'content.json'), 'utf8'));
@@ -10,7 +12,8 @@ const pages = fs.readdirSync(SITE).filter((f) => f.endsWith('.html'));
 const ALLOWED_EXTERNAL = new Set([C.links.msForm, C.links.prototype]);
 // The source list links each title to the publisher's own page. Those https addresses are allowed on the two pages that carry the list, and nowhere else.
 const SOURCE_LINKS = new Set(C.sources.groups.flatMap((g) => g.items).flatMap((i) => [...i.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map((m) => m[1])));
-const SOURCE_PAGES = new Set(['sources.html', 'report.html']);
+// The print versions of the deliverables carry their own reference lists, so they count as source pages too.
+const SOURCE_PAGES = new Set(['sources.html', 'report.html', C.exports.framework.page, C.exports.playbook.page, C.exports.model.page]);
 const VOID = new Set(['meta', 'link', 'img', 'input', 'br', 'hr', 'source', 'col', 'path', 'circle', 'rect', 'line', 'polygon', 'stop']);
 const FORBIDDEN = [
   [/pending m[aā]ori review/i, '"pending Māori review"'],
@@ -123,7 +126,12 @@ for (const f of pages) {
     }
     if (name === 'a' && 'href' in a) {
       const href = a.href;
-      if (/^https?:/.test(href)) { if (!ALLOWED_EXTERNAL.has(decode(href)) && !(SOURCE_PAGES.has(f) && SOURCE_LINKS.has(decode(href)))) note(f, 'unexpected external link ' + href); }
+      if (decode(href).startsWith(C.exports.siteUrl)) {
+        // a print page links to the live site; check the page and anchor exist here
+        const [file, hash] = decode(href).slice(C.exports.siteUrl.length).split('#');
+        if (!fs.existsSync(path.join(SITE, file))) note(f, 'broken site link ' + href);
+        else if (hash && file.endsWith('.html') && !idsByPage[file]?.has(hash)) note(f, 'broken site anchor ' + href);
+      } else if (/^https?:/.test(href)) { if (!ALLOWED_EXTERNAL.has(decode(href)) && !(SOURCE_PAGES.has(f) && SOURCE_LINKS.has(decode(href)))) note(f, 'unexpected external link ' + href); }
       else if (href.startsWith('#')) { if (href.length > 1 && !idsByPage[f].has(href.slice(1))) note(f, 'broken anchor ' + href); }
       else {
         const [file, hash] = href.split('#');
@@ -184,8 +192,8 @@ for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'asset
   if (/\bPIA\b/.test(JSON.stringify(C))) note('src/content.json', 'PIA is used; write privacy impact assessment');
   if (/walkthrough/i.test(JSON.stringify(C))) note('src/content.json', 'walkthrough: use walk-through');
 }
-// the source list: every address in it is rendered as a plain link on both pages that carry the list (no target, no rel), and the list is not left without links
-for (const f of SOURCE_PAGES) {
+// the source list: every address in it is rendered as a plain link on both pages that carry the whole list (no target, no rel), and the list is not left without links
+for (const f of ['sources.html', 'report.html']) {
   const html = fs.readFileSync(path.join(SITE, f), 'utf8');
   for (const u of SOURCE_LINKS) {
     if (!html.includes(`<a href="${u.replace(/&/g, '&amp;')}">`)) note(f, 'source list address not rendered as a plain link: ' + u);
@@ -204,7 +212,7 @@ if (!parsed['index.html'].html.includes(`<title>${C.meta.title} · ${C.meta.forL
 // outside its status line, every Te Tiriti chip links to that status line
 for (const [f, { html }] of Object.entries(parsed)) {
   const all = (html.match(/class="chip chip-tiriti"/g) || []).length;
-  const ok = (html.match(/(?:href="(?:tiriti\.html)?#tiriti-status">|<p class="status-line" id="tiriti-status">)<span class="chip chip-tiriti"/g) || []).length;
+  const ok = (html.match(/(?:href="(?:tiriti\.html)?#tiriti-status">|<a data-site href="https:\/\/[^"]+\/tiriti\.html#tiriti-status">|<p class="status-line" id="tiriti-status">)<span class="chip chip-tiriti"/g) || []).length;
   if (all !== ok) note(f, `${all - ok} Te Tiriti chip(s) not linked to the status line`);
 }
 // the compass framework: the draft key questions are gone everywhere; each core dimension shows five decisions and its target SDG rows; each sub-dimension has a definition
@@ -246,6 +254,48 @@ for (const f of [...pages, 'assets/compass-card-draft.svg', 'assets/data.js', 'a
         if (!def || !def[1].replace(/<[^>]+>/g, '').trim()) note(f, `sub-dimension ${d.code} has no definition`);
       }
     }
+  }
+}
+
+// downloads: every deliverable page links each of its export files, and the files are sound
+const LOCAL_ADDR = /127\.0\.0\.1|localhost|file:\/|C:[\/]Users/i;
+for (const [key, page] of [['framework', 'compass.html'], ['model', 'model.html'], ['playbook', 'playbook.html']]) {
+  for (const x of C.exports[key].files) {
+    if (!parsed[page].html.includes(`href="assets/${x.file}"`)) note(page, `no download link for ${x.file}`);
+    const p = path.join(SITE, 'assets', x.file);
+    if (!fs.existsSync(p)) { note(page, `${x.file} is missing (run node build/export.mjs)`); continue; }
+    const buf = fs.readFileSync(p);
+    if (x.kind === 'docx') {
+      let parts;
+      try { parts = unzipStored(buf); } catch (err) { note('assets/' + x.file, 'not a readable Word file: ' + err.message); continue; }
+      for (const need of ['[Content_Types].xml', '_rels/.rels', 'word/document.xml', 'word/styles.xml', 'word/numbering.xml', 'docProps/core.xml']) if (!parts[need]) note('assets/' + x.file, 'missing part ' + need);
+      for (const [name, xml] of Object.entries(parts)) {
+        for (const [re, label] of FORBIDDEN) { const m = xml.match(re); if (m) note(`assets/${x.file} ${name}`, `forbidden ${label}: "${m[0]}"`); }
+        if (LOCAL_ADDR.test(xml)) note(`assets/${x.file} ${name}`, 'contains a local address');
+      }
+      // te reo in a run must carry the Māori language tag, as lang="mi" does on the pages
+      for (const r of (parts['word/document.xml'] || '').matchAll(/<w:r>([\s\S]*?)<\/w:r>/g)) {
+        const text = [...r[1].matchAll(/<w:t[^>]*>([^<]*)<\/w:t>/g)].map((m) => m[1]).join('');
+        if (MI_RE.test(text) && !r[1].includes('<w:lang w:val="mi-NZ"/>')) { note('assets/' + x.file, 'te reo without the Māori language tag: ' + text.match(MI_RE)[0]); break; }
+      }
+    }
+    if (x.kind === 'pdf') {
+      const s = buf.toString('latin1');
+      if (!s.startsWith('%PDF-')) note('assets/' + x.file, 'not a PDF');
+      if (LOCAL_ADDR.test(s)) note('assets/' + x.file, 'contains a local address');
+      if (/HeadlessChrome|Skia\/PDF|Chromium/.test(s)) note('assets/' + x.file, 'names the browser that printed it');
+    }
+    if (x.kind === 'png' && buf.toString('latin1', 1, 4) !== 'PNG') note('assets/' + x.file, 'not a PNG');
+  }
+}
+// the PDFs and the poster image were printed from the print pages as they are now
+{
+  const mf = path.join(SITE, 'assets', 'exports.json');
+  const manifest = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : {};
+  for (const job of EXPORT_JOBS(C)) {
+    const m = manifest[job.page];
+    if (!m || !m.files.includes(job.file)) note('assets/' + job.file, 'not exported yet (run node build/export.mjs)');
+    else if (m.hash !== exportHash(SITE, job.page)) note('assets/' + job.file, `out of date: ${job.page} has changed since it was printed (run node build/export.mjs)`);
   }
 }
 // figure numbering is continuous in the report

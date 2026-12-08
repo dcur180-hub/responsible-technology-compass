@@ -4,9 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { htmlToDocx } from './docx.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = JSON.parse(fs.readFileSync(path.join(SITE, 'src', 'content.json'), 'utf8'));
+const X = C.exports;
+const EXPORT_KEY = { 'compass.html': 'framework', 'model.html': 'model', 'playbook.html': 'playbook' };
 
 /* ---------- text helpers ---------- */
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -52,9 +55,11 @@ const tiritiChip = () => `<a href="tiriti.html#tiriti-status">${chip(C.chips.tir
 /* ---------- figures ---------- */
 const FIG_ORDER = ['instrument', 'method', 'north', 'gains', 'trigger', 'card', 'wheel', 'track', 'gate', 'record', 'compare', 'caught', 'ledger', 'ewaste', 'footprint', 'horizon'];
 const FIGNUM = Object.fromEntries(FIG_ORDER.map((k, i) => [k, i + 1]));
+// A print page numbers its own figures from 1 (set by buildPrint); everywhere else uses the report's numbers.
+let FIGSEQ = null;
 function figure(key, inner, cls = '') {
   const f = C.figures[key];
-  const n = FIGNUM[key];
+  const n = FIGSEQ ? (FIGSEQ.get(key) ?? FIGSEQ.set(key, FIGSEQ.size + 1).get(key)) : FIGNUM[key];
   // The team's own drawings carry no source line (8 Dec); a note (e.g. "illustrative") can stand in its place.
   const src = f.source ? (/^(Drawing|Source|Facts)/.test(f.source) ? f.source : 'Source: ' + f.source) : (f.note || '');
   const id = uid('fig-' + key);
@@ -743,7 +748,7 @@ ${P(H.audience)}
 </div>`;
   const deliverables = `<section class="block" aria-labelledby="deliverables">${h(2, H.deliverablesHeading, 'deliverables')}
 <p class="front-door"><strong>${t(H.tiritiFirst)}:</strong> <a href="${front.page}">${t(front.title)}</a>. ${t(front.text)} ${t(H.deliverablesIntro)}</p>
-<ol class="deliverables">${core.map((d) => `<li><p class="d-kicker">${t(d.kicker)}</p>${h(3, { html: `<a href="${d.page}">${t(d.title)}</a>` }, slug(d.title))}<p class="d-stat"><span class="d-num">${esc(d.num)}</span> ${t(d.unit)}</p><p>${t(d.text)}</p><p class="d-more"><a href="${d.page}">${t(d.more)}</a></p></li>`).join('')}</ol>
+<ol class="deliverables">${core.map((d) => `<li><p class="d-kicker">${t(d.kicker)}</p>${h(3, { html: `<a href="${d.page}">${t(d.title)}</a>` }, slug(d.title))}<p class="d-stat"><span class="d-num">${esc(d.num)}</span> ${t(d.unit)}</p><p>${t(d.text)}</p><p class="d-more"><a href="${d.page}">${t(d.more)}</a></p>${homeDownloads(d.page)}</li>`).join('')}</ol>
 ${h(3, H.alsoHeading, 'also-on-this-site')}<ul class="link-list">${H.also.map((d) => `<li><a href="${d.page}">${t(d.title)}</a><span>${t(d.text)}</span></li>`).join('')}</ul></section>`;
   return {
     title: `${C.meta.title} · ${C.meta.forLabel} (draft)`,
@@ -764,9 +769,9 @@ build('tiriti.html', () => ({
   lede: P(C.tiriti.approach, 'lede'),
   body: rTiriti(2)
 }));
-build('compass.html', () => ({ title: `The Compass Framework · ${C.meta.title}`, h1: 'The Compass Framework', body: afterLede(rCompass(2), strip('compass.html')) }));
-build('model.html', () => ({ title: `The Visual Compass Model · ${C.meta.title}`, h1: 'The Visual Compass Model', body: afterLede(rModel(2, 'page'), strip('model.html')) }));
-build('playbook.html', () => ({ title: `The Implementation Playbook · ${C.meta.title}`, h1: 'The Implementation Playbook', body: afterLede(rPlaybook(2, 'page'), strip('playbook.html')) }));
+build('compass.html', () => ({ title: `The Compass Framework · ${C.meta.title}`, h1: 'The Compass Framework', body: afterLede(rCompass(2), strip('compass.html') + downloads('framework')) }));
+build('model.html', () => ({ title: `The Visual Compass Model · ${C.meta.title}`, h1: 'The Visual Compass Model', body: afterLede(rModel(2, 'page'), strip('model.html') + downloads('model')) }));
+build('playbook.html', () => ({ title: `The Implementation Playbook · ${C.meta.title}`, h1: 'The Implementation Playbook', body: afterLede(rPlaybook(2, 'page'), strip('playbook.html') + downloads('playbook')) }));
 build('examples.html', () => ({
   title: `Three bearings and a case study · ${C.meta.title}`,
   h1: 'Three bearings and a case study',
@@ -776,6 +781,183 @@ build('examples.html', () => ({
 build('sdgs.html', () => ({ title: `SDGs 12 and 9 · ${C.meta.title}`, h1: 'Sustainable Development Goals 12 and 9', body: rSdgs(2) }));
 build('next.html', () => ({ title: `Where this goes next · ${C.meta.title}`, h1: 'Where this goes next', body: rNext(2) }));
 build('sources.html', () => ({ title: `Sources and colophon · ${C.meta.title}`, h1: 'Sources, acknowledgements and colophon', body: rSources(2) }));
+
+/* ---------- downloads (exports of each deliverable) ---------- */
+function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function fileDetail(f) {
+  const p = path.join(SITE, 'assets', f.file);
+  if (!fs.existsSync(p)) return f.kind.toUpperCase();
+  const buf = fs.readFileSync(p);
+  const bits = [f.kind === 'docx' ? 'Word' : f.kind.toUpperCase()];
+  if (f.kind === 'pdf') {
+    const pages = (buf.toString('latin1').match(/\/Type\s*\/Page(?![a-zA-Z])/g) || []).length;
+    bits.push(/poster/.test(f.file) ? 'A3' : 'A4', pages === 1 ? '1 page' : pages + ' pages');
+  }
+  if (f.kind === 'png' && buf.length > 24) bits.push(`${buf.readUInt32BE(16)} × ${buf.readUInt32BE(20)} pixels`);
+  bits.push(fmtSize(buf.length));
+  return bits.join(', ');
+}
+function downloads(key) {
+  const e = X[key];
+  const items = e.files.map((f) => `<li><a href="assets/${f.file}"${f.kind === 'pdf' || f.kind === 'png' ? '' : ` download="${f.file}"`}>${t(f.label)}</a> <span class="muted">${esc(fileDetail(f))}</span></li>`).join('');
+  return `<section class="downloads" aria-labelledby="download">${h(2, e.heading, 'download')}<p>${t(e.intro)}</p><ul class="download-list">${items}</ul></section>`;
+}
+function homeDownloads(page) {
+  const e = X[EXPORT_KEY[page]];
+  if (!e) return '';
+  const short = { pdf: 'PDF', docx: 'Word', png: 'Image', svg: 'SVG', csv: 'CSV' };
+  return `<p class="d-downloads">${t(X.homeLabel)} ${e.files.filter((f) => f.kind !== 'svg' && f.kind !== 'csv').map((f) => `<a href="assets/${f.file}"${f.kind === 'docx' ? ` download="${f.file}"` : ''}>${short[f.kind]}<span class="visually-hidden">, ${t(e.title)}</span></a>`).join(' · ')}</p>`;
+}
+
+/* ---------- print pages: what the PDFs and Word files are made from ---------- */
+// Links to other pages become links to the live site (or to the same page, when the target is in it),
+// so a PDF or Word file never carries a local address.
+const sitify = (html, ids) => html.replace(/(<a\b[^>]*?)href="((?:[a-z0-9-]+\.html)|(?:assets\/[\w.-]+))(?:#([\w-]+))?"/g, (m, pre, target, hash) =>
+  hash && ids.has(hash) && target.endsWith('.html') ? `${pre}href="#${hash}"` : `${pre}data-site href="${X.siteUrl}${target}${hash ? '#' + hash : ''}"`);
+const DOCX = {};
+function buildPrint(file, def) {
+  IDS = new Set(['main', 'top-heading']);
+  FIGSEQ = new Map();
+  const d = def();
+  FIGSEQ = null;
+  const raw = d.hero + d.body;
+  const ids = new Set([...raw.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const main = sitify(raw, ids);
+  fs.writeFileSync(path.join(SITE, file), page({ file, title: d.title, hero: main, body: '', withRail: false, cls: d.cls }), 'utf8');
+  PAGES.push(file);
+  if (d.docx) DOCX[d.docx] = { html: main, title: d.docxTitle };
+}
+// meta.status opens with who prepared it; the cover gives that sentence as its byline and the rest as the note
+const STATUS = C.meta.status.match(/^(.+?\.)\s+(.+)$/s);
+function cover(e) {
+  const online = X.siteUrl + e.for;
+  return `<div class="cover">
+<p class="screen-only print-note">${t(e.printNote)}</p>
+<p class="page-kicker">${t(e.kicker)}</p>
+<h1 id="top-heading">${t(e.title)}</h1>
+<p class="cover-sub">${t(e.subtitle)}</p>
+<p class="cover-meta">${t(STATUS[1])}<br>${t(X.onlineLabel)} <a href="${online}" data-site>${esc(online)}</a></p>
+<p class="note">${t(STATUS[2])}</p>
+<p class="docx-only note">${t(X.docxNote)}</p>
+</div>`;
+}
+const refs = (e, L) => h(L, e.referencesHeading, 'references') + e.referenceGroups.map((g) => {
+  const grp = C.sources.groups.find((x) => x.heading === g);
+  if (!grp) throw new Error('No source group called ' + g);
+  return h(L + 1, grp.heading) + UL(grp.items);
+}).join('');
+const box = '☐';
+const tickList = (items) => `<ul class="ticks">${items.map((i) => `<li>${box} ${t(i)}</li>`).join('')}</ul>`;
+
+buildPrint(X.framework.page, () => {
+  const e = X.framework;
+  const tir = C.tiriti;
+  return {
+    title: `${e.title} (print version) · ${C.meta.title}`,
+    cls: 'print-doc',
+    docx: e.files.find((f) => f.kind === 'docx').file,
+    docxTitle: e.title,
+    hero: cover(e),
+    body: P(e.about, 'lede') + rCompass(2) +
+      `<section class="block" aria-labelledby="dimension-statements">` + h(2, tir.dimsHeading, 'dimension-statements') +
+      table({ caption: tir.dimsHeading, cols: tir.dimsCols, rows: tir.dims.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1]), t(r[2])]), captionHidden: true }) +
+      P(tir.articlesNote, 'note') + sources(C.sources.perSection.tiriti) + `</section>` +
+      refs(e, 2)
+  };
+});
+
+buildPrint(X.playbook.page, () => {
+  const e = X.playbook;
+  const p = C.playbook;
+  const q = C.triage;
+  const opt = (v) => `<span class="tick">${box} ${v}</span>`;
+  const ans = (opts) => opts.map((o) => opt(t(o[1]))).join(' ');
+  const triageRows = q.questions.map((x) => [{ html: `<strong>${x.n}. ${t(x.legend)}</strong><br>${t(x.text)}` }, ans(x.options)])
+    .concat([[{ html: `<strong>${q.questions.length + 1}. ${t(q.clientHigher)}</strong>` }, ans(q.clientOptions)]]);
+  const recordRows = p.logFields.map((f) => [{ html: `<strong>${f.n}.</strong> ${t(cap1(f.label))}${f.note ? `<br><span class="muted">${t(f.note)}</span>` : ''}` }, '']);
+  const vendor = C.vendor.map((a) => '<div class="keep">' + h(4, a.area) + (a.note ? P(a.note, 'note') : '') +
+    table({ caption: `${e.vendorHeading}: ${a.area}`, cols: e.vendorCols, rows: a.questions.map((x) => [{ html: t(x) }, p.vendorAnswers.map((v) => opt(esc(v))).join(' '), '']), captionHidden: true, cls: 'template vendor-t' }).replace('<table ', '<table data-docx-widths="44,30,26" ') + '</div>').join('');
+  const fills = table({ caption: C.model.fillsHeading, cols: C.model.fillsCols, rows: C.model.fills.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, ...r.slice(1).map(t)]) });
+  const chk = C.tiriti.checklist;
+  return {
+    title: `${e.title} (print version) · ${C.meta.title}`,
+    cls: 'print-doc',
+    docx: e.files.find((f) => f.kind === 'docx').file,
+    docxTitle: e.title,
+    hero: cover(e),
+    body: h(2, e.partsHeading, 'in-this-guide') + UL(e.parts) +
+      h(2, e.part1, 'part-1', ' class="part docx-break"') + rPlaybook(3, 'report') +
+      h(2, e.part2, 'part-2', ' class="part docx-break"') +
+      h(3, e.triageHeading, 'triage-worksheet') + P(e.triageIntro) +
+      table({ caption: e.triageHeading, cols: e.triageCols, rows: triageRows, captionHidden: true, cls: 'template' }).replace('<table ', '<table data-docx-widths="62,38" ') +
+      h(4, e.rulesHeading, 'triage-rules') + OL(q.rules) +
+      h(4, e.resultHeading, 'triage-result') +
+      table({ caption: e.resultHeading, cols: e.resultCols, rows: e.resultRows.map((r) => [{ html: `<strong>${t(r)}</strong>` }, '']), captionHidden: true, cls: 'template' }).replace('<table ', '<table data-docx-widths="45,55" ') +
+      h(3, e.ringsHeading, 'tier-rings') + P(e.ringsIntro) + fills +
+      `<dl class="rings">${C.model.rings.map((r) => `<div><dt>${t(r.name)}</dt><dd>${t(r.text)}</dd></div>`).join('')}</dl>` +
+      h(2, e.part3, 'part-3', ' class="part docx-break"') +
+      h(3, e.recordHeading, 'record-template') + P(e.recordIntro) + UL(p.logRules) +
+      table({ caption: e.recordHeading, cols: e.recordCols, rows: recordRows, captionHidden: true, cls: 'template' }).replace('<table ', '<table data-docx-widths="38,62" ') +
+      h(3, e.vendorHeading, 'vendor-template') + P(e.vendorIntro) +
+      `<p>${t(p.vendorFormIntro)} <a href="${C.links.msForm}">${t(p.vendorFormLink)}</a>.</p>` + vendor + P(p.vendorFootnote, 'note') +
+      h(2, e.part4, 'part-4', ' class="part docx-break"') +
+      h(3, e.gateHeading, 'gate-checklist') + P(e.gateIntro) +
+      P(e.redCheck, 'part-head') + tickList(p.redLines) +
+      P(e.gateChecks, 'part-head') + tickList(p.gates.map(cap1)) +
+      P(e.outcomeLabel, 'part-head') + tickList(p.outcomes) +
+      h(3, e.maoriHeading, 'maori-red-lines-checklist') + P(e.maoriIntro) + tickList([...C.tiriti.maoriRed.start, ...C.tiriti.maoriRed.proposed]) +
+      h(3, chk.heading, 'maori-companion-checklist') + P(chk.intro) +
+      table({ caption: chk.heading, cols: [...chk.cols, e.companionDone], rows: chk.rows.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1]), t(r[2]), box]), captionHidden: true, cls: 'template' }).replace('<table ', '<table data-docx-widths="20,40,30,10" ') +
+      sources(C.sources.perSection.tiriti) +
+      refs(e, 2)
+  };
+});
+
+buildPrint(X.model.page, () => {
+  const e = X.model;
+  const s = C.model;
+  const tir = C.tiriti;
+  const tierQs = C.triage.questions.filter((x) => x.key !== 'maori');
+  const fills = table({ caption: s.fillsHeading, cols: s.fillsCols, rows: s.fills.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, ...r.slice(1).map(t)]) });
+  const poster = `<div class="poster-sheet">
+<p class="screen-only print-note">${t(e.printNote)}</p>
+<header class="poster-head">
+<p class="page-kicker">${t(e.kicker)} · ${t(C.meta.draftLine)}</p>
+<h1 id="top-heading">${t(e.title)}</h1>
+<p class="poster-sub">${t(e.subtitle)}</p>
+</header>
+<div class="poster-main">
+<div class="poster-wheel">${wheelSVG()}<p class="poster-wheel-note">${t(C.home.wheelNote)}</p></div>
+<div class="poster-side">
+<section aria-labelledby="poster-step-1"><h2 id="poster-step-1"><span class="poster-num">1</span> ${t(e.step1)}</h2>
+<p class="poster-trigger">${t(tir.trigger)}</p>
+<p><strong>${t(tir.flow.heldLabel)}:</strong> ${t(tir.flow.held)}</p>
+<p><strong>${t(tir.flow.clearLabel)}:</strong> ${t(tir.flow.clear)}</p></section>
+<section aria-labelledby="poster-step-2"><h2 id="poster-step-2"><span class="poster-num">2</span> ${t(e.step2)}</h2>
+<ol class="poster-qs">${tierQs.map((x) => `<li><strong>${t(x.legend)}:</strong> ${t(x.text)}</li>`).join('')}</ol>
+<p class="note">${t(e.tierRule)}</p></section>
+<section aria-labelledby="poster-step-3"><h2 id="poster-step-3"><span class="poster-num">3</span> ${t(e.step3)}</h2>${fills}</section>
+</div>
+</div>
+<div class="poster-row">
+<section aria-labelledby="poster-rings"><h2 id="poster-rings">${t(e.ringsHeading)}</h2><dl class="rings">${s.rings.map((r) => `<div><dt>${t(r.name)}</dt><dd>${t(r.text)}</dd></div>`).join('')}</dl></section>
+<section aria-labelledby="poster-zero"><h2 id="poster-zero">${t(e.zeroHeading)}</h2><p>${t(C.figures.north.caption)}</p><blockquote class="pull"><p>${t('‘' + C.home.why.quote.text + '’')}</p><footer>${t(C.home.why.quote.attribution)}</footer></blockquote></section>
+<section aria-labelledby="poster-walk"><h2 id="poster-walk">${t(e.walkHeading)}</h2><ol class="poster-walk">${s.walk.stops.map((x) => `<li><strong>${t(x.label)}.</strong> ${t(x.text)}</li>`).join('')}</ol></section>
+</div>
+<footer class="poster-foot">
+${sources(C.sources.perSection.model)}
+<p>${t(C.meta.status)} ${t(X.onlineLabel)} <a href="${X.siteUrl}${e.for}" data-site>${esc(X.siteUrl + e.for)}</a></p>
+</footer>
+</div>`;
+  return { title: `${e.title} (poster) · ${C.meta.title}`, cls: 'print-doc poster', hero: poster, body: '' };
+});
+
+for (const [file, d] of Object.entries(DOCX)) {
+  fs.writeFileSync(path.join(SITE, 'assets', file), htmlToDocx(d.html, {
+    title: `${d.title} · ${C.meta.title}`, subject: C.meta.description, creator: X.creator, lang: 'en-NZ', dateISO: C.meta.dateISO,
+    footer: `${C.meta.title} · ${d.title} · ${C.meta.draftLine}`
+  }));
+}
 
 /* ---------- report ---------- */
 const REPORT = [

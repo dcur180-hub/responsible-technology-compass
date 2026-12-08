@@ -16,13 +16,17 @@ The written piece for Proxima Consulting, by Future17 Team 20, as a small static
 | `next.html` | Where this goes next |
 | `sources.html` | Sources, acknowledgements and colophon |
 | `report.html` | Everything above as one printable A4 report (figures numbered 1–16) |
+| `print-framework.html`, `print-poster.html`, `print-playbook.html` | Print versions of the three deliverables: the pages the PDF, Word and poster downloads are made from |
 | `assets/site.css` | All styles, including print |
 | `assets/triage.js` | The tier logic only (no page code), shared by the site and the tests |
 | `assets/tools.js` | The bearing tool, wheel views, vendor questions and decision record |
 | `assets/data.js` | Generated: the strings the tools need |
 | `assets/vendor-questions-draft.csv`, `assets/compass-card-draft.svg`, `assets/favicon.svg` | Generated downloads and icon |
+| `assets/*-draft.pdf`, `assets/*-draft.docx`, `assets/visual-compass-model-poster-draft.png`, `assets/exports.json` | The deliverables' downloads (see below) and the record of what the PDFs and poster image were printed from |
 | `src/content.json` | **All the words.** Edit this, not the HTML |
-| `build/build.mjs` | Turns `content.json` into the pages and generated assets |
+| `build/build.mjs` | Turns `content.json` into the pages and generated assets, including the Word documents |
+| `build/docx.mjs` | Writes a print page as a Word document (no dependencies) |
+| `build/export.mjs`, `build/export-hash.mjs` | Prints the PDFs and the poster image with a local Edge or Chrome |
 | `tests/` | Triage cases, the triage test runner and the static site checker |
 
 ## Editing and rebuilding
@@ -45,7 +49,7 @@ Do not edit the generated `.html` files or `assets/data.js` by hand: the next bu
 - missing `lang` or a te reo term outside `lang="mi"`
 - duplicate ids or heading-level jumps
 - unlabelled controls or tables without captions
-- broken links or anchors, or any external URL other than the Microsoft Form, the playbook prototype and the addresses in the source list (allowed on `sources.html` and `report.html` only)
+- broken links or anchors, or any external URL other than the Microsoft Form, the playbook prototype and the addresses in the source list (allowed on `sources.html`, `report.html` and the print pages only); links to the live site are checked against the local page and anchor
 - inline styles or scripts, which the Content Security Policy would block
 - a form that could be submitted, or a policy without `form-action 'none'` (nothing typed may reach the address bar)
 - a page or report section without a sources line, or a figure without a number and a source (the sections within a web page are not checked one by one). A figure whose only source was the team itself has an empty `source` in `content.json` and no source line
@@ -53,7 +57,28 @@ Do not edit the generated `.html` files or `assets/data.js` by hand: the next bu
 - a Māori data status chip that does not link to the status line on the Māori data page
 - the team's forbidden strings, including "procurement hotspot" (it is only ever The Proxima Way) and "research brief"
 - a page, the compass card, `assets/data.js` or the CSV that still mentions the retired draft question for each dimension
+- a deliverable page that does not link its downloads; a Word document that is not a valid package, has a te reo run without the Māori language tag, or contains a forbidden string or a local path; a PDF or PNG that is malformed, names the browser that made it or contains a local address; a PDF or poster image older than its print page (run `node build/export.mjs`)
 - a core dimension without two description paragraphs, its target SDG rows (3, 2, 3, 2) and exactly five decisions, in `content.json` and on the compass page and report; a sub-dimension without a definition; a dimension source missing from the source list
+
+## Downloads
+
+Each deliverable's page has a download block, and its card on the home page links the same files:
+
+| Deliverable | Downloads |
+|---|---|
+| The Compass Framework | A4 PDF report, Word document, compass card (SVG) |
+| The Visual Compass Model | A3 poster (PDF) and poster image (PNG); the model page is the digital version |
+| The Implementation Playbook | A4 PDF guide with the triage worksheet, decision record and vendor templates and the checklists, Word document, vendor questions (CSV) |
+
+The words come from `exports` in `content.json` and the pages they describe. Links inside the downloads point at the live site (`exports.siteUrl`), so they still work once a file is saved or printed.
+
+The build writes the Word documents itself. The PDFs and the poster image are printed from the print pages by a local Edge or Chrome, so run this after any change that reaches a print page (`content.json`, `assets/site.css` or the build):
+
+```
+node build/export.mjs
+```
+
+It builds, serves the folder on 127.0.0.1 for the browser, prints, records what each file was printed from in `assets/exports.json`, then builds again so the download sizes are current. Set `CHROME_PATH` to choose the browser. The browser's name is blanked from the PDFs, and the script stops if a PDF would contain a local address.
 
 ## Viewing locally
 

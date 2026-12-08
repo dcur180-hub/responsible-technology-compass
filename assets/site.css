@@ -560,6 +560,43 @@ fieldset[aria-invalid="true"] .opt { border-color: var(--stop); }
   .redlines li::before { background: CanvasText; }
 }
 
+/* ---------- downloads, print versions and the poster ---------- */
+.downloads { margin: var(--s5) 0 0; padding: var(--s4) var(--s5); background: var(--panel); border-left: 4px solid var(--c-teal-700); max-width: 52rem; }
+.downloads h2 { margin-top: 0; font-size: 1.3rem; }
+.downloads > p { margin-bottom: var(--s2); }
+.download-list { list-style: none; padding: 0; margin: 0; }
+.download-list li { padding: var(--s2) 0; border-top: 1px solid var(--rule); max-width: none; }
+.download-list a { font-weight: 700; }
+.download-list .muted { display: block; font-size: 0.9375rem; }
+.d-downloads { margin: var(--s2) 0 0; font-size: 0.9375rem; }
+.docx-only { display: none; }
+.print-note { padding: var(--s3) var(--s4); background: var(--selected); border-left: 4px solid var(--c-teal-500); max-width: var(--measure); }
+.cover { margin-bottom: var(--s6); }
+.cover-sub { font-size: 1.25rem; line-height: 1.45; max-width: var(--measure); }
+.cover-meta { color: var(--text-muted); }
+h2.part { border-top: 3px solid var(--c-teal-700); padding-top: var(--s3); }
+ul.ticks { list-style: none; padding-left: 0; }
+ul.ticks li { padding-left: 1.6em; text-indent: -1.6em; }
+table.template td { height: 2.6em; }
+table.template .tick { white-space: nowrap; margin-right: 0.6em; }
+table.vendor-t thead th:first-child { width: 44%; }
+table.vendor-t thead th:nth-child(2) { width: 30%; }
+.poster-sheet { max-width: 1120px; }
+.poster-head h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: 0 0 var(--s2); }
+.poster-sub { font-size: 1.2rem; line-height: 1.45; max-width: 62ch; }
+.poster-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s6); align-items: start; margin-top: var(--s5); }
+.poster-wheel svg { width: 100%; height: auto; max-width: none; }
+.poster-wheel-note { font-size: 0.9375rem; color: var(--text-muted); }
+.poster-side section, .poster-row section { border-top: 3px solid var(--c-teal-700); padding-top: var(--s3); margin-bottom: var(--s4); }
+.poster-side h2, .poster-row h2 { font-size: 1.2rem; margin: 0 0 var(--s2); }
+.poster-num { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--c-teal-900); color: #FFFFFF; font-family: var(--sans); font-size: 0.85em; margin-right: var(--s1); }
+.poster-trigger { font-family: var(--serif); font-size: 1.1rem; border-left: 4px solid var(--c-yellow); padding-left: var(--s3); }
+.poster-qs, .poster-walk { padding-left: 1.3em; }
+.poster-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s4); }
+.poster-foot { border-top: 1px solid var(--rule); margin-top: var(--s4); padding-top: var(--s2); font-size: 0.8125rem; color: var(--text-muted); }
+.poster-foot p { max-width: none; }
+@media (max-width: 760px) { .poster-main, .poster-row { grid-template-columns: 1fr; } }
+
 /* ---------- print (A4) ---------- */
 @page {
   size: A4;
@@ -567,6 +604,7 @@ fieldset[aria-invalid="true"] .opt { border-color: var(--stop); }
   @top-left { content: "Responsible Technology Compass · Draft for discussion, 6 December 2026"; font: 8pt Georgia, serif; color: #444444; }
   @bottom-right { content: counter(page) " of " counter(pages); font: 8pt Georgia, serif; color: #444444; }
 }
+@page poster { size: A3 portrait; margin: 0; @top-left { content: none; } @bottom-right { content: none; } }
 @media print {
   html { font-size: 10.5pt; }
   body { line-height: 1.35; color: #000000; background: #FFFFFF; }
@@ -620,4 +658,26 @@ fieldset[aria-invalid="true"] .opt { border-color: var(--stop); }
   html[data-print-mode="log"] .log-grid { display: block; }
   html[data-print-mode="log"] .log-field { margin-bottom: 8pt; }
   html[data-print-mode="log"] .save-state { display: none; }
+
+  /* print versions of the deliverables, and the A3 poster */
+  .docx-only, .screen-only { display: none !important; }
+  .print-doc .site-footer { display: none !important; }
+  .print-doc a[data-site]::after { content: none; }
+  .cover { break-after: page; padding-top: 38mm; }
+  .cover h1 { font-size: 30pt; }
+  .cover-sub { font-size: 14pt; }
+  h2.part { break-before: page; }
+  table.template td { height: 9mm; }
+  .keep { break-inside: avoid; }
+  .downloads, .d-downloads { display: none !important; }
+  body.poster .page, body.poster main, body.poster .wrap { margin: 0; padding: 0; max-width: none; }
+  .poster-sheet { page: poster; box-sizing: border-box; width: 297mm; height: 420mm; padding: 13mm 15mm 9mm; overflow: hidden; display: flex; flex-direction: column; max-width: none; font-size: 10.5pt; }
+  .poster-head h1 { font-size: 42pt; }
+  .poster-sub { font-size: 14pt; max-width: none; }
+  .poster-main { grid-template-columns: 152mm minmax(0, 1fr); gap: 9mm; margin-top: 5mm; }
+  .poster-side h2, .poster-row h2 { font-size: 13.5pt; }
+  .poster-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8mm; margin-top: 2mm; }
+  .poster-row blockquote.pull { margin: 2mm 0 0; }
+  .poster-foot { margin-top: auto; font-size: 7.5pt; }
+  .poster-foot .sources { font-size: 7.5pt; }
 }
