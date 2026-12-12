@@ -220,7 +220,7 @@ function cardSVG() {
   for (const d of sub) { parts.push(`<text x="40" y="${y}" font-size="16" font-weight="700" fill="#0B4F54">${d.code}</text><text x="80" y="${y}" font-size="16" font-weight="700" fill="#1D2B2F">${t(d.name)}</text>`); y += 26; }
   parts.push(`<text x="40" y="${y + 4}" font-size="15" fill="#1D2B2F">${t(C.compass.cardSubLine)}</text>`);
   y += 46;
-  parts.push(`<text x="40" y="${y}" font-size="13" fill="#44546A">Draft, Future17 Team 20 for Proxima Consulting · ${C.meta.date}.</text>`);
+  parts.push(`<text x="40" y="${y}" font-size="13" fill="#44546A">Future17 Team 20 for Proxima Consulting · ${C.meta.date}.</text>`);
   parts.push(`<text x="40" y="${y + 18}" font-size="13" fill="#44546A">${t(C.compass.note)}</text>`);
   const H = y + 50;
   const body = parts.join('\n').replace('HEIGHT2', H - 2).replace('HEIGHT', H);
@@ -231,7 +231,7 @@ function cardSVG() {
 const figInstrument = () => figure('instrument', `<dl class="trio">
 <div><dt>The Compass Framework</dt><dd>The reference card: ten dimensions, with five decisions for each core dimension.</dd></div>
 <div><dt>The Visual Compass Model</dt><dd>The wheel: a triage first, then how deep the checks go.</dd></div>
-<div><dt>The Implementation Playbook</dt><dd>The procedure and its record: five steps, three tiers, one decision record.</dd></div>
+<div><dt>The Implementation Playbook</dt><dd>The procedure and its record: five steps, three tiers, one decision log.</dd></div>
 </dl>`);
 const figMethod = () => figure('method', `<ol class="flowline">
 <li><strong>The compass</strong> asks the questions</li>
@@ -494,7 +494,7 @@ function rLogForm(L) {
   };
   return `<form id="log-form" class="tool" action="#decision-record" novalidate>
 <button type="submit" disabled hidden></button>
-<p class="print-only print-head">Decision record · ${t(C.meta.title)} · draft template</p>
+<p class="print-only print-head">Decision log record · ${t(C.meta.title)} · template</p>
 <p class="hint">${t(p.formIntro)}</p>
 <noscript><p class="note">Saving, copying and clearing the record need JavaScript. You can still type in the fields and print the page.</p></noscript>
 <p class="note tool-failed" hidden>${t(C.tools.failed)}</p>
@@ -535,7 +535,7 @@ function rPlaybook(L, mode) {
     `<section class="block" id="record-block" data-print-part="log" aria-labelledby="decision-record">` + h(L, p.logHeading, 'decision-record') + P(p.logIntro) + figRecord() +
     h(L + 1, 'Rules for the record', 'record-rules') + UL(p.logRules) +
     h(L + 1, p.exampleHeading, 'worked-record') +
-    table({ caption: 'The worked example (Standard) as a decision record', cols: ['Field', 'What it holds', 'Worked example'], rows: exRows }) +
+    table({ caption: 'The worked example (Standard) as a decision log record', cols: ['Field', 'What it holds', 'Worked example'], rows: exRows }) +
     (mode === 'page' ? h(L + 1, p.formHeading, 'fill-in-a-record') + rLogForm(L) : P(C.report.toolNotes.log, 'note')) + `</section>` +
     `<section class="block" aria-labelledby="sign-off">` + h(L, p.signoffHeading, 'sign-off') +
     table({ caption: p.signoffHeading, cols: p.signoffCols, rows: signRows, captionHidden: true }) +
@@ -633,7 +633,7 @@ ${fs}
 <div class="actions"><button type="submit" class="btn" data-js hidden disabled>${t(q.take)}</button> <button type="button" class="btn btn-secondary" id="bearing-clear" data-js hidden>${t(q.clear)}</button></div>
 </form>
 <div class="bearing-out">
-<p class="print-only print-head">${t(C.meta.title)} · draft bearing</p>
+<p class="print-only print-head">${t(C.meta.title)} · bearing</p>
 <div id="bearing-result" class="bearing-card" hidden></div>
 <p class="bearing-empty" id="bearing-empty" data-js hidden>${t('Your bearing appears here once you have answered the questions and pressed “Take the bearing”.')}</p>
 <p class="action-status" id="bearing-status" role="status"></p>
@@ -657,7 +657,7 @@ function rail(mainHtml) {
   if (items.length < 2) return '';
   return `<aside class="rail" aria-label="${attr(C.rail.title)}">
 <nav aria-labelledby="rail-title"><p class="rail-title" id="rail-title">${t(C.rail.title)}</p><ol>${items.join('')}</ol></nav>
-<div class="rail-note"><p>${chip(C.chips.draft, 'chip-draft')} ${t(C.meta.date)}</p><p><a href="report.html">${t(C.rail.report)}</a></p><p data-js hidden><button type="button" class="link-button" data-print="page">Print this page</button></p></div>
+<div class="rail-note"><p>${t(C.meta.draftLine)}</p><p><a href="report.html">${t(C.rail.report)}</a></p><p data-js hidden><button type="button" class="link-button" data-print="page">Print this page</button></p></div>
 </aside>`;
 }
 function strip(file) {
@@ -692,7 +692,7 @@ function page({ file, title, h1, lede = '', body, withRail = true, cls = '', her
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap header-inner">
-<a class="brand" href="index.html"><span class="brand-name">${t(C.meta.title)}</span> <span class="brand-sub">${t(C.meta.forLabel)} · <span class="chip chip-draft">${t(C.chips.draft)}</span></span></a>
+<a class="brand" href="index.html"><span class="brand-name">${t(C.meta.title)}</span> <span class="brand-sub">${t(C.meta.forLabel)} · ${t(C.meta.draftLine)}</span></a>
 <nav class="nav-wide" aria-label="Site">${navList(file)}</nav>
 <details class="nav-menu"><summary>Menu</summary><nav aria-label="Site menu">${navList(file)}</nav></details>
 </div>
@@ -751,7 +751,7 @@ ${P(H.audience)}
 <ol class="deliverables">${core.map((d) => `<li><p class="d-kicker">${t(d.kicker)}</p>${h(3, { html: `<a href="${d.page}">${t(d.title)}</a>` }, slug(d.title))}<p class="d-stat"><span class="d-num">${esc(d.num)}</span> ${t(d.unit)}</p><p>${t(d.text)}</p><p class="d-more"><a href="${d.page}">${t(d.more)}</a></p>${homeDownloads(d.page)}</li>`).join('')}</ol>
 ${h(3, H.alsoHeading, 'also-on-this-site')}<ul class="link-list">${H.also.map((d) => `<li><a href="${d.page}">${t(d.title)}</a><span>${t(d.text)}</span></li>`).join('')}</ul></section>`;
   return {
-    title: `${C.meta.title} · ${C.meta.forLabel} (draft)`,
+    title: `${C.meta.title} · ${C.meta.forLabel}`,
     withRail: false,
     cls: 'home',
     hero,
@@ -978,7 +978,7 @@ const reportDesc = {
   'te-tiriti': 'the front door to the compass and the foundation under it',
   'compass-framework': 'ten dimensions, their descriptions and decisions',
   'visual-compass-model': 'a wheel with a triage first',
-  'implementation-playbook': 'tiers, five steps, vendor questions, decision record, sign-off, red lines',
+  'implementation-playbook': 'tiers, five steps, vendor questions, decision log, sign-off, red lines',
   'three-bearings': 'one worked example per tier, compared',
   'case-study': 'Deloitte and DEWR, 2025',
   'sdgs': 'targets, indicators, measures and evidence',
@@ -1009,7 +1009,7 @@ reportBody = reportBody.replace(/href="([a-z]+\.html)(#[\w-]+)?"/g, (m, pg, hash
   return m;
 });
 {
-  const html = page({ file: 'report.html', title: `${C.report.title} (draft, ${C.meta.date})`, h1: C.report.title, body: reportBody, cls: 'report' });
+  const html = page({ file: 'report.html', title: `${C.report.title} (${C.meta.date})`, h1: C.report.title, body: reportBody, cls: 'report' });
   fs.writeFileSync(path.join(SITE, 'report.html'), html, 'utf8');
   PAGES.push('report.html');
 }

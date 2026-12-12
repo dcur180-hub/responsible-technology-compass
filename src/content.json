@@ -2,14 +2,14 @@
   "meta": {
     "title": "Responsible Technology Compass",
     "forLabel": "for Proxima Consulting",
-    "date": "6 December 2026",
-    "dateISO": "2026-12-06",
-    "draftLine": "Draft for discussion, 6 December 2026",
+    "date": "15 December 2026",
+    "dateISO": "2026-12-15",
+    "draftLine": "Final written piece, 15 December 2026",
     "byline": "Prepared by Future17 Team 20 for Proxima Consulting, Auckland",
-    "status": "Prepared by Future17 Team 20 for Proxima Consulting as part of the QS Future17 SDG Challenge. Draft for discussion; nothing here has been approved by Proxima Consulting, QS or the project’s mentors. Not affiliated with the United Nations.",
-    "svgTitle": "Draft, Future17 Team 20 for Proxima Consulting",
-    "closing": "Responsible Technology Compass · for Proxima Consulting · draft",
-    "description": "A draft framework, visual model and playbook that help Proxima Consulting consultants and their clients make everyday technology decisions responsibly. Prepared by Future17 Team 20."
+    "status": "Prepared by Future17 Team 20 for Proxima Consulting as part of the QS Future17 SDG Challenge. The tools are proposals for Proxima to test; nothing here has been approved by Proxima Consulting, QS or the project’s mentors. Not affiliated with the United Nations.",
+    "svgTitle": "Future17 Team 20 for Proxima Consulting, 15 December 2026",
+    "closing": "Responsible Technology Compass · for Proxima Consulting · 15 December 2026",
+    "description": "A framework, three visual models and a playbook that help Proxima Consulting consultants and their clients make everyday technology decisions responsibly. Prepared by Future17 Team 20."
   },
   "links": {
     "msForm": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=lW6z0VAN6UKVj7Y_qQa-qtqjRAuNl-xIglIEtrUzFM5UNFdGVlhVQlpWMFUyNUlNOUw0NEVFRTlXUi4u",
@@ -111,7 +111,7 @@
   ],
   "home": {
     "headline": "A compass for everyday technology decisions",
-    "standfirst": "Three draft tools for Proxima consultants and their clients: a framework of ten dimensions, a visual model with a triage step first, and a playbook that turns any decision to buy, trial, renew or change digital technology, software, cloud, data or devices, into five steps, starting with whether to buy at all.",
+    "standfirst": "Three tools for Proxima consultants and their clients: a framework of ten dimensions, a visual model with a triage step first, and a playbook that turns any decision to buy, trial, renew or change digital technology, software, cloud, data or devices, into five steps, starting with whether to buy at all.",
     "audience": "It is written for Proxima consultants working with clients, and assumes no background in technology ethics or sustainability. Each tool can be used on its own; together they take a decision from the first question to a signed, reviewable record.",
     "tiritiLine": "Māori data is the front door and the foundation of the compass: it is asked about first, before any other question, and decided with Māori. Māori data sovereignty sits under every dimension.",
     "deliverablesHeading": "The three deliverables",
@@ -143,7 +143,7 @@
       {
         "page": "playbook.html",
         "title": "The Implementation Playbook",
-        "text": "Three tiers, five steps, vendor questions, a decision record, sign-off and red lines.",
+        "text": "Three tiers, five steps, vendor questions, a decision log, sign-off and red lines.",
         "num": "5",
         "unit": "steps, at one of three tiers",
         "kicker": "Deliverable 3",
@@ -180,13 +180,13 @@
       "Three deliverables. The Compass Framework: four core dimensions and six sub-dimensions. The Visual Compass Model: a proposal of three visual models — concentric rings, systems mapping, and a decision tree. The Implementation Playbook: three tiers, five steps, vendor questions and a decision log.",
       "Māori data is the front door and the foundation: it is asked about first, and decided with Māori, and Māori data sovereignty sits under every dimension.",
       "The idea that runs through all three is option zero: keep, repair, reuse or do nothing. It is anchored in the Proxima Way’s own words: ‘Our standard buying philosophy is that we do not buy.’",
-      "Status: everything here is a draft for discussion, dated 6 December 2026, after the mid-project review on 26 November 2026 and the Te Tiriti review with Potaua Biasiny-Tule on 1 December 2026. The final presentation is on Thursday 10 December 2026 at 8pm NZDT. The written piece, agreed on 26 November to be an interactive website, is due on Tuesday 15 December 2026."
+      "Status: this is the team’s final written piece, dated 15 December 2026. It follows the mid-project review on 26 November 2026, the Te Tiriti review with Potaua Biasiny-Tule on 1 December 2026, his follow-up feedback on 8 December 2026 and the final presentation on 10 December 2026. The tools are proposals for Proxima to test: they have not been used on a real client decision."
     ],
     "whyHeading": "Why a compass",
     "why": {
       "intro": [
         "The brief, ‘Designing a Responsible Technology Compass: from principles to practice’, was set by Proxima Consulting (proxima.global), a sustainability and impact consultancy in Auckland, Aotearoa New Zealand, which describes itself as working ‘as a critical friend’.",
-        "It was set for Future17 Team 20, seven students from the University of Auckland, Duke Kunshan University and universities in Saudi Arabia, in the QS Future17 SDG Challenge. The project works towards SDG 12 (responsible consumption and production) and SDG 9 (industry, innovation and infrastructure)."
+        "It was set for Future17 Team 20, eight students from the University of Auckland, Duke Kunshan University, King Fahd University of Petroleum and Minerals and King Saud University, in the QS Future17 SDG Challenge. The project works towards SDG 12 (responsible consumption and production) and SDG 9 (industry, innovation and infrastructure)."
       ],
       "asksHeading": "What Proxima asked for (13 November 2026)",
       "asks": [
@@ -352,7 +352,7 @@
       }
     },
     "copyTemplate": [
-      "Responsible Technology Compass · draft bearing · {date}",
+      "Responsible Technology Compass · bearing · {date}",
       "Tier: {tier}{ill}",
       "Why: {why}",
       "Checks build up: {adds}",
@@ -360,7 +360,7 @@
       "When to review: {review}",
       "Red lines (stop): {red}",
       "Māori data trigger: {hold}",
-      "Prepared with the draft playbook of Future17 Team 20 for Proxima Consulting. Nothing approved."
+      "Prepared with the Implementation Playbook by Future17 Team 20 for Proxima Consulting. Not yet adopted by Proxima."
     ]
   },
   "vendor": [
@@ -435,7 +435,7 @@
         "Data",
         "People"
       ],
-      "note": "Asked whenever the Māori data trigger is involved or unclear. Not yet in the Microsoft Form.",
+      "note": "Asked whenever the Māori data trigger is involved or unclear. In the Microsoft Form this section opens when the Māori data question is answered Yes or Unsure.",
       "questions": [
         "Does your product store, process or train on Māori data, and where?",
         "Can Māori data be identified, exported and permanently deleted on request?",
@@ -721,12 +721,12 @@
           "Not now, until a route is agreed. Then Go with conditions, for example no training on the recordings and deletion on request."
         ]
       ],
-      "precedentHeading": "The precedent: Te Hiku Media’s Kaitiakitanga Licence",
+      "precedentHeading": "The precedent: Te Hiku Media’s Kaitiakitanga License",
       "precedent": [
-        "Te Hiku Media, a Māori media organisation in the Far North, built te reo Māori speech recognition from recordings contributed with consent, and released its tools under its own Kaitiakitanga Licence. Reports say the licence limits use to the benefit of Māori and prohibits discrimination, surveillance and tracking; the data stays under iwi guardianship and cannot be reused without permission.",
+        "Te Hiku Media, a Māori media organisation in the Far North, developed te reo Māori speech recognition and released the model under its own Kaitiakitanga License. IEEE Spectrum describes the licence as a legal instrument under which the data can be used only for the benefit of Māori. Kukutai (2024) reports that the licence for Te Hiku’s API draws on tikanga to set conditions of access, sharing and use, and prohibits surveillance, tracking, mining Māori data and anything inconsistent with Māori data sovereignty principles.",
         "In the follow-up review, Potaua Biasiny-Tule described a licence like this as creating a relationship: it covers ownership, commercial rights and the responsibility to look after the data. That is the relationship the example above asks a client to build before any recording is transcribed."
       ],
-      "sources": "Te Hiku Media, Kaitiakitanga Licence (README, github.com/TeHikuMedia/Kaitiakitanga-License); IEEE Spectrum, on Te Hiku Media’s speech recognition; Kukutai et al. (2024), Science; follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes). The hypothetical decision is the team’s illustration."
+      "sources": "Te Hiku Media, Kaitiakitanga License (repository README, github.com/TeHikuMedia/Kaitiakitanga-License; the licence text itself was not read); Winkless (2026), IEEE Spectrum; Kukutai (2024), Science; follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes). The hypothetical decision is the team’s illustration."
     },
     "checklist": {
       "heading": "A companion checklist for Māori data (proposed)",
@@ -1391,7 +1391,7 @@
     ],
     "vendorHeading": "Vendor and procurement questions",
     "vendorIntro": "Six areas, asked at Evaluate: five for every decision, and a sixth on Māori data whenever the Māori data trigger is involved or unclear. Answer each question Yes, No, Unsure or N/A.",
-    "vendorFormIntro": "The first five areas are also in a Microsoft Form, a prototype that a vendor can fill in, with a box in each area for evidence and gaps. Answers entered in the Form are sent to the Form’s owner.",
+    "vendorFormIntro": "All six areas are also in a Microsoft Form, a prototype that a vendor can fill in, with a box in each area for evidence and gaps. Answers entered in the Form are sent to the Form’s owner.",
     "vendorFormLink": "Answer the questions in the Microsoft Form",
     "vendorPrivacy": "Answers you give in the checklist below are not stored or sent anywhere, so they are lost when you reload or close the page. Download your answers (CSV) before you leave.",
     "vendorNoscript": "Counting answers, the owner and date fields for Unsure answers, the follow-up list and the answers download need JavaScript, which is turned off. You can still choose answers and print the page.",
@@ -1406,7 +1406,7 @@
       "Unsure",
       "N/A"
     ],
-    "vendorFootnote": "Each Unsure becomes a task with an owner and a date. The small tags (Data, Energy, Environment, Suppliers, People) are the team’s draft tagging to the wheel’s wider ring.",
+    "vendorFootnote": "Each Unsure becomes a task with an owner and a date. The small tags (Data, Energy, Environment, Suppliers, People) are the team’s tagging to the wheel’s wider ring.",
     "tagsLabel": "Wider ring:",
     "taskOwner": "Task owner (role title)",
     "taskDate": "Due date",
@@ -1416,43 +1416,43 @@
     "csvAnswers": "Download your answers (CSV)",
     "csvBlank": "Download the blank questions (CSV)",
     "printChecklist": "Print the vendor checklist",
-    "toolNote": "A working version of the playbook, a step-by-step tool that fills the decision log as you go, is being prototyped by the team (draft, in progress).",
+    "toolNote": "A working version of the playbook, a step-by-step tool that fills the decision log as you go, has been prototyped by the team for Proxima to test.",
     "toolLink": "Open the working playbook prototype",
-    "logHeading": "Decision record",
-    "logIntro": "One record per decision. The five steps fill in its twelve fields as you go.",
+    "logHeading": "Decision log",
+    "logIntro": "The decision log holds one record per decision. The five steps fill in the record’s twelve fields as you go.",
     "logFields": [
       {
         "n": 1,
-        "label": "number, date and status"
+        "label": "Number, date and status"
       },
       {
         "n": 2,
-        "label": "the decision and its context"
+        "label": "Decision and context"
       },
       {
         "n": 3,
-        "label": "owner and who signs"
+        "label": "Owner and signer, as role titles"
       },
       {
         "n": 4,
-        "label": "the Māori data trigger: the answer, the rights holders, the permission given at each step, and how credit and compensation are handled",
+        "label": "Māori data trigger: the answer, the rights holders, the permission given at each step, and how credit and compensation are handled",
         "chip": true
       },
       {
         "n": 5,
-        "label": "tier"
+        "label": "Tier, and why it isn’t higher"
       },
       {
         "n": 6,
-        "label": "options"
+        "label": "Options, always including option zero"
       },
       {
         "n": 7,
-        "label": "evidence, with links to the checklist and vendor answers"
+        "label": "Evidence: links to the vendor answers"
       },
       {
         "n": 8,
-        "label": "outcome and reasons"
+        "label": "Outcome and reasons, including trade-offs"
       },
       {
         "n": 9,
@@ -1461,15 +1461,15 @@
       },
       {
         "n": 10,
-        "label": "impact and monitoring"
+        "label": "Impact and monitoring"
       },
       {
         "n": 11,
-        "label": "next steps and review date"
+        "label": "Next steps (owner and date) and review date"
       },
       {
         "n": 12,
-        "label": "dissent and what we learned"
+        "label": "What we learned, and any dissent"
       }
     ],
     "logRules": [
@@ -1497,7 +1497,7 @@
     "formSavedNoTime": "Saved in this browser only.",
     "formAlreadyEmpty": "The record is already empty.",
     "formUndoHint": "Use “Undo clear” to bring it back.",
-    "formCopyTitle": "Decision record (draft template)",
+    "formCopyTitle": "Decision log record (template)",
     "signoffHeading": "Sign-off and review by tier",
     "signoffCols": [
       "Tier",
@@ -1665,7 +1665,7 @@
     "happened": [
       "In 2025 Deloitte Australia delivered a report to the Department of Employment and Workplace Relations (DEWR).",
       "The report contained made-up references and an invented court quote; generative AI had been used.",
-      "A corrected report was published in October 2025; DEWR and Deloitte both said its findings were unchanged.",
+      "A corrected report was published on 3 October 2025; the department said its substance and recommendations were unchanged.",
       "Deloitte refunded part of its fee.",
       "The report on DEWR’s website was updated again on 3 February 2026 to address identified corrections."
     ],
@@ -1804,7 +1804,7 @@
       {
         "date": "26 November 2026",
         "iso": "2026-11-26",
-        "text": "Mid-project review; agreed that the written piece will be an interactive website. This site is that written piece, in draft."
+        "text": "Mid-project review; agreed that the written piece would be an interactive website. This site is that written piece."
       },
       {
         "date": "1 December 2026",
@@ -1814,7 +1814,7 @@
       {
         "date": "6 December 2026",
         "iso": "2026-12-06",
-        "text": "This draft of the website, with the changes from the Te Tiriti review."
+        "text": "First full version of the website, with the changes from the Te Tiriti review."
       },
       {
         "date": "8 December 2026",
@@ -1822,14 +1822,14 @@
         "text": "Follow-up Te Tiriti review with Potaua Biasiny-Tule; the framework’s rationale is added."
       },
       {
-        "date": "Thursday 10 December 2026",
+        "date": "10 December 2026",
         "iso": "2026-12-10",
-        "text": "Final presentation, 8pm NZDT."
+        "text": "Final presentation."
       },
       {
-        "date": "Tuesday 15 December 2026",
+        "date": "15 December 2026",
         "iso": "2026-12-15",
-        "text": "Written piece due."
+        "text": "Written piece submitted: this website."
       }
     ],
     "horizon": [
@@ -1876,15 +1876,15 @@
   },
   "sources": {
     "perSection": {
-      "summary": "Proxima Consulting, The Proxima Way; Future17 Team 20 drafts.",
+      "summary": "Proxima Consulting, The Proxima Way; Future17 Team 20, framework document, model concept and playbook.",
       "why": "Proxima Consulting, The Proxima Way; Proxima Consulting, company website (proxima.global); partner brief and meeting of 13 November 2026 (team notes). Drawing: team.",
-      "bearing": "Future17 Team 20, playbook draft (tiers, triggers and red lines); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes).",
-      "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). An expert should check the te reo Māori wording before commercial use. Follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Te Hiku Media, Kaitiakitanga Licence; IEEE Spectrum, on Te Hiku Media’s speech recognition; Kukutai et al. (2024), Science.",
+      "bearing": "Future17 Team 20, playbook (tiers, triggers and red lines); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes).",
+      "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). An expert should check the te reo Māori wording before commercial use. Follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Te Hiku Media, Kaitiakitanga License (repository README); Winkless (2026), IEEE Spectrum; Kukutai (2024), Science.",
       "compass": "OECD (2019, updated 2024), OECD AI Principles; New Zealand Public Service AI Framework; Australian Government Department of Industry, Science and Resources (2019), Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); Future17 Team 20, framework document (section 1, the rationale, as at 8 December 2026) (descriptions as at 8 December 2026), with the sources listed under each core dimension. Drawing: team.",
       "model": "Danish Design Center (2021), The Digital Ethics Compass; UK Department for Science, Innovation and Technology (2024), The Model for Responsible Innovation; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
-      "playbook": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; Future17 Team 20, vendor assessment questionnaire (Microsoft Forms prototype, as at 8 December 2026) for the five main vendor areas; Future17 Team 20, playbook prototype (tier rule and review triggers, as at 8 December 2026); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook draft.",
+      "playbook": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; Future17 Team 20, vendor assessment questionnaire (Microsoft Forms prototype, as at 8 December 2026); Future17 Team 20, playbook prototype (tier rule and review triggers, as at 8 December 2026); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook.",
       "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025 (for biometrics, which the illustrative Full example mentions; the Code covers biometric information only); W3C (2024), WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); the Full example is the team’s illustration, not yet in the playbook.",
-      "caseStudy": "Associated Press, via NY1 (7 October 2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors; The Register (6 October 2025), Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report; Information Age, ACS (7 October 2025), Deloitte to refund government over AI errors; CFO Dive (21 October 2025), Deloitte refunds over $60K for report with AI errors, Australian government says; Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (dewr.gov.au, updated 3 February 2026); Future17 Team 20, playbook draft (vendor questions; candidate red lines); analysis: team.",
+      "caseStudy": "Associated Press, via NY1 (7 October 2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors; The Register (6 October 2025), Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report; Information Age, ACS (7 October 2025), Deloitte to refund government over AI errors; CFO Dive (21 October 2025), Deloitte refunds over $60K for report with AI errors, Australian government says; Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (dewr.gov.au, updated 3 February 2026); Future17 Team 20, playbook (vendor questions; candidate red lines); analysis: team.",
       "sdgs": "UN DESA, SDG targets and indicators (sdgs.un.org); ITU and UNITAR (2024), The Global E-waste Monitor 2024; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ISO (2023), web page for ISO/IEC 42001:2023 (iso.org); Future-Fit Foundation (2021), Future-Fit Business Benchmark; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; pointers only: United Nations (2026), The Sustainable Development Goals Report 2026; Our World in Data, SDG Tracker. Measures proposed by the team.",
       "next": "UN DESA, SDG targets and indicators (sdgs.un.org) for the 2030 horizon; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Future-Fit Foundation (2021), Future-Fit Business Benchmark; project schedule and partner feedback of 18 November 2026 (team notes); mid-project review, 26 November 2026 (team notes)."
     },
@@ -1973,9 +1973,9 @@
           "Durie, Te Whare Tapa Whā (1982)",
           "Data.govt.nz, Māori data and AI: guidance for business",
           "Review with Potaua Biasiny-Tule, 1 December 2026 (team notes)",
-          "Te Hiku Media, [Kaitiakitanga Licence (README)](https://github.com/TeHikuMedia/Kaitiakitanga-License)",
-          "IEEE Spectrum, [on Te Hiku Media’s te reo Māori speech recognition](https://spectrum.ieee.org/indigenous-ai-voice-models-maori)",
-          "Kukutai, T. et al. (2024), [Science, on how Indigenous communities are protecting their data](https://www.waikato.ac.nz/assets/Uploads/Research/Research-institutes-centres-and-groups/Institutes/TKRI/Publications/Science_Kukutai2024_How_Indigenous_Communities_Protecting_Data.pdf)",
+          "Te Hiku Media, [Kaitiakitanga License](https://github.com/TeHikuMedia/Kaitiakitanga-License) (repository README; the licence text itself was not read, so it is described here from the two reports below)",
+          "Winkless, L. (2026), [Māori Data Sovereignty Inspires New AI Voice Models](https://spectrum.ieee.org/indigenous-ai-voice-models-maori), IEEE Spectrum, 21 May 2026",
+          "Kukutai, T. (2024), [How Indigenous communities in New Zealand are protecting their data](https://www.waikato.ac.nz/assets/Uploads/Research/Research-institutes-centres-and-groups/Institutes/TKRI/Publications/Science_Kukutai2024_How_Indigenous_Communities_Protecting_Data.pdf), Science, 384(6691), doi:10.1126/science.ado9298 (author copy, University of Waikato)",
           "New Zealand Human Rights Commission, [booklet on UNDRIP and Te Tiriti o Waitangi](https://tikatangata.org.nz/cms/assets/Documents/Guidelines-and-resources/UNDRIP/NZHR_Booklet_12_WEB.pdf)"
         ]
       },
@@ -1992,7 +1992,7 @@
       {
         "heading": "Team documents and notes (unpublished)",
         "items": [
-          "Future17 Team 20 (2026), playbook draft and draft decision log",
+          "Future17 Team 20 (2026), playbook and decision log",
           "Future17 Team 20 (2026), vendor assessment questionnaire, Microsoft Forms prototype (as at 8 December 2026)",
           "Future17 Team 20 (2026), playbook prototype (as at 8 December 2026)",
           "Future17 Team 20 (2026), framework document (descriptions as at 8 December 2026)",
@@ -2010,9 +2010,9 @@
     "acknowledgements": "Thank you to Potaua Biasiny-Tule for reviewing the Te Tiriti content on 1 December 2026. The changes on this site are the team’s response to his review. We took him through them on 8 December 2026 and have added our response to his follow-up feedback. None of this is his sign-off or endorsement. Before commercial use, Proxima should have the te reo Māori wording reviewed by an expert.",
     "colophonHeading": "Colophon",
     "colophon": [
-      "Prepared by Future17 Team 20 (University of Auckland, Duke Kunshan University and universities in Saudi Arabia) for Proxima Consulting, Auckland, Aotearoa New Zealand, as part of the QS Future17 SDG Challenge.",
+      "Prepared by Future17 Team 20 (eight students from the University of Auckland, Duke Kunshan University, King Fahd University of Petroleum and Minerals and King Saud University) for Proxima Consulting, Auckland, Aotearoa New Zealand, as part of the QS Future17 SDG Challenge.",
       "Partner contact: Saskia Verraes, Proxima Consulting. Academic mentor: Prof Claudia Nisa, Duke Kunshan University.",
-      "Draft for discussion, 6 December 2026. Nothing here has been approved by Proxima Consulting, QS or the project’s mentors. Final presentation Thursday 10 December 2026, 8pm NZDT; written piece due Tuesday 15 December 2026.",
+      "Final written piece, 15 December 2026. The final presentation was given on 10 December 2026. The tools are proposals for Proxima to test: nothing here has been approved by Proxima Consulting, QS or the project’s mentors.",
       "Not affiliated with the United Nations; the SDG labels are plain text using the UN’s short goal names, and no UN icons are used. No Proxima logo is used.",
       "Built as a static website with no tracking, no cookies and no third-party requests. Fonts are the ones already on your device."
     ]
@@ -2069,7 +2069,7 @@
     "trigger": {
       "title": "The Māori data trigger, asked first at every tier",
       "caption": "Involved or unclear goes to Full and holds sign-off; not involved continues to the tier questions.",
-      "source": "Playbook draft; Te Mana Raraunga (2018); Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes)."
+      "source": "Playbook; Te Mana Raraunga (2018); Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes)."
     },
     "card": {
       "title": "The compass card",
@@ -2083,8 +2083,8 @@
     },
     "track": {
       "title": "The track: five steps, three lanes",
-      "caption": "What each tier adds at each step, only where the draft says so; checks build up.",
-      "source": "Drawing: team, from the playbook draft; The Proxima Way (‘No excuse’ rows as red lines)."
+      "caption": "What each tier adds at each step, only where the playbook says so; checks build up.",
+      "source": "Drawing: team, from the playbook; The Proxima Way (‘No excuse’ rows as red lines)."
     },
     "gate": {
       "title": "The decision gate",
@@ -2092,9 +2092,9 @@
       "source": ""
     },
     "record": {
-      "title": "The decision record, twelve fields",
+      "title": "The decision log record, twelve fields",
       "caption": "Twelve fields the five steps fill in as you go.",
-      "source": "Drawing: team, from the playbook draft; Future-Fit Foundation, Future-Fit Business Benchmark for field 9."
+      "source": "Drawing: team, from the playbook; Future-Fit Foundation, Future-Fit Business Benchmark for field 9."
     },
     "compare": {
       "title": "Three decisions compared",
@@ -2123,7 +2123,7 @@
       "source": "Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile."
     },
     "horizon": {
-      "title": "From draft to the SDG horizon",
+      "title": "From the project to the SDG horizon",
       "caption": "Project dates, then the review cadences the playbook already contains.",
       "source": "Drawing: team; project schedule; UN DESA, sdgs.un.org for the 2030 horizon."
     }
@@ -2148,23 +2148,23 @@
     ],
     "options": "Yes / No / Unsure / N/A",
     "note": "each Unsure becomes a task with an owner and a date",
-    "file": "vendor-questions-draft.csv",
-    "answersFile": "vendor-answers-draft.csv"
+    "file": "vendor-questions.csv",
+    "answersFile": "vendor-answers.csv"
   },
   "svgFiles": {
-    "card": "compass-card-draft.svg"
+    "card": "compass-card.svg"
   },
   "kickers": {
-    "index.html": "Future17 Team 20 for Proxima Consulting · Draft",
+    "index.html": "Future17 Team 20 for Proxima Consulting",
     "tiriti.html": "Foundation for all three deliverables",
-    "compass.html": "Deliverable 1 · Draft",
-    "model.html": "Deliverable 2 · Draft concept",
-    "playbook.html": "Deliverable 3 · Draft",
-    "examples.html": "Worked examples · Draft",
-    "sdgs.html": "Impact · Draft",
-    "next.html": "Next steps · Draft",
-    "sources.html": "Sources · Draft",
-    "report.html": "Full report · Draft for discussion"
+    "compass.html": "Deliverable 1",
+    "model.html": "Deliverable 2",
+    "playbook.html": "Deliverable 3",
+    "examples.html": "Worked examples",
+    "sdgs.html": "Impact",
+    "next.html": "Next steps",
+    "sources.html": "Sources",
+    "report.html": "Full report"
   },
   "strips": {
     "labels": [
@@ -2185,14 +2185,14 @@
     "playbook.html": [
       "Five steps for any decision to buy, trial, renew or change digital technology, worked at one of three tiers.",
       "Consultants and the client staff who own, sign off and later review the decision.",
-      "A bearing sets the tier, the tier sets how deep each step goes, and every decision ends in one decision record."
+      "A bearing sets the tier, the tier sets how deep each step goes, and every decision ends in one record in the decision log."
     ]
   },
   "footer": {
     "links": [
       [
         "sources.html#colophon",
-        "About this draft"
+        "About this report"
       ],
       [
         "index.html#take-a-bearing",
@@ -2226,17 +2226,17 @@
       "intro": "The framework as a report to print or share, and as a Word document you can edit.",
       "files": [
         {
-          "file": "compass-framework-draft.pdf",
+          "file": "compass-framework.pdf",
           "label": "PDF report",
           "kind": "pdf"
         },
         {
-          "file": "compass-framework-draft.docx",
+          "file": "compass-framework.docx",
           "label": "Editable document (Word)",
           "kind": "docx"
         },
         {
-          "file": "compass-card-draft.svg",
+          "file": "compass-card.svg",
           "label": "Compass card (SVG drawing)",
           "kind": "svg"
         }
@@ -2260,12 +2260,12 @@
       "intro": "A poster to print at A3, and the same poster as an image for screens and slides. The interactive wheel on this page is the digital version.",
       "files": [
         {
-          "file": "visual-compass-model-poster-a3-draft.pdf",
+          "file": "visual-compass-model-poster-a3.pdf",
           "label": "Poster (PDF, A3)",
           "kind": "pdf"
         },
         {
-          "file": "visual-compass-model-poster-draft.png",
+          "file": "visual-compass-model-poster.png",
           "label": "Poster image for screens and slides (PNG)",
           "kind": "png"
         }
@@ -2289,24 +2289,24 @@
       "intro": "The step-by-step guide with its templates, checklists and decision tools, as a PDF to print and as a Word document you can edit. The vendor questions are also a spreadsheet file.",
       "files": [
         {
-          "file": "implementation-playbook-draft.pdf",
+          "file": "implementation-playbook.pdf",
           "label": "Step-by-step guide (PDF)",
           "kind": "pdf"
         },
         {
-          "file": "implementation-playbook-draft.docx",
+          "file": "implementation-playbook.docx",
           "label": "Editable guide, templates and checklists (Word)",
           "kind": "docx"
         },
         {
-          "file": "vendor-questions-draft.csv",
+          "file": "vendor-questions.csv",
           "label": "Vendor questions (CSV, opens in Excel)",
           "kind": "csv"
         }
       ],
       "partsHeading": "What is in this guide",
       "parts": [
-        "Part 1, the guide: three tiers, five steps, vendor questions, the decision record, sign-off and red lines.",
+        "Part 1, the guide: three tiers, five steps, vendor questions, the decision log, sign-off and red lines.",
         "Part 2, decision tools: the triage worksheet that sets the tier, and how the tier sets the rings of the wheel.",
         "Part 3, templates: a blank decision record and the vendor questions.",
         "Part 4, checklists: the decision gate before Respond, the red lines for Māori data, and the companion checklist for Māori data."

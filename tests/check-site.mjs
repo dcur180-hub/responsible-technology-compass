@@ -167,7 +167,7 @@ for (const f of pages) {
   }
 }
 // assets
-for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'assets/site.css', 'assets/vendor-questions-draft.csv', 'assets/compass-card-draft.svg', 'src/content.json']) {
+for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'assets/site.css', 'assets/vendor-questions.csv', 'assets/compass-card.svg', 'src/content.json']) {
   const s = fs.readFileSync(path.join(SITE, a), 'utf8');
   for (const [re, label] of FORBIDDEN) { const m = s.match(re); if (m) note(a, `forbidden ${label}: "${m[0]}"`); }
   if (/https?:\/\/(?!www\.w3\.org)/.test(s) && !a.endsWith('content.json')) {
@@ -216,7 +216,7 @@ for (const [f, { html }] of Object.entries(parsed)) {
   if (all !== ok) note(f, `${all - ok} Te Tiriti chip(s) not linked to the status line`);
 }
 // the compass framework: the draft key questions are gone everywhere; each core dimension shows five decisions and its target SDG rows; each sub-dimension has a definition
-for (const f of [...pages, 'assets/compass-card-draft.svg', 'assets/data.js', 'assets/vendor-questions-draft.csv']) {
+for (const f of [...pages, 'assets/compass-card.svg', 'assets/data.js', 'assets/vendor-questions.csv']) {
   const s = parsed[f] ? parsed[f].html : fs.readFileSync(path.join(SITE, f), 'utf8');
   const m = s.match(/key[\s\u00a0]+questions?/i) || s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').match(/key\s+questions?/i);
   if (m) note(f, `mentions "${m[0]}"; the framework no longer has key questions`);
@@ -297,6 +297,15 @@ for (const [key, page] of [['framework', 'compass.html'], ['model', 'model.html'
     if (!m || !m.files.includes(job.file)) note('assets/' + job.file, 'not exported yet (run node build/export.mjs)');
     else if (m.hash !== exportHash(SITE, job.page)) note('assets/' + job.file, `out of date: ${job.page} has changed since it was printed (run node build/export.mjs)`);
   }
+}
+// final status: the dates are the submission date, no file from the draft stage is linked or left in assets, and the team count is right
+if (C.meta.date !== '15 December 2026' || C.meta.dateISO !== '2026-12-15' || C.meta.draftLine !== 'Final written piece, 15 December 2026') note('src/content.json', 'meta.date, meta.dateISO or meta.draftLine is not the final one (15 December 2026)');
+for (const a of fs.readdirSync(path.join(SITE, 'assets'))) if (/-draft\./i.test(a)) note('assets/' + a, 'a file from the draft stage is still in assets');
+for (const f of [...pages, 'assets/data.js', 'assets/exports.json', 'src/content.json']) {
+  if (!fs.existsSync(path.join(SITE, f))) continue;
+  const raw = fs.readFileSync(path.join(SITE, f), 'utf8');
+  if (/-draft\.[a-z]{3,4}\b/i.test(raw)) note(f, 'names or links a "-draft" file');
+  if (/seven(\s|&nbsp;)+students/i.test(raw)) note(f, '"seven students": the team is eight students from four universities');
 }
 // figure numbering is continuous in the report
 const nums = [...parsed['report.html'].html.matchAll(/class="fig-num">Figure&nbsp;(\d+)\./g)].map((m) => +m[1]);

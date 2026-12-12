@@ -601,7 +601,7 @@ table.vendor-t thead th:nth-child(2) { width: 30%; }
 @page {
   size: A4;
   margin: 18mm 16mm 20mm;
-  @top-left { content: "Responsible Technology Compass · Draft for discussion, 6 December 2026"; font: 8pt Georgia, serif; color: #444444; }
+  @top-left { content: "Responsible Technology Compass · Final written piece, 15 December 2026"; font: 8pt Georgia, serif; color: #444444; }
   @bottom-right { content: counter(page) " of " counter(pages); font: 8pt Georgia, serif; color: #444444; }
 }
 @page poster { size: A3 portrait; margin: 0; @top-left { content: none; } @bottom-right { content: none; } }
