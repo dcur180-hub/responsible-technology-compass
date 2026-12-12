@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { htmlToDocx } from './docx.mjs';
+import { figSystems, figAskDo, figTreeTier, figTreeOutcome } from './model-figures.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = JSON.parse(fs.readFileSync(path.join(SITE, 'src', 'content.json'), 'utf8'));
@@ -53,7 +54,7 @@ const tiritiStatus = () => `<p class="status-line" id="${uid('tiriti-status')}">
 const tiritiChip = () => `<a href="tiriti.html#tiriti-status">${chip(C.chips.tiriti, 'chip-tiriti')}</a>`;
 
 /* ---------- figures ---------- */
-const FIG_ORDER = ['instrument', 'method', 'north', 'gains', 'trigger', 'card', 'wheel', 'track', 'gate', 'record', 'compare', 'caught', 'ledger', 'ewaste', 'footprint', 'horizon'];
+const FIG_ORDER = ['instrument', 'method', 'north', 'gains', 'trigger', 'card', 'wheel', 'systems', 'askdo', 'treetier', 'treeoutcome', 'track', 'gate', 'record', 'compare', 'caught', 'ledger', 'ewaste', 'footprint', 'horizon'];
 const FIGNUM = Object.fromEntries(FIG_ORDER.map((k, i) => [k, i + 1]));
 // A print page numbers its own figures from 1 (set by buildPrint); everywhere else uses the report's numbers.
 let FIGSEQ = null;
@@ -61,7 +62,7 @@ function figure(key, inner, cls = '') {
   const f = C.figures[key];
   const n = FIGSEQ ? (FIGSEQ.get(key) ?? FIGSEQ.set(key, FIGSEQ.size + 1).get(key)) : FIGNUM[key];
   // The team's own drawings carry no source line (8 Dec); a note (e.g. "illustrative") can stand in its place.
-  const src = f.source ? (/^(Drawing|Source|Facts)/.test(f.source) ? f.source : 'Source: ' + f.source) : (f.note || '');
+  const src = f.source ? (/^(Drawing|Source|Facts|Inspired)/.test(f.source) ? f.source : 'Source: ' + f.source) : (f.note || '');
   const id = uid('fig-' + key);
   return `<figure class="fig${cls ? ' ' + cls : ''}" id="${id}" aria-labelledby="${id}-cap">
 <div class="fig-body">${inner}</div>
@@ -257,6 +258,11 @@ const figTrigger = () => figure('trigger', `<div class="flow">
 </div></div>`);
 const figCard = () => figure('card', `<img class="card-img" src="assets/${C.svgFiles.card}" width="640" height="${CARD.H}" alt="The compass card: a dial with the four core dimensions at north, east, south and west and the six sub-dimensions inside it, followed by the names of each core dimension’s five decisions and the six sub-dimensions, which apply across every core dimension. This page sets out the same content in full.">`, 'fig-card');
 const figWheel = (mode) => figure('wheel', wheelSVG() + (mode === 'page' ? `<p class="wheel-caption" id="wheel-caption" aria-live="polite">${t(C.model.captions.none)}</p>` : ''), 'fig-wheel');
+const MH = { esc, t };
+const figModelSystems = () => figure('systems', figSystems(C.model, MH, C), 'fig-model');
+const figModelAskDo = () => figure('askdo', figAskDo(C.model, MH, C), 'fig-model');
+const figModelTreeTier = () => figure('treetier', figTreeTier(C.model, MH, C), 'fig-model');
+const figModelTreeOutcome = () => figure('treeoutcome', figTreeOutcome(C.model, MH, C), 'fig-model');
 function figTrack() {
   const steps = C.playbook.steps;
   const tiers = ['quick', 'standard', 'full'];
@@ -372,13 +378,18 @@ function rTiriti(L) {
     h(L, 'Names', 'names') + P(s.names) +
     sources(C.sources.perSection.tiriti);
 }
-function rCompass(L) {
+// design choices: one card per choice; the table roles keep the semantics when the rows are laid out as cards
+const choicesBlock = (L, x, id) => h(L, x.heading, id) + P(x.intro) +
+  table({ caption: x.caption, cols: x.cols, rows: x.rows.map((r) => [{ html: t(r[0]) }, ...r.slice(1).map(t)]), cls: 'choices', captionHidden: true }) + sources(x.sources);
+function rCompass(L, opt = {}) {
   const s = C.compass;
+  // the print deliverable is the framework document as it stands; the page and the report add the presentation's questions, the worked checks and the design choices
+  const extras = opt.extras !== false;
   const core = C.dimensions.filter((d) => d.kind === 'core');
   const sub = C.dimensions.filter((d) => d.kind === 'sub');
   const anchor = (d) => 'dim-' + d.code.toLowerCase();
   const codeCell = (d) => ({ html: `<a href="#${anchor(d)}"><strong>${d.code}</strong></a>` });
-  const coreRows = core.map((d) => [codeCell(d), t(d.name), t(d.description[0]), t(d.sdgs.map((x) => x.target).join(', '))]);
+  const coreRows = core.map((d) => [codeCell(d), { html: t(d.name) + (extras && d.question ? `<br><span class="dim-q">${t(d.question)}</span>` : '') }, t(d.description[0]), t(d.sdgs.map((x) => x.target).join(', '))]);
   const subRows = sub.map((d) => [codeCell(d), t(d.name), t(d.definition)]);
   const lensFor = (d) => C.tiriti.dims.find((r) => r[0] === d.name);
   const block = (d) => {
@@ -386,6 +397,7 @@ function rCompass(L) {
     const sdgRows = d.sdgs.map((x) => [{ html: `<strong>${t(x.target)}</strong> (${t(x.goal)})` }, t(x.text)]);
     const lens = lensFor(d);
     return `<section class="block dim-block" id="${uid(anchor(d))}" aria-labelledby="${hid}">` + h(L + 1, `${d.code} ${d.name}`, hid) +
+      (extras && d.question ? `<p class="dim-question">${t(d.question)}</p>` : '') +
       d.description.map((p) => P(p)).join('') +
       (lens ? `<div class="lens-box"><p class="part-head">${t(s.lensHead)}</p><p>${t(lens[1])}</p><p><em>${t(lens[2])}</em></p></div>` : '') +
       `<p class="part-head">${t(s.sdgHeading)}</p>` +
@@ -401,10 +413,14 @@ function rCompass(L) {
     h(L, 'Ten dimensions', 'dimensions') +
     table({ caption: s.coreTableCaption, cols: s.coreTableCols, rows: coreRows, cls: 'dim-summary' }) +
     table({ caption: s.subTableCaption, cols: s.subTableCols, rows: subRows, cls: 'dim-summary' }) +
-    P(s.note, 'note') +
+    P(s.note, 'note') + (extras ? P(s.questionNote, 'note') : '') +
     h(L, s.coreHeading, 'core-dimensions') + core.map(block).join('') +
     h(L, s.subHeading, 'sub-dimensions') + P(s.subIntro) + P(s.subNote, 'note') +
     `<dl class="rings definitions">${sub.map((d) => `<div class="definition" id="${uid(anchor(d))}"><dt>${t(d.name)} <span class="muted">(${d.code})</span></dt><dd>${t(d.definition)}</dd></div>`).join('')}</dl>` + sources(s.subSources) +
+    (extras ? h(L + 1, s.subChecks.heading, 'sub-dimensions-at-work') + P(s.subChecks.intro) +
+      table({ caption: s.subChecks.caption, cols: s.subChecks.cols, rows: s.subChecks.rows.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1])]), cls: 'sub-checks' }) +
+      P(s.subChecks.example) + sources(s.subChecks.sources) +
+      choicesBlock(L, s.choices, 'framework-design-choices') : '') +
     h(L, 'The compass card', 'compass-card') + P(s.cardNote) + figCard() +
     `<p><a class="btn btn-secondary" href="assets/${C.svgFiles.card}" download="${C.svgFiles.card}">${t(s.download)}</a></p>` +
     sources(C.sources.perSection.compass);
@@ -425,19 +441,26 @@ function rModel(L, mode) {
 <button type="button" class="btn btn-secondary" id="walk-prev" disabled>${t(s.walk.prev)}</button>
 <button type="button" class="btn" id="walk-next">${t(s.walk.start)}</button>
 <p class="walk-status" id="walk-status" role="status"></p></div>` : '';
-  return `<p class="status-line">${chip(s.concept)}</p>` + P(s.standfirst, 'lede') +
+  return P(s.standfirst, 'lede') +
     `<div class="lens-box"><p class="part-head">${t(s.lensLabel)}</p><p>${t(s.lens)}</p></div>` +
+    `<section class="block model-block" aria-labelledby="model-1">` + h(L, s.m1.heading, 'model-1') + P(s.m1.intro) + P(s.m1.working[mode]) +
     `<div class="wheel-layout">${figWheel(mode)}<div class="wheel-side">${views}` +
-    h(L, 'Three rings', 'three-rings') + `<dl class="rings">${s.rings.map((r) => `<div><dt>${t(r.name)}</dt><dd>${t(r.text)}</dd></div>`).join('')}</dl></div></div>` +
-    h(L, 'Triage first', 'triage-first') +
+    h(L + 1, 'Three rings', 'three-rings') + `<dl class="rings">${s.rings.map((r) => `<div><dt>${t(r.name)}</dt><dd>${t(r.text)}</dd></div>`).join('')}</dl></div></div>` +
+    h(L + 1, 'Triage first', 'triage-first') +
     P('Before anything else, a short triage sets how deep the checks go. The Māori data trigger comes first; the next two questions set the tier. The tier then sets how many rings you work through.') +
-    rTriageStatic(L) + fills +
+    rTriageStatic(L + 1) + fills +
     (mode === 'page' ? `<p><a class="btn" href="index.html#take-a-bearing">${t(s.triageLink)}</a></p>` : P(C.report.toolNotes.bearing, 'note')) +
-    h(L, s.walk.heading, 'walk-through') + P(s.walk.intro) +
+    h(L + 1, s.walk.heading, 'walk-through') + P(s.walk.intro) +
     `<ol class="walk" id="walk-list">${s.walk.stops.map((x, i) => `<li id="walk-stop-${i + 1}"><strong>${t(x.label)}.</strong> ${t(x.text)}</li>`).join('')}</ol>` + walkCtl +
-    (mode === 'report' ? P(C.report.toolNotes.wheel, 'note') : '') +
+    (mode === 'report' ? P(C.report.toolNotes.wheel, 'note') : '') + `</section>` +
+    `<section class="block model-block" aria-labelledby="model-2">` + h(L, s.m2.heading, 'model-2') + s.m2.intro.map((p) => P(p)).join('') +
+    figModelSystems() + P(s.m2.askdoIntro, 'keep-next') + figModelAskDo() + `</section>` +
+    `<section class="block model-block" aria-labelledby="model-3">` + h(L, s.m3.heading, 'model-3') + P(s.m3.intro) +
+    figModelTreeTier() + figModelTreeOutcome() + P(s.m3.bearing[mode]) +
+    h(L + 1, s.m3.workedHeading, 'one-decision-through-the-tree') + P(s.m3.workedIntro) +
+    `<ol class="worked-path">${s.m3.worked.map(([k, v]) => `<li><strong>${t(k)}.</strong> ${t(v)}</li>`).join('')}</ol>` + P(s.m3.workedLink) + `</section>` +
     h(L, 'Borrowed patterns and an open question', 'patterns') + P(s.patterns) +
-    `<p>${chip(C.chips.openQuestion, 'chip-open')} ${t(s.openQuestion)}</p>` + P(s.next) + P(s.note) +
+    `<p>${chip(C.chips.openQuestion, 'chip-open')} ${t(s.openQuestion)}</p>` +
     sources(C.sources.perSection.model);
 }
 function rVendorStatic(L) {
@@ -520,7 +543,7 @@ function rLogForm(L) {
 <div class="copy-fallback" id="log-fallback" hidden></div>
 </form>`;
 }
-function rPlaybook(L, mode) {
+function rPlaybook(L, mode, opt = {}) {
   const p = C.playbook;
   const tierRows = ['quick', 'standard', 'full'].map((k) => [{ html: `<strong>${t(C.tiers[k].name)}</strong>` }, t(C.tiers[k].trigger), t(C.tiers[k].adds)]);
   const steps = `<ol class="steps">${p.steps.map((s) => {
@@ -554,6 +577,7 @@ function rPlaybook(L, mode) {
     `<ul class="redlines">${p.redLines.map((r) => `<li><svg class="icon stop-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 1h6l4 4v6l-4 4H5l-4-4V5z" fill="currentColor"/></svg> ${t(r)}</li>`).join('')}</ul>` +
     h(L + 1, p.candHeading, 'candidates') + `<p>${chip(C.chips.openQuestion, 'chip-open')} ${t(p.candNote)}</p>` + UL(p.candidates) +
     P(p.maoriRedPointer) + `</section>` +
+    (opt.choices === false ? '' : `<section class="block" aria-labelledby="playbook-design-choices">` + choicesBlock(L, p.choices, 'playbook-design-choices') + `</section>`) +
     sources(C.sources.perSection.playbook);
 }
 function rExamples(L, mode) {
@@ -892,7 +916,7 @@ buildPrint(X.framework.page, () => {
     docx: e.files.find((f) => f.kind === 'docx').file,
     docxTitle: e.title,
     hero: cover(e),
-    body: P(e.about, 'lede') + rCompass(2) +
+    body: P(e.about, 'lede') + rCompass(2, { extras: false }) +
       `<section class="block" aria-labelledby="dimension-statements">` + h(2, tir.dimsHeading, 'dimension-statements') +
       table({ caption: tir.dimsHeading, cols: tir.dimsCols, rows: tir.dims.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1]), t(r[2])]), captionHidden: true }) +
       P(tir.articlesNote, 'note') + sources(C.sources.perSection.tiriti) + `</section>` +
@@ -920,7 +944,7 @@ buildPrint(X.playbook.page, () => {
     docxTitle: e.title,
     hero: cover(e),
     body: h(2, e.partsHeading, 'in-this-guide') + UL(e.parts) +
-      h(2, e.part1, 'part-1', ' class="part docx-break"') + rPlaybook(3, 'report') +
+      h(2, e.part1, 'part-1', ' class="part docx-break"') + rPlaybook(3, 'report', { choices: false }) +
       h(2, e.part2, 'part-2', ' class="part docx-break"') +
       h(3, e.triageHeading, 'triage-worksheet') + P(e.triageIntro) +
       table({ caption: e.triageHeading, cols: e.triageCols, rows: triageRows, captionHidden: true, cls: 'template' }).replace('<table ', '<table data-docx-widths="62,38" ') +

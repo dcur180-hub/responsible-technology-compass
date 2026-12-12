@@ -61,7 +61,6 @@
     "whānau Māori"
   ],
   "chips": {
-    "draftConcept": "Draft concept",
     "illustrative": "Illustrative",
     "tiriti": "Reviewed · follow-up 8 Dec",
     "openQuestion": "Open question for Proxima"
@@ -886,7 +885,7 @@
     "decisionsLead": "Organisations are to take deliberate and meaningful decisions that:",
     "subHeading": "Sub-dimensions",
     "subIntro": "The sub-dimensions of the framework are multi-layered concepts that are applicable across each core dimension. These help guide the implementation and development of an organisation’s approach to meeting each core dimension’s five decisions.",
-    "subNote": "Success criteria were drafted for People only and are not part of this version.",
+    "subNote": "Success criteria were written for the People dimension only and are not part of the framework.",
     "subSources": "Future17 Team 20, framework document (definitions as at 8 December 2026); OECD (2019, updated 2024), OECD AI Principles; New Zealand Public Service AI Framework.",
     "cardSubLine": "These apply across every core dimension.",
     "cardNote": "A reference card with all ten dimensions and the five decisions of each core dimension. Download it as an SVG file to print or share.",
@@ -931,7 +930,88 @@
       "Definition"
     ],
     "lensHead": "Māori data lens",
-    "lensNote": "From the Māori data statements for each dimension."
+    "lensNote": "From the Māori data statements for each dimension.",
+    "questionNote": "The question under each core dimension’s name is the one we used to introduce it in the final presentation of 10 December 2026. It is not part of the framework document.",
+    "subChecks": {
+      "heading": "The sub-dimensions at work",
+      "intro": "Six sub-dimensions sharpen every check. The table shows the check each one adds to a single decision: whether to turn on automated meeting notes, the example we followed in the final presentation.",
+      "caption": "The check each sub-dimension adds to the meeting-notes decision",
+      "cols": [
+        "Sub-dimension",
+        "The check it adds"
+      ],
+      "rows": [
+        [
+          "Equity",
+          "Check whether transcription errors affect groups differently."
+        ],
+        [
+          "Accountability",
+          "Name who verifies notes and handles challenges."
+        ],
+        [
+          "Security",
+          "Check access controls and supplier handling."
+        ],
+        [
+          "Accessibility",
+          "Test captions and controls with the people who use them."
+        ],
+        [
+          "Governance",
+          "Set rules for recording, retention, reuse and review."
+        ],
+        [
+          "Transparency",
+          "Explain what the tool does with recordings and transcripts."
+        ]
+      ],
+      "example": "Applied to a core dimension, a sub-dimension becomes a question. Equity applied to People asks whether some groups are disadvantaged by a digital technology, or unable to share in its benefits. Transparency applied to Planet asks whether the organisation has fully disclosed how it uses the technology.",
+      "sources": "Future17 Team 20, final presentation (10 December 2026)."
+    },
+    "choices": {
+      "heading": "Design choices and what they cost",
+      "intro": "Each choice in the framework had an alternative. Each entry below gives the alternative, our reason for the choice and what the choice costs.",
+      "caption": "Framework design choices",
+      "cols": [
+        "Choice",
+        "What we chose",
+        "The alternative",
+        "Why",
+        "What it costs"
+      ],
+      "rows": [
+        [
+          "The shape of the framework",
+          "Four core dimensions and six sub-dimensions.",
+          "A flat list of about six dimensions, the shortlist from our comparison of published frameworks on 14 November 2026.",
+          "The six sub-dimensions apply across every core dimension, so they are defined once and guide how an organisation approaches each core dimension’s five decisions.",
+          "Ten names are more for a beginner to hold than six. The Quick tier answers this by filling only ring A, the four core dimensions."
+        ],
+        [
+          "Planet as a core dimension",
+          "Planet is one of the four cardinal points.",
+          "Leaving the environment inside another dimension. In the frameworks we compared, environment was the group of concerns most often weak or missing.",
+          "The frameworks the compass builds on say little about the environment, so we proposed Planet as a core dimension.",
+          "A fourth core dimension brings five more decisions to work through."
+        ],
+        [
+          "Supply chain and labour",
+          "Covered inside People, by the vendor questions on labour, and by suppliers in the wider-system ring.",
+          "A seventh dimension. We considered it because it has the clearest link to the Proxima Way.",
+          "People already names supply chain workers among the groups a technology affects, and the vendor questions ask suppliers about labour risks.",
+          "Labour conditions are less visible on the wheel than they would be as a dimension of their own."
+        ],
+        [
+          "SDG targets",
+          "Each core dimension links to SDG targets, not whole goals.",
+          "Claiming alignment with SDG 9 and SDG 12 throughout.",
+          "A target is specific enough to inform a decision and to be tracked over time. A target is never forced: where it is not relevant to a decision, it is left out.",
+          "Targets from six goals appear across the dimensions, so the link back to SDG 9 and SDG 12 has to be explained. [The SDGs section](sdgs.html) does that."
+        ]
+      ],
+      "sources": "Future17 Team 20: framework document (as at 8 December 2026) and final presentation (10 December 2026); Proxima Consulting, The Proxima Way."
+    }
   },
   "dimensions": [
     {
@@ -1012,7 +1092,8 @@
           "title": "Goal 10 | Department of Economic and Social Affairs",
           "link": "https://sdgs.un.org/goals/goal10#targets_and_indicators"
         }
-      ]
+      ],
+      "question": "Who benefits, and who bears the risks?"
     },
     {
       "code": "P2",
@@ -1095,7 +1176,8 @@
           "title": "Governments must seek win-win synergies by tackling climate and sustainable development crises together, urges expert group report | Department of Economic and Social Affairs",
           "link": "https://sdgs.un.org/news/governments-must-seek-win-win-synergies-tackling-climate-and-sustainable-development-crises"
         }
-      ]
+      ],
+      "question": "What would justify a change?"
     },
     {
       "code": "P3",
@@ -1175,7 +1257,8 @@
           "title": "Digitalization for sustainability | UNEP - UN Environment Programme",
           "link": "https://www.unep.org/en/what-we-do/digital-transformations/digitalization-sustainability"
         }
-      ]
+      ],
+      "question": "What does the technology cost over its life?"
     },
     {
       "code": "P4",
@@ -1238,7 +1321,8 @@
           "title": "Goal 16 | Department of Economic and Social Affairs",
           "link": "https://sdgs.un.org/goals/goal16#targets_and_indicators"
         }
-      ]
+      ],
+      "question": "Who controls the information?"
     },
     {
       "code": "EQ",
@@ -1291,12 +1375,9 @@
     "Environment"
   ],
   "model": {
-    "concept": "Draft concept, 17 November 2026",
-    "standfirst": "A compass wheel with the technology decision at the centre, the dimensions around it, and a wider-system ring for people, suppliers, data, energy and environment. A short triage step comes first and sets the tier, and the tier sets how many rings a decision works through, so beginners are not faced with everything at once.",
-    "patterns": "The model borrows design patterns from the Danish Design Center’s Digital Ethics Compass, the UK’s Model for Responsible Innovation and MIT’s Considered Design cards.",
-    "openQuestion": "The MIT cards are CC BY-NC-SA; whether Proxima can adapt non-commercial patterns in a commercial tool is for Proxima to decide. This site does not resolve it.",
-    "next": "Next for the group: two or three layout options. The wheel on this page is Layout A.",
-    "note": "In the final model the triage will also open only the dimensions that apply; which triggers open which dimensions is still being drafted, so here you open dimensions yourself.",
+    "standfirst": "The Visual Compass Model shows how Proxima and its clients can work through a technology decision, in three views: concentric rings, a systems map and a decision tree. A short triage step comes first and sets the tier, and the tier sets how many rings a decision works through, so beginners are not faced with everything at once.",
+    "patterns": "Model 1, the concentric rings, is inspired by the UK’s Model for Responsible Innovation. Model 2, the systems map, is inspired by MIT’s Considered Design cards (CC BY-NC-SA 4.0). The question-to-example pattern comes from the Danish Design Center’s Digital Ethics Compass. Model 3, the decision tree, is our own drawing of the playbook’s five steps.",
+    "openQuestion": "The MIT cards are CC BY-NC-SA, so the licence question applies to Model 2. Whether Proxima can adapt non-commercial patterns in a commercial tool is for Proxima to decide. This site does not resolve it.",
     "centre": [
       "The technology",
       "decision"
@@ -1402,7 +1483,153 @@
     },
     "triageLink": "Take a bearing on the home page",
     "lensLabel": "The Māori data lens",
-    "lens": "Māori data frames the whole wheel rather than one segment of it. The Māori data trigger is asked before any ring is opened. If Māori data is involved or unclear, the decision goes to Full, every ring applies, and sign-off is held until the rights holders agree a route. Each dimension on the wheel also carries a Māori data statement and question, set out in [the Māori data section](tiriti.html#dimension-statements)."
+    "lens": "Māori data frames the whole wheel rather than one segment of it. The Māori data trigger is asked before any ring is opened. If Māori data is involved or unclear, the decision goes to Full, every ring applies, and sign-off is held until the rights holders agree a route. Each dimension on the wheel also carries a Māori data statement and question, set out in [the Māori data section](tiriti.html#dimension-statements).",
+    "m1": {
+      "heading": "Model 1: concentric rings",
+      "intro": "Start with the decision and work outwards to the people and issues it affects. The technology decision sits at the centre, with the dimensions around it and a wider-system ring for people, suppliers, data, energy and environment.",
+      "working": {
+        "page": "Model 1 is the working version: the interactive wheel on this page.",
+        "report": "Model 1 is the working version: on the website it is an interactive wheel."
+      }
+    },
+    "m2": {
+      "heading": "Model 2: systems map",
+      "intro": [
+        "Model 2 shows the decision as a loop: assess it through the compass, then revisit it in light of what happens in practice.",
+        "The Māori data trigger is asked first. The loop starts with the decision: should we adopt, change or keep this technology? The decision is assessed across the six sub-dimensions, which apply across all four core dimensions. Once the approved decision is in use, the loop reaches review. Compare what happened with what was expected, record any follow-up, and the loop begins again."
+      ],
+      "askdoIntro": "For each core dimension there is one question to ask and one action to take."
+    },
+    "m3": {
+      "heading": "Model 3: decision tree",
+      "intro": "The decision tree takes one option from the trigger to an outcome. It follows the playbook’s five steps: Identify, Evaluate, Prioritise, Respond and Review.",
+      "bearing": {
+        "page": "On the home page, [Take a bearing](index.html#take-a-bearing) is the first branch of this tree as a working tool.",
+        "report": "On the website’s home page, ‘Take a bearing’ is the first branch of this tree as a working tool."
+      },
+      "workedHeading": "One decision through the tree",
+      "workedIntro": "In the final presentation we followed one decision through the tree. A client wants to save time by turning on automated meeting notes for online meetings. The other option is to keep taking notes by hand.",
+      "worked": [
+        [
+          "Identify",
+          "For this example the meetings are assumed not to involve Māori data or knowledge, and no Full trigger applies. The tool would record client conversations, so it handles personal information. That is a Standard trigger, so the tier is Standard."
+        ],
+        [
+          "Evaluate",
+          "The Privacy dimension asks who may access the recordings, how long they are kept, and whether someone can correct a transcript that gets something wrong."
+        ],
+        [
+          "Prioritise",
+          "Protecting private client conversations matters most in this decision, so how the supplier stores and uses recordings will affect whether it goes ahead."
+        ],
+        [
+          "Respond",
+          "The client needs to complete a privacy impact assessment, and to get written confirmation of where recordings are stored and that they will not be used for training. Once those conditions are met the decision can proceed, so the outcome is Go with conditions. If the evidence did not come through, the outcome would be Not now."
+        ],
+        [
+          "Review",
+          "The client checks whether the automated notes actually save time, and records and reports anything unexpected, so the decision can be changed and improved."
+        ]
+      ],
+      "workedLink": "[The Standard worked example](examples.html#ex-standard) follows a decision of the same kind through the playbook and its decision log."
+    },
+    "systems": {
+      "triggerLabel": "Māori data trigger, asked first",
+      "startTag": "Start",
+      "startHead": "The decision",
+      "startText": "Should we adopt, change or keep this technology?",
+      "assessTag": "Assess",
+      "assessHead": "Six sub-dimensions",
+      "subOrder": [
+        "Governance",
+        "Transparency",
+        "Equity",
+        "Accountability",
+        "Security",
+        "Accessibility"
+      ],
+      "assessNote": "They apply across all four core dimensions.",
+      "endTag": "End",
+      "endHead": "Review",
+      "endQuestions": [
+        "Is it delivering the intended benefits?",
+        "Have new risks or unexpected impacts emerged?",
+        "Does the decision still make sense?"
+      ],
+      "loopBack": "Then the loop begins again",
+      "loopBackSr": ": back to the decision at the start.",
+      "askdo": {
+        "askLabel": "Ask",
+        "doLabel": "Do",
+        "rows": [
+          {
+            "dim": "People",
+            "ask": "Who benefits, and who could be harmed or excluded?",
+            "do": "Consult affected people and test impacts on wellbeing and participation."
+          },
+          {
+            "dim": "Purpose",
+            "ask": "What problem are we solving, and is this technology needed?",
+            "do": "Compare alternatives, including no change, and define a measurable benefit."
+          },
+          {
+            "dim": "Privacy",
+            "ask": "What data is necessary, and who controls its use?",
+            "do": "Minimise collection and agree access, retention and deletion rules."
+          },
+          {
+            "dim": "Planet",
+            "ask": "What impacts arise from making, using and retiring it?",
+            "do": "Compare lifecycle impacts and consider repair, reuse and lower-resource options."
+          }
+        ]
+      }
+    },
+    "tree": {
+      "notInvolved": "Not involved",
+      "involved": "Involved or unclear",
+      "involvedSr": ": straight to Full.",
+      "fullQ": "Any Full-tier trigger?",
+      "standardQ": "Any Standard trigger?",
+      "yes": "Yes",
+      "no": "No",
+      "tierCodes": {
+        "full": "Q + S + F",
+        "standard": "Q + S",
+        "quick": "Q"
+      },
+      "coreLabel": "Core dimensions",
+      "subLabel": "Sub-dimensions",
+      "prioritise": "Identify the most significant consequences, and develop solutions to the questions raised at Evaluate.",
+      "nextPart": "Respond and Review follow in the next figure.",
+      "respondIntro": "Consider red-line conditions and then check the option below.",
+      "respond": [
+        {
+          "q": "Requirements met, evidence sufficient?",
+          "meaning": "Sign off for this tier before use.",
+          "toReview": true
+        },
+        {
+          "q": "Agreed conditions, no sign-off hold?",
+          "meaning": "Keep open until conditions are met. Then get tier sign-off.",
+          "toReview": true
+        },
+        {
+          "q": "Evidence gap or sign-off held?",
+          "meaning": "Assign an owner and date. Resolve the hold or get evidence. Then return to Respond.",
+          "toReview": false
+        },
+        {
+          "q": "A red line cannot be met?",
+          "meaning": "Rule out this option and log why.",
+          "toReview": false
+        }
+      ],
+      "recheck": "Recheck at Respond",
+      "thenReview": "Then Review",
+      "reviewWhen": "After tier sign-off",
+      "reviewText": "Check that the decision is working as intended, and look for any anomalies."
+    }
   },
   "playbook": {
     "standfirst": "The playbook turns any decision to buy, trial, renew or change digital technology into five steps. The tier sets how deep each step goes, and every decision leaves one record.",
@@ -1614,7 +1841,57 @@
       "The client’s executive team keeps the final decision. When the Māori data trigger is involved or unclear, the decision also needs the rights holders’ agreement to the route, so it is authorised twice: by the rights holders and by the executive.",
       "This makes the playbook two-way rather than top-down. The rights holders’ conditions, and any compromise agreed between them and the executive, are recorded in decision log fields 4 and 8, and sign-off stays held until both have agreed.",
       "Proposed in our 8 December follow-up review; for Proxima to decide."
-    ]
+    ],
+    "choices": {
+      "heading": "Design choices and what they cost",
+      "intro": "The playbook’s rules are choices too. Each entry below gives the alternative, our reason for the choice and what the choice costs.",
+      "caption": "Playbook design choices",
+      "cols": [
+        "Choice",
+        "What we chose",
+        "The alternative",
+        "Why",
+        "What it costs"
+      ],
+      "rows": [
+        [
+          "Tiers",
+          "Three tiers, set by triggers in a triage step.",
+          "Treating risk as one more dimension, or adding more tiers.",
+          "Our comparison of published frameworks pointed to tiers as a triage step, not a dimension. Three tiers follow the could, should and must scale of the Algorithm Charter for Aotearoa New Zealand, and every extra tier is one more judgement call for a beginner.",
+          "A Quick decision gets the fewest checks, so the tier has to be right. There are three guards: Unsure counts as Yes, the client can ask for a higher tier, and a sample of Quick records is reviewed each quarter."
+        ],
+        [
+          "Māori data first",
+          "The Māori data trigger is asked before the tier questions. If Māori data is involved or unclear, the decision goes to Full and sign-off is held until the rights holders agree a route.",
+          "A lens applied across the dimensions only, which was our first proposal. The lens is still there: each dimension carries a Māori data statement and question.",
+          "Māori data is the front door and the foundation: it is asked about first, and decided with Māori.",
+          "A hold can slow a decision. It applies only when Māori data is involved or unclear, and agreeing a route first is far cheaper than a breach or a lost relationship."
+        ],
+        [
+          "Answer options",
+          "Every vendor question is answered Yes, No, Unsure or N/A.",
+          "Free-text answers from the vendor.",
+          "It forces a clear answer instead of a sales pitch. Unsure never just sits there: it becomes a task with an owner and a date.",
+          "A checklist can be ticked without thought. The answers are linked as evidence in field 7, so they can be checked against the vendor’s terms and policies."
+        ],
+        [
+          "The decision log",
+          "Role titles, not names. A reversed decision is marked superseded, never deleted. No personal or Māori data goes in the log.",
+          "Naming people, and editing or deleting old records.",
+          "People change jobs, but the role stays accountable. The history stays honest: the record still shows what was decided, why, and what changed. The log can be shared and audited without becoming a privacy risk itself.",
+          "The log does not stand alone: evidence is linked in field 7, not copied in."
+        ],
+        [
+          "Option zero",
+          "Every record includes option zero: keep, repair, reuse or do nothing.",
+          "Recording only the option being proposed.",
+          "Recording it keeps the comparison honest: the change has to be better than not changing. It follows the Proxima Way: ‘Our standard buying philosophy is that we do not buy.’",
+          "One more option to describe in every record, however small the decision."
+        ]
+      ],
+      "sources": "Future17 Team 20: mid-project review (26 November 2026) and final presentation (10 December 2026); Proxima Consulting, The Proxima Way; New Zealand Government (2020), Algorithm Charter for Aotearoa New Zealand."
+    }
   },
   "examples": {
     "standfirst": "The same layout for every tier: a decision, its outcome, the conditions, and the review cadence. Depth is the only thing that changes.",
@@ -2376,7 +2653,7 @@
       {
         "id": "visual-compass-model",
         "title": "The Visual Compass Model",
-        "desc": "a wheel with a triage first"
+        "desc": "three views of one decision: concentric rings, a systems map and a decision tree"
       },
       {
         "id": "implementation-playbook",
@@ -2465,9 +2742,29 @@
       "source": "Drawing: team; dimensions and decisions as at 8 December 2026; the framework draws on the OECD AI Principles, New Zealand’s Public Service AI Framework and Australia’s AI Ethics Principles."
     },
     "wheel": {
-      "title": "The wheel, before and after a bearing",
+      "title": "Model 1: concentric rings",
       "caption": "The wheel before triage, and the rings filled at each tier.",
-      "source": "Drawing: team, from the 17 November concept; patterns borrowed from the Danish Design Center, the UK Department for Science, Innovation and Technology and MIT OpenCourseWare (CC BY-NC-SA 4.0)."
+      "source": "Drawing: team. Inspired by the Model for Responsible Innovation: UK Department for Science, Innovation and Technology, Responsible Technology Adoption Unit (2024)."
+    },
+    "systems": {
+      "title": "Model 2: systems map",
+      "caption": "The decision as a loop. The Māori data trigger is asked first. The decision is assessed across the six sub-dimensions, then reviewed in light of what happens in practice, and the loop begins again.",
+      "source": "Inspired by MIT’s Considered Design cards: MIT OpenCourseWare, Das, Gupta and Springsteen (2024), CC BY-NC-SA 4.0; commercial adaptation is for Proxima to decide."
+    },
+    "askdo": {
+      "title": "Model 2: ask and do",
+      "caption": "One question and one action for each core dimension.",
+      "source": "Inspired by MIT’s Considered Design cards: MIT OpenCourseWare, Das, Gupta and Springsteen (2024), CC BY-NC-SA 4.0; commercial adaptation is for Proxima to decide."
+    },
+    "treetier": {
+      "title": "Model 3: decision tree, trigger to tier",
+      "caption": "The decision tree takes one option from the trigger to an outcome. Steps 1 to 3: the triggers set the tier, then the option is evaluated and the most significant consequences are prioritised.",
+      "source": "Drawing: team, from the playbook."
+    },
+    "treeoutcome": {
+      "title": "Model 3: decision tree, evidence to outcome",
+      "caption": "Steps 4 and 5: the red lines come first, then four questions in order, each leading to an outcome. Review follows tier sign-off.",
+      "source": "Drawing: team, from the playbook."
     },
     "track": {
       "title": "The track: five steps, three lanes",
@@ -2567,9 +2864,9 @@
       "The Visual Compass Model draws these dimensions as a wheel, and a bearing’s tier sets how many rings of it a decision works through."
     ],
     "model.html": [
-      "A wheel with the technology decision at the centre, the dimensions in rings around it, and a triage step before anything else.",
+      "Three views of one technology decision: concentric rings, a systems map and a decision tree, with a triage step before anything else.",
       "Consultants talking a decision through with a client, especially people new to the framework, who see only the rings that apply.",
-      "Its rings hold the Compass Framework’s dimensions; the triage sets the tier that the playbook then follows."
+      "Its rings hold the Compass Framework’s dimensions; the triage sets the tier that the playbook then follows, and the decision tree follows the playbook’s five steps."
     ],
     "playbook.html": [
       "Five steps for any decision to buy, trial, renew or change digital technology, worked at one of three tiers.",
@@ -2646,7 +2943,7 @@
       "subtitle": "A wheel with the technology decision at the centre, the dimensions in rings around it, and a triage step before anything else.",
       "printNote": "This page is the poster layout that the PDF and the image are made from. [Open the Visual Compass Model page](model.html) for the interactive version.",
       "heading": "Download the Visual Compass Model",
-      "intro": "A poster to print at A3, and the same poster as an image for screens and slides. The interactive wheel on this page is the digital version.",
+      "intro": "A poster of Model 1, the concentric rings, to print at A3, and the same poster as an image for screens and slides. The interactive wheel on this page is the digital version. Models 2 and 3 are on this page and in the full report.",
       "files": [
         {
           "file": "visual-compass-model-poster-a3.pdf",

@@ -278,7 +278,7 @@ for (const f of [...pages, 'assets/compass-card.svg', 'assets/data.js', 'assets/
 }
 {
   const SDG_ROWS = { P1: 3, P2: 2, P3: 3, P4: 2 };
-  const DIM_KEYS = { core: ['angle', 'code', 'decisions', 'description', 'kind', 'name', 'sdgs', 'sources'], sub: ['angle', 'code', 'definition', 'kind', 'name'] };
+  const DIM_KEYS = { core: ['angle', 'code', 'decisions', 'description', 'kind', 'name', 'question', 'sdgs', 'sources'], sub: ['angle', 'code', 'definition', 'kind', 'name'] };
   const allSourceLinks = new Set(C.sources.groups.flatMap((g) => g.items).flatMap((i) => [...i.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map((m) => m[1])));
   for (const d of C.dimensions) {
     const keys = Object.keys(d).sort().join();
