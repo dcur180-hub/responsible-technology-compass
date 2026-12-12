@@ -191,7 +191,8 @@
     "why": {
       "intro": [
         "The brief, ‘Designing a Responsible Technology Compass: from principles to practice’, was set by Proxima Consulting (proxima.global), a sustainability and impact consultancy in Auckland, Aotearoa New Zealand, which describes itself as working ‘as a critical friend’.",
-        "It was set for Future17 Team 20, eight students from the University of Auckland, Duke Kunshan University, King Fahd University of Petroleum and Minerals and King Saud University, in the QS Future17 SDG Challenge. The project works towards SDG 12 (responsible consumption and production) and SDG 9 (industry, innovation and infrastructure)."
+        "It was set for Future17 Team 20, eight students from the University of Auckland, Duke Kunshan University, King Fahd University of Petroleum and Minerals and King Saud University, in the QS Future17 SDG Challenge. The project works towards SDG 12 (responsible consumption and production) and SDG 9 (industry, innovation and infrastructure).",
+        "The brief’s subtitle names a known problem. The debate on AI ethics has ‘primarily focused on principles’ and not on practices, the ‘how’ (Morley et al., 2020). A review of 200 AI ethics guidelines found that 96% were normative in type and only 2% set out practical implementations (Corrêa et al., 2023). The brief asks for the step from principles to practice, and the playbook takes it with five steps, written vendor questions and one record per decision."
       ],
       "asksHeading": "What Proxima asked for (13 November 2026)",
       "asks": [
@@ -295,7 +296,7 @@
           }
         ],
         "closing": "People and organisations carry the cost. The compass asks these questions before a decision, not after it.",
-        "sources": "Royal Commission into the Robodebt Scheme (7 July 2023), Report; Prime Minister of Australia (7 July 2023), Final report of the Royal Commission into the Robodebt Scheme (media release); iTnews (10 July 2023), Robodebt report calls for automated decision-making review body; Office of the Privacy Commissioner (4 June 2025), inquiry into Foodstuffs North Island’s trial use of facial recognition technology; Associated Press, via NY1 (7 October 2025); The Register (6 October 2025); Office of the Privacy Commissioner (27 May and 30 October 2026), Manage My Health inquiry."
+        "sources": "Royal Commission into the Robodebt Scheme (2023), Report; Prime Minister of Australia (2023), Final report of the Royal Commission into the Robodebt Scheme (media release); iTnews (2023), Robodebt report calls for automated decision-making review body; Office of the Privacy Commissioner (2025), Inquiry into Foodstuffs North Island trial use of facial recognition technology; Associated Press, via NY1 (2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors; Office of the Privacy Commissioner (2026), Manage My Health phase one report, and Final report into Manage My Health inquiry a wake-up call for agencies."
       }
     },
     "heroActions": {
@@ -886,7 +887,7 @@
     "subHeading": "Sub-dimensions",
     "subIntro": "The sub-dimensions of the framework are multi-layered concepts that are applicable across each core dimension. These help guide the implementation and development of an organisation’s approach to meeting each core dimension’s five decisions.",
     "subNote": "Success criteria were written for the People dimension only and are not part of the framework.",
-    "subSources": "Future17 Team 20, framework document (definitions as at 8 December 2026); OECD (2019, updated 2024), OECD AI Principles; New Zealand Public Service AI Framework.",
+    "subSources": "Future17 Team 20 (2026), framework document (definitions as at 8 December 2026); OECD (2019, updated 2024), AI Principles Overview; Government Chief Digital Office (2025), Public Service AI Framework.",
     "cardSubLine": "These apply across every core dimension.",
     "cardNote": "A reference card with all ten dimensions and the five decisions of each core dimension. Download it as an SVG file to print or share.",
     "download": "Download the compass card (SVG)",
@@ -895,7 +896,8 @@
       {
         "label": "Principles",
         "text": [
-          "The compass builds on recognised AI principles and Māori frameworks. People, Purpose and Privacy come from the OECD AI Principles, New Zealand’s Public Service AI Framework, and Māori frameworks for mauri and Māori data governance.",
+          "The compass builds on recognised AI principles and Māori frameworks. People, Purpose and Privacy come from the OECD AI Principles, New Zealand’s Public Service AI Framework, and Māori frameworks for mauri and Māori data governance. Reviews of published guidelines find wide agreement on principles. One review found ‘a global convergence emerging around five ethical principles (transparency, justice and fairness, non-maleficence, responsibility and privacy)’ (Jobin, Ienca and Vayena, 2019), and a comparison of 22 guidelines found overlaps but also omissions (Hagendorff, 2020).",
+          "In June 2024 Cabinet agreed to promote the OECD AI Principles as a key direction for New Zealand’s approach to responsible AI, so clients see continuity with government guidance. New Zealand has no standalone AI Act: Cabinet has agreed to a light-touch, proportionate and risk-based approach that uses existing mechanisms, among them the Privacy Act 2020.",
           "Those frameworks say little about the environment, so the team proposed Planet as a core dimension, in consideration of the mana of New Zealand’s land and resources and the UN Environment Programme’s work on sustainable digitalisation.",
           "The six sub-dimensions draw on the OECD AI Principles and the Public Service AI Framework. They have no SDGs or success criteria of their own: they guide how an organisation approaches each core dimension."
         ]
@@ -915,7 +917,7 @@
         ]
       }
     ],
-    "rationaleSources": "Future17 Team 20, framework document, section 1 (as at 8 December 2026); OECD AI Principles; New Zealand Public Service AI Framework; UN Environment Programme, Digitalization for sustainability; New Zealand Human Rights Commission, booklet on UNDRIP and Te Tiriti o Waitangi; Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); UN DESA, SDG targets and indicators.",
+    "rationaleSources": "Future17 Team 20 (2026), framework document, section 1 (as at 8 December 2026); OECD (2019, updated 2024), AI Principles Overview; Government Chief Digital Office (2025), Public Service AI Framework (also for Cabinet’s June 2024 decision and its approach to AI regulation); Jobin, Ienca and Vayena (2019); Hagendorff (2020); UN Environment Programme (n.d.), Digitalization for sustainability; New Zealand Human Rights Commission (n.d.), The Rights of Indigenous Peoples: What you need to know; Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), The Report on the Comprehensive and Progressive Agreement for Trans-Pacific Partnership (Wai 2522); UN DESA (n.d.), The 17 Goals.",
     "coreTableCaption": "The four core dimensions",
     "coreTableCols": [
       "Code",
@@ -1069,27 +1071,31 @@
       ],
       "sources": [
         {
-          "title": "The Mauri Model | Mahi Maioro Professionals",
+          "title": "Mahi Maioro Professionals (n.d.), The Mauri Model",
           "link": "https://www.maurimodel.nz/about-1"
         },
         {
-          "title": "Te Whare Tapa Whā model of Māori health | Ministry of Health NZ",
+          "title": "Morgan, T. K. K. B. (2004), A tangata whenua perspective on sustainability using the Mauri Model",
+          "link": "https://www.thesustainabilitysociety.org.nz/conference/2004/Session5/36%20Morgan.pdf"
+        },
+        {
+          "title": "Ministry of Health (2023), Te Whare Tapa Whā model of Māori health",
           "link": "https://www.health.govt.nz/maori-health/maori-health-models/te-whare-tapa-wha"
         },
         {
-          "title": "Inclusive growth, sustainable development and well-being (OECD AI Principle) - OECD.AI",
+          "title": "OECD.AI (n.d.), Inclusive growth, sustainable development and well-being (Principle 1.1)",
           "link": "https://oecd.ai/en/dashboards/ai-principles/P5"
         },
         {
-          "title": "Good business foundations for responsible Artificial Intelligence | Ministry of Business, Innovation & Employment",
+          "title": "Ministry of Business, Innovation and Employment (n.d.), Good business foundations for responsible Artificial Intelligence",
           "link": "https://www.mbie.govt.nz/business-and-employment/business/support-for-business/responsible-ai-guidance-for-businesses/good-business-foundations-for-responsible-ai"
         },
         {
-          "title": "Goal 8 | Department of Economic and Social Affairs",
+          "title": "UN DESA (n.d.), Goal 8: targets and indicators",
           "link": "https://sdgs.un.org/goals/goal8#targets_and_indicators"
         },
         {
-          "title": "Goal 10 | Department of Economic and Social Affairs",
+          "title": "UN DESA (n.d.), Goal 10: targets and indicators",
           "link": "https://sdgs.un.org/goals/goal10#targets_and_indicators"
         }
       ],
@@ -1145,35 +1151,35 @@
       ],
       "sources": [
         {
-          "title": "https://oecd.ai/en/dashboards/ai-principles/P5",
+          "title": "OECD.AI (n.d.), Inclusive growth, sustainable development and well-being (Principle 1.1)",
           "link": "https://oecd.ai/en/dashboards/ai-principles/P5"
         },
         {
-          "title": "Public Service AI Framework | NZ Digital government",
+          "title": "Government Chief Digital Office (2025), Public Service AI Framework",
           "link": "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/public-service-artificial-intelligence-framework"
         },
         {
-          "title": "Australia’s AI Ethics Principles | Department of Industry Science and Resources",
+          "title": "Department of Industry, Science and Resources (2019), Australia’s AI Ethics Principles",
           "link": "https://www.industry.gov.au/publications/australias-ai-ethics-principles"
         },
         {
-          "title": "Why whakapapa matters for your organisation — Tira NZ",
+          "title": "Tira NZ (2018), Why whakapapa matters for your organisation",
           "link": "https://www.tira.maori.nz/tira-blog//the-benefits-of-whakapapa-for-your-organisation"
         },
         {
-          "title": "Whakapapa research | Practice Centre | Oranga Tamariki",
+          "title": "Oranga Tamariki Practice Centre (2025), Whakapapa research",
           "link": "https://practice.orangatamariki.govt.nz/core-practice/working-with-maori/how-to-work-effectively-with-maori/whakapapa-research"
         },
         {
-          "title": "Goal 9 | Department of Economic and Social Affairs",
+          "title": "UN DESA (n.d.), Goal 9: targets and indicators",
           "link": "https://sdgs.un.org/goals/goal9#targets_and_indicators"
         },
         {
-          "title": "Goal 12 | Department of Economic and Social Affairs",
+          "title": "UN DESA (n.d.), Goal 12: targets and indicators",
           "link": "https://sdgs.un.org/goals/goal12#targets_and_indicators"
         },
         {
-          "title": "Governments must seek win-win synergies by tackling climate and sustainable development crises together, urges expert group report | Department of Economic and Social Affairs",
+          "title": "UN DESA (2023), Governments must seek win-win synergies by tackling climate and sustainable development crises together, urges expert group report",
           "link": "https://sdgs.un.org/news/governments-must-seek-win-win-synergies-tackling-climate-and-sustainable-development-crises"
         }
       ],
@@ -1234,28 +1240,32 @@
       ],
       "sources": [
         {
-          "title": "Mana, tapu and mauri | Te Ara Encyclopedia of New Zealand",
+          "title": "Royal, Te Ahukaramū Charles (2012), Te Ao Mārama – the natural world – Mana, tapu and mauri, Te Ara",
           "link": "https://teara.govt.nz/en/te-ao-marama-the-natural-world/page-5"
         },
         {
-          "title": "Mauri Piki, Mauri Tū, Mauri Ora! | Ngā Pae o te Māramatanga",
+          "title": "Ngā Pae o te Māramatanga (2013), Mauri Piki, Mauri Tū, Mauri Ora!",
           "link": "https://www.maramatanga.ac.nz/content/mauri-piki-mauri-t%C5%AB-mauri-ora"
         },
         {
-          "title": "Goal 9 | Department of Economic and Social Affairs",
+          "title": "UN DESA (n.d.), Goal 9: targets and indicators",
           "link": "https://sdgs.un.org/goals/goal9#targets_and_indicators"
         },
         {
-          "title": "Goal 11 | Department of Economic and Social Affairs",
-          "link": "https://sdgs.un.org/goals/goal11#targets_and_indicators"
+          "title": "UN DESA (n.d.), Goal 12: targets and indicators",
+          "link": "https://sdgs.un.org/goals/goal12#targets_and_indicators"
         },
         {
-          "title": "Goal 13 | Department of Economic and Social Affairs",
+          "title": "UN DESA (n.d.), Goal 13: targets and indicators",
           "link": "https://sdgs.un.org/goals/goal13#targets_and_indicators"
         },
         {
-          "title": "Digitalization for sustainability | UNEP - UN Environment Programme",
+          "title": "UN Environment Programme (n.d.), Digitalization for sustainability",
           "link": "https://www.unep.org/en/what-we-do/digital-transformations/digitalization-sustainability"
+        },
+        {
+          "title": "Mauri Compass (n.d.), Mauri Compass: Enhancing People and Place",
+          "link": "https://mauricompass.com/platform"
         }
       ],
       "question": "What does the technology cost over its life?"
@@ -1310,15 +1320,19 @@
       ],
       "sources": [
         {
-          "title": "The System | Mauri Compass",
-          "link": "https://mauricompass.com/platform"
+          "title": "Te Kāhui Raraunga (2023), Māori Data Governance Model",
+          "link": "https://www.kahuiraraunga.io/maoridatagovernance"
         },
         {
-          "title": "Goal 10 | Department of Economic and Social Affairs",
+          "title": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty",
+          "link": "https://www.temanararaunga.maori.nz/principles-of-maori-data-sovereignty"
+        },
+        {
+          "title": "UN DESA (n.d.), Goal 10: targets and indicators",
           "link": "https://sdgs.un.org/goals/goal10#targets_and_indicators"
         },
         {
-          "title": "Goal 16 | Department of Economic and Social Affairs",
+          "title": "UN DESA (n.d.), Goal 16: targets and indicators",
           "link": "https://sdgs.un.org/goals/goal16#targets_and_indicators"
         }
       ],
@@ -1642,6 +1656,7 @@
       "When it applies",
       "Checks build up"
     ],
+    "tiersNote": "The three tiers are informed by the risk matrix in the Algorithm Charter for Aotearoa New Zealand (2020), which government agencies sign. The matrix rates the likelihood of harm against its impact as low, moderate or high, and the rating decides how far the Charter applies.",
     "stepsHeading": "Five steps",
     "steps": [
       {
@@ -1892,6 +1907,45 @@
         ]
       ],
       "sources": "Future17 Team 20: mid-project review (26 November 2026) and final presentation (10 December 2026); Proxima Consulting, The Proxima Way; New Zealand Government (2020), Algorithm Charter for Aotearoa New Zealand."
+    },
+    "research": {
+      "heading": "The playbook and the research literature",
+      "intro": "Seven published studies bear on how the playbook works. They are not where the design came from: they are where its parts can be compared with research.",
+      "caption": "Parts of the playbook compared with the research literature",
+      "cols": [
+        "Part of the playbook",
+        "What the research says"
+      ],
+      "rows": [
+        [
+          "The five steps",
+          "The five steps can be compared with the four dimensions of responsible innovation set out by Stilgoe, Owen and Macnaghten (2013): anticipation, reflexivity, inclusion and responsiveness."
+        ],
+        [
+          "The checklist at Evaluate",
+          "Checklists help only when they fit how people already work: ‘unless checklists are grounded in practitioners’ needs, they may be misused’ (Madaio et al., 2020)."
+        ],
+        [
+          "Prioritise",
+          "In specific cases principles ‘will come into conflict with each other’ (Whittlestone et al., 2019), so the step does not pretend every impact can be met at once."
+        ],
+        [
+          "Review",
+          "Looking at a decision again is consistent with the view that ethics-based auditing ‘should take the form of a continuous and constructive process’ (Mökander and Floridi, 2021). A decision is not closed at sign-off."
+        ],
+        [
+          "The vendor questions",
+          "A review of public procurement of AI found that the public sector deploys AI systems ‘without robust due diligence, monitoring, or transparency’ (Hickok, 2024). The vendor questions ask for that evidence in writing before a decision."
+        ],
+        [
+          "The decision log",
+          "Keeping a record of each decision is consistent with the case for internal audit: in the framework of Raji et al. (2020), each stage of an audit ‘yields a set of documents that together form an overall audit report’."
+        ],
+        [
+          "The first red line",
+          "A privacy impact assessment is ‘anticipatory in nature, conducted in advance of or in parallel with the development of an initiative, rather than retrospectively’ (Clarke, 2009). The first red line applies the same rule: the assessment comes before any personal information goes into an AI tool."
+        ]
+      ]
     }
   },
   "examples": {
@@ -1986,7 +2040,7 @@
         "alsoHeading": "Also",
         "also": [
           "a notice in every meeting invite plus an opt-out",
-          "a check that transcripts are accurate for everyone who speaks"
+          "a check that transcripts are accurate for everyone who speaks: a United States study of five speech recognition systems found an average word error rate of 0.35 for Black speakers against 0.19 for white speakers (Koenecke et al., 2020)"
         ],
         "review": "Six months after go-live, or at the first trigger.",
         "illustrative": false,
@@ -2094,7 +2148,8 @@
       "heading": "Why it matters for Proxima’s clients",
       "text": [
         "This was not a client buying an AI tool. It was a client buying a report, and AI arrived inside the supplier’s work. Consultants, contractors and software vendors may already be using AI in what they deliver, so a technology decision can be hidden inside an ordinary purchase.",
-        "The case also sits close to Proxima’s own work. Proxima is a consultancy, and its reports inform client decisions. The compass gives Proxima and its clients the same questions to ask on either side of that relationship."
+        "The case also sits close to Proxima’s own work. Proxima is a consultancy, and its reports inform client decisions. The compass gives Proxima and its clients the same questions to ask on either side of that relationship.",
+        "Made-up references are a documented failure of generative AI. In one study, 55% of the citations produced by GPT-3.5 and 18% of those produced by GPT-4 were fabricated (Walters and Wilder, 2023)."
       ]
     },
     "steps": {
@@ -2230,9 +2285,10 @@
     ],
     "footprintAxis": "Production share of lifecycle emissions, from the manufacturers’ own documents",
     "analysisLabel": "Team analysis",
-    "analysisNote": "For these two laptops most of the footprint is in production (materials, manufacture and assembly), so option zero and a longer service life act where most of the footprint is.",
+    "analysisNote": "For these two laptops most of the footprint is in production (materials, manufacture and assembly), so option zero and a longer service life act where most of the footprint is. A life-cycle study of smartphones found a similar pattern: the bill of materials made up 62% of the carbon footprint and device assembly 16%, and replacing a phone every three years instead of every two could cut the footprint by 23 to 30% (Cordella, Alfieri and Sanfelix, 2021). A life-cycle assessment of second-hand laptops in commercial reuse found that ‘use extension reduces all impacts considerably since there are large embedded impacts in components’ (André, Ljunggren Söderman and Nordelöf, 2019).",
     "contextHeading": "Progress and related standards",
     "progress": "The United Nations’ Sustainable Development Goals Report 2025 says ‘the current pace of change is insufficient to fully achieve all the Goals by 2030’. Under SDG 12 it reports that the global material footprint grew by 21.3% between 2015 and 2022, and it gives the same e-waste figure as the chart above.",
+    "ictShare": "Peer-reviewed estimates put ICT’s share of global greenhouse gas emissions at 1.8 to 2.8%, and it could be 2.1 to 3.9% once the parts of the supply chain those studies leave out are added (Freitag et al., 2021).",
     "iso": "ISO’s web page for its AI management system standard, ISO/IEC 42001:2023, lists seven SDGs that the standard contributes to, including SDGs 9 and 12.",
     "futureFit": "Decision log field 9 links each decision to a Future-Fit Business Benchmark goal and an SDG target; which Future-Fit goals to use is a question for Proxima."
   },
@@ -2254,7 +2310,7 @@
         "why": "The tools have not been used on a real client decision. The pilot tests whether two facilitators reach the same tier, whether the record explains why an option proceeds or stays open, and where facilitators or decision owners need clearer guidance.",
         "who": "A Proxima consultant with a client’s decision owner",
         "when": "First",
-        "evidence": "Final presentation, 10 December 2026 (‘The ask’); [Limits of this work](about.html#limits-of-this-work)."
+        "evidence": "Final presentation, 10 December 2026 (‘The ask’); [Limits of this work](about.html#limits-of-this-work). On the gap between AI ethics principles and practice: Morley et al. (2020) and Corrêa et al. (2023). On checklists that must fit practitioners’ needs: Madaio et al. (2020)."
       },
       {
         "title": "Put option zero first, and record it, in every technology decision.",
@@ -2262,7 +2318,7 @@
         "why": "It follows the Proxima Way: ‘Our standard buying philosophy is that we do not buy.’ Recording option zero keeps the comparison honest: the change has to be better than not changing. For two laptops, production is about 71% and about 78% of lifecycle emissions, so option zero and a longer service life act where most of the footprint is.",
         "who": "The consultant who facilitates, and the client’s decision owner",
         "when": "From the first decision, at the Identify step",
-        "evidence": "The Proxima Way; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ITU and UNITAR (2024), The Global E-waste Monitor 2024. See [SDGs 12 and 9](sdgs.html#falling-behind)."
+        "evidence": "The Proxima Way; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ITU and UNITAR (2024), The Global E-waste Monitor 2024; Cordella, Alfieri and Sanfelix (2021), a life-cycle study of smartphones; André, Ljunggren Söderman and Nordelöf (2019), on reused laptops. See [SDGs 12 and 9](sdgs.html#falling-behind)."
       },
       {
         "title": "Name the roles at each client before the first decision, and keep one record per decision.",
@@ -2270,7 +2326,7 @@
         "why": "Sign-off depends on the tier. People change jobs, but the role stays accountable. The client keeps the decision log, so it can audit the decision later.",
         "who": "The client, with the Proxima consultant",
         "when": "Before the first decision",
-        "evidence": "The playbook’s [sign-off by tier](playbook.html#sign-off) and [decision log](playbook.html#decision-record); final presentation, 10 December 2026 (‘The handoff’)."
+        "evidence": "The playbook’s [sign-off by tier](playbook.html#sign-off) and [decision log](playbook.html#decision-record); final presentation, 10 December 2026 (‘The handoff’). On keeping records for audit: Raji et al. (2020). On review as a continuing process: Mökander and Floridi (2021)."
       },
       {
         "title": "Ask vendors in writing, and turn every Unsure into a task with an owner and a date.",
@@ -2278,7 +2334,7 @@
         "why": "Vendor questions turn claims into evidence. In the worked example the vendor’s terms did not say whether recordings and summaries are stored or processed overseas, so the answer was Unsure and the IT manager checks with the vendor by a set date. If anyone later asks why the decision was made, the record shows what was asked, what was unclear, who followed it up and what was agreed.",
         "who": "The consultant asks the vendor; the task owner at the client follows up",
         "when": "At the Evaluate step, in every decision",
-        "evidence": "Office of the Privacy Commissioner (2026), Manage My Health inquiry: Health NZ’s project team appeared to have relied too much on what the vendor told it about security and privacy (see [When technology decisions go wrong](index.html#when-technology-decisions-go-wrong)); the playbook’s [vendor questions](playbook.html#vendor-questions); final presentation, 10 December 2026 (‘Following one answer into the log’)."
+        "evidence": "Office of the Privacy Commissioner (2026), Manage My Health inquiry: Health NZ’s project team appeared to have relied too much on what the vendor told it about security and privacy (see [When technology decisions go wrong](index.html#when-technology-decisions-go-wrong)); the playbook’s [vendor questions](playbook.html#vendor-questions); final presentation, 10 December 2026 (‘Following one answer into the log’). On public procurement of AI: Hickok (2024). On assessing privacy before, not after: Clarke (2009)."
       },
       {
         "title": "Start recording four measures now, so the first review has a baseline.",
@@ -2286,7 +2342,7 @@
         "why": "Each logged decision gives the client a baseline to measure against SDG targets. The SDGs run to 2030, so recording now gives a baseline at the first review.",
         "who": "The client’s decision owner, with the consultant",
         "when": "From the first logged decision",
-        "evidence": "UN DESA, SDG targets and indicators; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; the measures in [SDGs 12 and 9](sdgs.html#targets)."
+        "evidence": "UN DESA (n.d.), The 17 Goals, targets and indicators; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; United Nations (2025), The Sustainable Development Goals Report 2025; Freitag et al. (2021), on ICT’s share of global emissions; the measures in [SDGs 12 and 9](sdgs.html#targets)."
       },
       {
         "title": "Decide three open questions: the Future-Fit goals, the non-commercial design patterns and the two candidate red lines.",
@@ -2294,7 +2350,7 @@
         "why": "Each is for Proxima to decide. Until then, field 9 of the decision log has no Future-Fit goal, a commercial adaptation of the design patterns needs checking, and neither candidate is in the playbook.",
         "who": "Proxima",
         "when": "Before commercial use",
-        "evidence": "Future-Fit Foundation (2021), Future-Fit Business Benchmark; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; [For Proxima to decide](next.html#for-proxima)."
+        "evidence": "Future-Fit Foundation (2021), Future-Fit Business Benchmark; MIT OpenCourseWare (n.d.), Considered Design Cards (CC BY-NC-SA 4.0); Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; [For Proxima to decide](next.html#for-proxima). On principles that conflict in specific cases: Whittlestone et al. (2019)."
       },
       {
         "title": "Take the Māori data work further with Māori partners before commercial use.",
@@ -2302,7 +2358,7 @@
         "why": "None of the four is built yet. They should be built with Māori partners and expert Māori consulting, not by the team alone.",
         "who": "Proxima, with Māori partners",
         "when": "Before commercial use",
-        "evidence": "Follow-up review of 8 December 2026 (team notes); final presentation, 10 December 2026 (‘Next steps for Māori data’); [Māori data](tiriti.html#maori-partners)."
+        "evidence": "Follow-up review of 8 December 2026 (team notes); final presentation, 10 December 2026 (‘Next steps for Māori data’); Kukutai (2024), Science; [Māori data](tiriti.html#maori-partners)."
       }
     ],
     "recsClosing": "A practical first test before approving any technology: What is the need? Who has authority? What evidence would change the decision?",
@@ -2553,16 +2609,16 @@
   "sources": {
     "perSection": {
       "summary": "Proxima Consulting, The Proxima Way; Future17 Team 20, framework document, model concept and playbook; Future17 Team 20 (2026), final presentation, 10 December 2026.",
-      "why": "Proxima Consulting, The Proxima Way; Proxima Consulting, company website (proxima.global, accessed 12 December 2026); partner brief and meeting of 13 November 2026 (team notes). Drawing: team.",
+      "why": "Proxima Consulting, The Proxima Way; Proxima Consulting, company website (proxima.global, accessed 12 December 2026); partner brief and meeting of 13 November 2026 (team notes); Morley et al. (2020); Corrêa et al. (2023). Drawing: team.",
       "bearing": "Future17 Team 20, playbook (tiers, triggers and red lines); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes).",
-      "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), Report on the CPTPP (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Durie, Te Whare Tapa Whā (1982); Data.govt.nz, Māori data and AI: guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). An expert should check the te reo Māori wording before commercial use. Follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Te Hiku Media, Kaitiakitanga License (repository README); Winkless (2026), IEEE Spectrum; Kukutai (2024), Science.",
-      "compass": "OECD (2019, updated 2024), OECD AI Principles; New Zealand Public Service AI Framework; Australian Government Department of Industry, Science and Resources (2019), Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); Future17 Team 20, framework document (section 1, the rationale, as at 8 December 2026) (descriptions as at 8 December 2026), with the sources listed under each core dimension. Drawing: team.",
-      "model": "Danish Design Center (2021), The Digital Ethics Compass; UK Department for Science, Innovation and Technology (2024), The Model for Responsible Innovation; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
-      "playbook": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; Future17 Team 20, vendor assessment questionnaire (Microsoft Forms prototype, as at 8 December 2026); Future17 Team 20, playbook prototype (tier rule and review triggers, as at 8 December 2026); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook.",
-      "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025 (for biometrics, which the illustrative Full example mentions; the Code covers biometric information only); W3C (2024), WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); Future17 Team 20, final presentation (10 December 2026). The Full example is the team’s illustration.",
-      "caseStudy": "Associated Press, via NY1 (7 October 2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors; The Register (6 October 2025), Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report; Information Age, ACS (7 October 2025), Deloitte to refund government over AI errors; CFO Dive (21 October 2025), Deloitte refunds over $60K for report with AI errors, Australian government says; Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (dewr.gov.au, updated 3 February 2026); Future17 Team 20, playbook (vendor questions; candidate red lines); analysis: team.",
-      "sdgs": "UN DESA, SDG targets and indicators (sdgs.un.org); ITU and UNITAR (2024), The Global E-waste Monitor 2024; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ISO (2023), web page for ISO/IEC 42001:2023 (iso.org); Future-Fit Foundation (2021), Future-Fit Business Benchmark; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; United Nations (2025), The Sustainable Development Goals Report 2025; Future17 Team 20, final presentation (10 December 2026). Measures proposed by the team.",
-      "next": "Proxima Consulting, The Proxima Way; Future17 Team 20 (2026), final presentation, 10 December 2026 (slides and script); follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Office of the Privacy Commissioner (2026), Manage My Health inquiry; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ITU and UNITAR (2024), The Global E-waste Monitor 2024; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; UN DESA, SDG targets and indicators (sdgs.un.org) for the 2030 horizon; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Future-Fit Foundation (2021), Future-Fit Business Benchmark; project schedule and partner feedback of 18 November 2026 (team notes); mid-project review, 26 November 2026 (team notes).",
+      "tiriti": "Te Mana Raraunga (2018), Principles of Māori Data Sovereignty; Te Kāhui Raraunga (2023), Māori Data Governance Model; Te Kāhui Raraunga (2025), Māori AI Governance Framework (both CC BY-NC 4.0); Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262); Waitangi Tribunal (2021), The Report on the Comprehensive and Progressive Agreement for Trans-Pacific Partnership (Wai 2522); He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); United Nations Declaration on the Rights of Indigenous Peoples (2007), Article 31; Ministry of Health (2023), Te Whare Tapa Whā model of Māori health; Durie (1985), A Maori perspective of health; Centre for Data Ethics and Innovation (n.d.), Māori Data and AI – guidance for business; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). An expert should check the te reo Māori wording before commercial use. Follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Te Hiku Media (n.d.), Kaitiakitanga License (repository README); Winkless (2026), IEEE Spectrum; Kukutai (2024), Science.",
+      "compass": "OECD (2019, updated 2024), AI Principles Overview; Government Chief Digital Office (2025), Public Service AI Framework; Department of Industry, Science and Resources (2019), Australia’s AI Ethics Principles; Jobin, Ienca and Vayena (2019); Hagendorff (2020); for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); Future17 Team 20 (2026), framework document (the rationale and the descriptions, as at 8 December 2026), with the sources listed under each core dimension. Drawing: team.",
+      "model": "DDC – Danish Design Center (n.d.), Toolkit: The Digital Ethics Compass; UK Department for Science, Innovation and Technology (2024), The Model for Responsible Innovation; MIT OpenCourseWare (n.d.), Considered Design Cards (CC BY-NC-SA 4.0); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
+      "playbook": "Proxima Consulting, The Proxima Way; New Zealand Government (2020), Algorithm Charter for Aotearoa New Zealand (the tiers); Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; UN DESA (n.d.), The 17 Goals (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Centre for Data Ethics and Innovation (n.d.), Māori Data and AI – guidance for business; Future17 Team 20, vendor assessment questionnaire (Microsoft Forms prototype, as at 8 December 2026); Future17 Team 20, playbook prototype (tier rule and review triggers, as at 8 December 2026); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes); research literature: Stilgoe, Owen and Macnaghten (2013); Madaio et al. (2020); Whittlestone et al. (2019); Mökander and Floridi (2021); Hickok (2024); Raji et al. (2020); Clarke (2009). Drawings: team, from the playbook.",
+      "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025 (for biometrics, which the illustrative Full example mentions; the Code covers biometric information only); W3C (2024), WCAG 2.2 (the accessibility report); UN DESA (n.d.), Goal 12: targets and indicators (target 12.5); Koenecke et al. (2020), for the transcript check; partner feedback of 18 November 2026 (team notes); Future17 Team 20, final presentation (10 December 2026). The Full example is the team’s illustration.",
+      "caseStudy": "Associated Press, via NY1 (2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors (7 October 2025); Information Age, ACS (2025), Deloitte to refund government over AI errors (7 October 2025); CFO Dive (2025), Deloitte refunds over $60K for report with AI errors, Australian government says (21 October 2025); Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (updated 3 February 2026); Walters and Wilder (2023); Future17 Team 20, playbook (vendor questions; candidate red lines); analysis: team.",
+      "sdgs": "UN DESA (n.d.), The 17 Goals, targets and indicators (sdgs.un.org); ITU and UNITAR (2024), The Global E-waste Monitor 2024; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; Cordella, Alfieri and Sanfelix (2021); André, Ljunggren Söderman and Nordelöf (2019); Freitag et al. (2021); ISO/IEC (2023), ISO/IEC 42001:2023 (iso.org); Future-Fit Foundation (2021), Future-Fit Business Benchmark; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; United Nations (2025), The Sustainable Development Goals Report 2025; Future17 Team 20, final presentation (10 December 2026). Measures proposed by the team.",
+      "next": "Proxima Consulting, The Proxima Way; Future17 Team 20 (2026), final presentation, 10 December 2026 (slides and script); follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Office of the Privacy Commissioner (2026), Manage My Health inquiry; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ITU and UNITAR (2024), The Global E-waste Monitor 2024; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; UN DESA (n.d.), The 17 Goals (sdgs.un.org), for the 2030 horizon; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; MIT OpenCourseWare (n.d.), Considered Design Cards (CC BY-NC-SA 4.0); Future-Fit Foundation (2021), Future-Fit Business Benchmark; project schedule and partner feedback of 18 November 2026 (team notes); mid-project review, 26 November 2026 (team notes); the research literature named in the Evidence column, listed in full on the Sources page.",
       "about": "Partner brief and meeting of 13 November 2026 (team notes); team notes of 14 to 23 November 2026 (comparison of frameworks; map of the dimensions against the playbook); partner feedback of 18 November 2026 (team notes); mid-project review, 26 November 2026 (team notes); reviews with Potaua Biasiny-Tule, 1 and 8 December 2026 (team notes); Future17 Team 20 (2026), final presentation, 10 December 2026 (slides and script); project schedule."
     },
     "groups": [
@@ -2576,65 +2632,80 @@
       {
         "heading": "Principles and frameworks",
         "items": [
-          "OECD (2019, updated 2024), [OECD AI Principles](https://oecd.ai/en/ai-principles)",
-          "New Zealand Public Service AI Framework",
-          "Australian Government Department of Industry, Science and Resources (2019), [Australia’s AI Ethics Principles](https://www.industry.gov.au/publications/australias-ai-ethics-principles)",
-          "UN Environment Programme, [Digitalization for sustainability](https://www.unep.org/en/what-we-do/digital-transformations/digitalization-sustainability)"
+          "OECD (2019, updated 2024), [AI Principles Overview](https://oecd.ai/en/ai-principles) (the OECD AI Principles, adopted in May 2019 and updated in May 2024)",
+          "Government Chief Digital Office (2025), [Public Service AI Framework](https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/public-service-artificial-intelligence-framework), Digital.govt.nz (last updated 29 January 2025)",
+          "Department of Industry, Science and Resources (2019), [Australia’s AI Ethics Principles](https://www.industry.gov.au/publications/australias-ai-ethics-principles), Australian Government (published 7 November 2019, updated 2 December 2025)",
+          "New Zealand Government (2020), [Algorithm Charter for Aotearoa New Zealand](https://data.govt.nz/toolkit/data-ethics/government-algorithm-transparency-and-accountability/algorithm-charter), data.govt.nz (released July 2020)",
+          "UN Environment Programme (n.d.), [Digitalization for sustainability](https://www.unep.org/en/what-we-do/digital-transformations/digitalization-sustainability)"
+        ]
+      },
+      {
+        "heading": "Research literature",
+        "items": [
+          "André, H., Ljunggren Söderman, M. and Nordelöf, A. (2019), [Resource and environmental impacts of using second-hand laptop computers: A case study of commercial reuse](https://doi.org/10.1016/j.wasman.2019.03.050), Waste Management, 88, 268–279",
+          "Clarke, R. (2009), [Privacy impact assessment: Its origins and development](https://doi.org/10.1016/j.clsr.2009.02.002), Computer Law & Security Review, 25(2), 123–135",
+          "Cordella, M., Alfieri, F. and Sanfelix, J. (2021), [Reducing the carbon footprint of ICT products through material efficiency strategies: A life cycle analysis of smartphones](https://doi.org/10.1111/jiec.13119), Journal of Industrial Ecology, 25(2), 448–464",
+          "Corrêa, N. K. et al. (2023), [Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance](https://doi.org/10.1016/j.patter.2023.100857), Patterns, 4(10), 100857",
+          "Freitag, C., Berners-Lee, M., Widdicks, K., Knowles, B., Blair, G. S. and Friday, A. (2021), [The real climate and transformative impact of ICT: A critique of estimates, trends, and regulations](https://doi.org/10.1016/j.patter.2021.100340), Patterns, 2(9), 100340",
+          "Hagendorff, T. (2020), [The ethics of AI ethics: An evaluation of guidelines](https://doi.org/10.1007/s11023-020-09517-8), Minds and Machines, 30(1), 99–120",
+          "Hickok, M. (2024), [Public procurement of artificial intelligence systems: New risks and future proofing](https://doi.org/10.1007/s00146-022-01572-2), AI & Society, 39(3), 1213–1227",
+          "Jobin, A., Ienca, M. and Vayena, E. (2019), [The global landscape of AI ethics guidelines](https://doi.org/10.1038/s42256-019-0088-2), Nature Machine Intelligence, 1(9), 389–399",
+          "Koenecke, A. et al. (2020), [Racial disparities in automated speech recognition](https://doi.org/10.1073/pnas.1915768117), Proceedings of the National Academy of Sciences, 117(14), 7684–7689",
+          "Madaio, M. A., Stark, L., Wortman Vaughan, J. and Wallach, H. (2020), [Co-designing checklists to understand organizational challenges and opportunities around fairness in AI](https://doi.org/10.1145/3313831.3376445), Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems, 1–14",
+          "Mökander, J. and Floridi, L. (2021), [Ethics-based auditing to develop trustworthy AI](https://doi.org/10.1007/s11023-021-09557-8), Minds and Machines, 31(2), 323–327 (commentary)",
+          "Morgan, T. K. K. B. (2004), [A tangata whenua perspective on sustainability using the Mauri Model: Towards decision making balance with regard to our social, economic, environmental and cultural well-being](https://www.thesustainabilitysociety.org.nz/conference/2004/Session5/36%20Morgan.pdf), paper presented at the International Conference on Sustainability Engineering and Science, Auckland, 7–9 July 2004",
+          "Morley, J., Floridi, L., Kinsey, L. and Elhalal, A. (2020), [From what to how: An initial review of publicly available AI ethics tools, methods and research to translate principles into practices](https://doi.org/10.1007/s11948-019-00165-5), Science and Engineering Ethics, 26(4), 2141–2168",
+          "Raji, I. D. et al. (2020), [Closing the AI accountability gap: Defining an end-to-end framework for internal algorithmic auditing](https://doi.org/10.1145/3351095.3372873), Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency, 33–44",
+          "Stilgoe, J., Owen, R. and Macnaghten, P. (2013), [Developing a framework for responsible innovation](https://doi.org/10.1016/j.respol.2013.05.008), Research Policy, 42(9), 1568–1580",
+          "Walters, W. H. and Wilder, E. I. (2023), [Fabrication and errors in the bibliographic citations generated by ChatGPT](https://doi.org/10.1038/s41598-023-41032-5), Scientific Reports, 13, 14045",
+          "Whittlestone, J., Nyrup, R., Alexandrova, A. and Cave, S. (2019), [The role and limits of principles in AI ethics: Towards a focus on tensions](https://doi.org/10.1145/3306618.3314289), Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society, 195–200",
+          "Two more scholarly sources are listed under Te Tiriti and Māori data: Durie (1985) and Kukutai (2024)."
         ]
       },
       {
         "heading": "Compass Framework: sources for the core dimensions",
         "items": [
-          "[The Mauri Model | Mahi Maioro Professionals](https://www.maurimodel.nz/about-1)",
-          "[Te Whare Tapa Whā model of Māori health | Ministry of Health NZ](https://www.health.govt.nz/maori-health/maori-health-models/te-whare-tapa-wha)",
-          "[Inclusive growth, sustainable development and well-being (OECD AI Principle) - OECD.AI](https://oecd.ai/en/dashboards/ai-principles/P5)",
-          "[Good business foundations for responsible Artificial Intelligence | Ministry of Business, Innovation & Employment](https://www.mbie.govt.nz/business-and-employment/business/support-for-business/responsible-ai-guidance-for-businesses/good-business-foundations-for-responsible-ai)",
-          "[Goal 8 | Department of Economic and Social Affairs](https://sdgs.un.org/goals/goal8#targets_and_indicators)",
-          "[Goal 10 | Department of Economic and Social Affairs](https://sdgs.un.org/goals/goal10#targets_and_indicators)",
-          "[https://oecd.ai/en/dashboards/ai-principles/P5](https://oecd.ai/en/dashboards/ai-principles/P5)",
-          "[Public Service AI Framework | NZ Digital government](https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/public-service-artificial-intelligence-framework)",
-          "[Australia’s AI Ethics Principles | Department of Industry Science and Resources](https://www.industry.gov.au/publications/australias-ai-ethics-principles)",
-          "[Why whakapapa matters for your organisation — Tira NZ](https://www.tira.maori.nz/tira-blog//the-benefits-of-whakapapa-for-your-organisation)",
-          "[Whakapapa research | Practice Centre | Oranga Tamariki](https://practice.orangatamariki.govt.nz/core-practice/working-with-maori/how-to-work-effectively-with-maori/whakapapa-research)",
-          "[Goal 9 | Department of Economic and Social Affairs](https://sdgs.un.org/goals/goal9#targets_and_indicators)",
-          "[Goal 12 | Department of Economic and Social Affairs](https://sdgs.un.org/goals/goal12#targets_and_indicators)",
-          "[Governments must seek win-win synergies by tackling climate and sustainable development crises together, urges expert group report | Department of Economic and Social Affairs](https://sdgs.un.org/news/governments-must-seek-win-win-synergies-tackling-climate-and-sustainable-development-crises)",
-          "[Mana, tapu and mauri | Te Ara Encyclopedia of New Zealand](https://teara.govt.nz/en/te-ao-marama-the-natural-world/page-5)",
-          "[Mauri Piki, Mauri Tū, Mauri Ora! | Ngā Pae o te Māramatanga](https://www.maramatanga.ac.nz/content/mauri-piki-mauri-t%C5%AB-mauri-ora)",
-          "[Goal 11 | Department of Economic and Social Affairs](https://sdgs.un.org/goals/goal11#targets_and_indicators)",
-          "[Goal 13 | Department of Economic and Social Affairs](https://sdgs.un.org/goals/goal13#targets_and_indicators)",
-          "[Digitalization for sustainability | UNEP - UN Environment Programme](https://www.unep.org/en/what-we-do/digital-transformations/digitalization-sustainability)",
-          "[The System | Mauri Compass](https://mauricompass.com/platform)",
-          "[Goal 16 | Department of Economic and Social Affairs](https://sdgs.un.org/goals/goal16#targets_and_indicators)"
+          "Mahi Maioro Professionals (n.d.), [The Mauri Model](https://www.maurimodel.nz/about-1) (the Mauri Model Decision Making Framework, created by Dr Kēpa Morgan in 2004)",
+          "Ministry of Health (2023), [Te Whare Tapa Whā model of Māori health](https://www.health.govt.nz/maori-health/maori-health-models/te-whare-tapa-wha) (last updated 1 December 2023)",
+          "OECD.AI (n.d.), [Inclusive growth, sustainable development and well-being (Principle 1.1)](https://oecd.ai/en/dashboards/ai-principles/P5)",
+          "Ministry of Business, Innovation and Employment (n.d.), [Good business foundations for responsible Artificial Intelligence](https://www.mbie.govt.nz/business-and-employment/business/support-for-business/responsible-ai-guidance-for-businesses/good-business-foundations-for-responsible-ai)",
+          "Tira NZ (2018), [Why whakapapa matters for your organisation](https://www.tira.maori.nz/tira-blog//the-benefits-of-whakapapa-for-your-organisation) (blog post, 8 October 2018)",
+          "Oranga Tamariki Practice Centre (2025), [Whakapapa research](https://practice.orangatamariki.govt.nz/core-practice/working-with-maori/how-to-work-effectively-with-maori/whakapapa-research) (last modified 28 September 2025)",
+          "UN DESA (2023), [Governments must seek win-win synergies by tackling climate and sustainable development crises together, urges expert group report](https://sdgs.un.org/news/governments-must-seek-win-win-synergies-tackling-climate-and-sustainable-development-crises) (press release, 13 September 2023)",
+          "Royal, Te Ahukaramū Charles (2012), [Te Ao Mārama – the natural world – Mana, tapu and mauri](https://teara.govt.nz/en/te-ao-marama-the-natural-world/page-5), Te Ara – the Encyclopedia of New Zealand (published 22 September 2012)",
+          "Ngā Pae o te Māramatanga (2013), [Mauri Piki, Mauri Tū, Mauri Ora!](https://www.maramatanga.ac.nz/content/mauri-piki-mauri-t%C5%AB-mauri-ora) (seminar notice, 30 July 2013)",
+          "Mauri Compass (n.d.), [Mauri Compass: Enhancing People and Place](https://mauricompass.com/platform)",
+          "UN DESA (n.d.), targets and indicators for [Goal 8](https://sdgs.un.org/goals/goal8#targets_and_indicators), [Goal 9](https://sdgs.un.org/goals/goal9#targets_and_indicators), [Goal 10](https://sdgs.un.org/goals/goal10#targets_and_indicators), [Goal 12](https://sdgs.un.org/goals/goal12#targets_and_indicators), [Goal 13](https://sdgs.un.org/goals/goal13#targets_and_indicators) and [Goal 16](https://sdgs.un.org/goals/goal16#targets_and_indicators)",
+          "The core dimensions also draw on sources listed in other groups: the OECD AI Principles, the Public Service AI Framework, Australia’s AI Ethics Principles and the UN Environment Programme page (Principles and frameworks), Morgan (2004) (Research literature), and Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023) (Te Tiriti and Māori data)."
         ]
       },
       {
         "heading": "Design patterns",
         "items": [
-          "Danish Design Center (2021), [The Digital Ethics Compass](https://ddc.dk/vaerktoejer/toolkit-the-digital-ethics-compass/)",
-          "UK Department for Science, Innovation and Technology, Responsible Technology Adoption Unit (2024), [The Model for Responsible Innovation](https://www.gov.uk/government/publications/the-model-for-responsible-innovation) (the unit was the Centre for Data Ethics and Innovation until February 2024)",
-          "MIT OpenCourseWare (2024), [Considered Design cards](https://ocw.mit.edu/courses/res-tll-008-social-and-ethical-responsibilities-of-computing-serc/pages/considered-design/), by Das, Gupta and Springsteen (CC BY-NC-SA 4.0)"
+          "DDC – Danish Design Center (n.d.), [Toolkit: The Digital Ethics Compass](https://ddc.dk/vaerktoejer/toolkit-the-digital-ethics-compass/)",
+          "UK Department for Science, Innovation and Technology (2024), [The Model for Responsible Innovation](https://www.gov.uk/government/publications/the-model-for-responsible-innovation), from its Responsible Technology Adoption Unit (published 14 November 2024)",
+          "MIT OpenCourseWare (n.d.), [Considered Design Cards](https://ocw.mit.edu/courses/res-tll-008-social-and-ethical-responsibilities-of-computing-serc/pages/considered-design/), by Springsteen, Das and Gupta (CC BY-NC-SA 4.0)"
         ]
       },
       {
         "heading": "Standards and codes",
         "items": [
           "Responsible Business Alliance (2024), [Code of Conduct](https://www.responsiblebusiness.org/code-of-conduct/), version 8.0",
-          "Office of the Privacy Commissioner (2025), [Biometric Processing Privacy Code 2025](https://www.privacy.org.nz/privacy-principles/codes-of-practice/biometric-processing-privacy-code-2025/)",
-          "ISO (2023), [web page for ISO/IEC 42001:2023](https://www.iso.org/standard/42001), edition 1",
-          "W3C (2024), [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation of 12 December 2024",
+          "Office of the Privacy Commissioner (2025), [Biometric Processing Privacy Code 2025](https://www.privacy.org.nz/privacy-principles/codes-of-practice/biometric-processing-privacy-code-2025/) (in force 3 November 2025; consolidated with Amendment No 1, in force 1 May 2026)",
+          "ISO/IEC (2023), [ISO/IEC 42001:2023 Information technology — Artificial intelligence — Management system](https://www.iso.org/standard/42001), edition 1",
+          "W3C (2024), [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation, 12 December 2024",
           "Green Software Foundation (2024), [Software Carbon Intensity (SCI) Specification](https://sci.greensoftware.foundation/), version 1.1.0",
-          "Future-Fit Foundation (2021), [Future-Fit Business Benchmark](https://futurefitbusiness.org/downloads-resources-future-fit-business/), Release 2 (Methodology Guide version 2.3, July 2021)"
+          "Future-Fit Foundation (2021), [Future-Fit Business Benchmark: Methodology Guide, version 2.3](https://futurefitbusiness.org/downloads-resources-future-fit-business/) (July 2021, on the Foundation’s downloads page)"
         ]
       },
       {
         "heading": "SDG data",
         "items": [
-          "United Nations Department of Economic and Social Affairs (UN DESA), [SDG targets and indicators](https://sdgs.un.org/goals)",
+          "UN DESA (n.d.), [The 17 Goals](https://sdgs.un.org/goals) (each goal’s page lists its targets and indicators)",
           "ITU and UNITAR (2024), [The Global E-waste Monitor 2024](https://ewastemonitor.info/the-global-e-waste-monitor-2024/)",
           "Apple (2025), [Product Environmental Report: MacBook Air with M4 chip](https://www.apple.com/environment/pdf/products/notebooks/M4_MacBook_Air_PER_March2025.pdf)",
-          "Microsoft (2023), [Surface Laptop Studio 2 Ecoprofile](https://download.microsoft.com/download/4/8/d/48d50344-33cd-4d9a-ba11-0c7dca1a3948/EcoProfile_SurfaceLaptopStudio2.pdf)",
-          "Pointers only: United Nations (2026), [The Sustainable Development Goals Report 2026](https://unstats.un.org/sdgs/report/2026/); Our World in Data, [SDG Tracker](https://ourworldindata.org/sdgs)"
+          "Microsoft (2023), [Surface Laptop Studio 2 Ecoprofile](https://download.microsoft.com/download/4/8/d/48d50344-33cd-4d9a-ba11-0c7dca1a3948/EcoProfile_SurfaceLaptopStudio2.pdf) (last updated October 2023)",
+          "United Nations (2025), [The Sustainable Development Goals Report 2025](https://unstats.un.org/sdgs/report/2025/) (published 14 July 2025), and its [Goal 12 page](https://unstats.un.org/sdgs/report/2025/Goal-12/)"
         ]
       },
       {
@@ -2643,39 +2714,38 @@
           "Te Mana Raraunga (2018), [Principles of Māori Data Sovereignty](https://www.temanararaunga.maori.nz/principles-of-maori-data-sovereignty)",
           "Te Kāhui Raraunga (2023), [Māori Data Governance Model](https://www.kahuiraraunga.io/maoridatagovernance) (CC BY-NC 4.0)",
           "Te Kāhui Raraunga (2025), [Māori AI Governance Framework](https://www.kahuiraraunga.io/maoriaigovernance) (CC BY-NC 4.0)",
-          "Waitangi Tribunal (2011), Ko Aotearoa Tēnei (Wai 262)",
-          "Waitangi Tribunal (2021), [The Report on the Comprehensive and Progressive Agreement for Trans-Pacific Partnership](https://waitangitribunal.govt.nz/en/news/tribunal-releases-report-on-cptpp) (Wai 2522)",
-          "He Whakaputanga o te Rangatiratanga o Nu Tireni (1835)",
-          "[United Nations Declaration on the Rights of Indigenous Peoples](https://social.desa.un.org/issues/indigenous-peoples/united-nations-declaration-on-the-rights-of-indigenous-peoples) (2007), Article 31",
-          "Durie, Te Whare Tapa Whā (1982)",
-          "Data.govt.nz, Māori data and AI: guidance for business",
+          "Waitangi Tribunal (2011), [Ko Aotearoa Tēnei (Wai 262)](https://waitangitribunal.govt.nz/news/ko-aotearoa-tenei-report-on-the-wai-262-claim-released) (the Tribunal’s release of the report, 2 July 2011)",
+          "Waitangi Tribunal (2021), [The Report on the Comprehensive and Progressive Agreement for Trans-Pacific Partnership](https://waitangitribunal.govt.nz/en/news/tribunal-releases-report-on-cptpp) (Wai 2522; released in pre-publication format on 18 November 2021, published edition 2023)",
+          "He Whakaputanga o te Rangatiratanga o Nu Tireni (1835); see Keane, B. (2012), [He Whakaputanga – Declaration of Independence](https://teara.govt.nz/en/he-whakaputanga-declaration-of-independence), Te Ara – the Encyclopedia of New Zealand",
+          "United Nations (2007), [United Nations Declaration on the Rights of Indigenous Peoples](https://social.desa.un.org/issues/indigenous-peoples/united-nations-declaration-on-the-rights-of-indigenous-peoples), Article 31 (UN DESA web page)",
+          "Durie, M. H. (1985), A Maori perspective of health, Social Science & Medicine, 20(5), 483–486, doi:10.1016/0277-9536(85)90363-6 (the article names four cornerstones of health; the Ministry of Health’s page on Te Whare Tapa Whā is listed under the core dimensions)",
+          "Centre for Data Ethics and Innovation (n.d.), [Māori Data and AI – guidance for business](https://data.govt.nz/leadership/centre-for-data-ethics-and-innovation/guidance/maori-data-and-ai-guidance-for-business), data.govt.nz",
           "Review with Potaua Biasiny-Tule, 1 December 2026 (team notes)",
-          "Te Hiku Media, [Kaitiakitanga License](https://github.com/TeHikuMedia/Kaitiakitanga-License) (repository README; the licence text itself was not read, so it is described here from the two reports below)",
+          "Te Hiku Media (n.d.), [Kaitiakitanga License](https://github.com/TeHikuMedia/Kaitiakitanga-License) (repository README; the licence text itself was not read, so it is described here from the two reports below)",
           "Winkless, L. (2026), [Māori Text-to-Speech Model Spurns Big Tech’s Values](https://spectrum.ieee.org/indigenous-ai-voice-models-maori), IEEE Spectrum, 21 May 2026",
           "Kukutai, T. (2024), [How Indigenous communities in New Zealand are protecting their data](https://www.waikato.ac.nz/assets/Uploads/Research/Research-institutes-centres-and-groups/Institutes/TKRI/Publications/Science_Kukutai2024_How_Indigenous_Communities_Protecting_Data.pdf), Science, 384(6691), https://doi.org/10.1126/science.ado9298",
-          "New Zealand Human Rights Commission, [booklet on UNDRIP and Te Tiriti o Waitangi](https://tikatangata.org.nz/cms/assets/Documents/Guidelines-and-resources/UNDRIP/NZHR_Booklet_12_WEB.pdf)"
+          "New Zealand Human Rights Commission (n.d.), [The Rights of Indigenous Peoples: What you need to know](https://tikatangata.org.nz/cms/assets/Documents/Guidelines-and-resources/UNDRIP/NZHR_Booklet_12_WEB.pdf) (booklet on the UN Declaration)"
         ]
       },
       {
         "heading": "When technology decisions go wrong",
         "items": [
-          "Royal Commission into the Robodebt Scheme (7 July 2023), [Report](https://robodebt.royalcommission.gov.au/publications/report)",
-          "Prime Minister of Australia (7 July 2023), [Final report of the Royal Commission into the Robodebt Scheme](https://www.pm.gov.au/media/final-report-royal-commission-robodebt-scheme) (media release)",
-          "iTnews (10 July 2023), [Robodebt report calls for automated decision-making review body](https://www.itnews.com.au/news/robodebt-report-calls-for-automated-decision-making-review-body-597734)",
-          "Office of the Privacy Commissioner (4 June 2025), [Inquiry into Foodstuffs North Island trial use of facial recognition technology](https://www.privacy.org.nz/resources-and-learning/public-inquiries/inquiry-into-foodstuffs-north-island-trial-use-of-facial-recognition-technology/)",
-          "Office of the Privacy Commissioner (27 May 2026), [Manage My Health phase one report](https://www.privacy.org.nz/focus-areas/manage-my-health-inquiry/executive-summary-manage-my-health-phase-one/) (executive summary)",
-          "Office of the Privacy Commissioner (30 October 2026), [Final report into Manage My Health inquiry a wake-up call for agencies](https://privacy.org.nz/tuhono-connect/statements-media-releases/final-report-into-manage-my-health-inquiry-a-wake-up-call-for-agencies/)",
+          "Royal Commission into the Robodebt Scheme (2023), [Report](https://robodebt.royalcommission.gov.au/publications/report) (presented 7 July 2023)",
+          "Prime Minister of Australia (2023), [Final report of the Royal Commission into the Robodebt Scheme](https://www.pm.gov.au/media/final-report-royal-commission-robodebt-scheme) (media release, 7 July 2023)",
+          "iTnews (2023), [Robodebt report calls for automated decision-making review body](https://www.itnews.com.au/news/robodebt-report-calls-for-automated-decision-making-review-body-597734) (10 July 2023)",
+          "Office of the Privacy Commissioner (2025), [Inquiry into Foodstuffs North Island trial use of facial recognition technology](https://www.privacy.org.nz/resources-and-learning/public-inquiries/inquiry-into-foodstuffs-north-island-trial-use-of-facial-recognition-technology/) (4 June 2025)",
+          "Office of the Privacy Commissioner (2026), [Manage My Health phase one report](https://www.privacy.org.nz/focus-areas/manage-my-health-inquiry/executive-summary-manage-my-health-phase-one/) (executive summary, 27 May 2026)",
+          "Office of the Privacy Commissioner (2026), [Final report into Manage My Health inquiry a wake-up call for agencies](https://privacy.org.nz/tuhono-connect/statements-media-releases/final-report-into-manage-my-health-inquiry-a-wake-up-call-for-agencies/) (media release, 30 October 2026)",
           "The Deloitte report for DEWR: see Case study, below"
         ]
       },
       {
         "heading": "Case study",
         "items": [
-          "Associated Press, via NY1 (7 October 2025), [Deloitte to partially refund Australian government for report with apparent AI-generated errors](https://ny1.com/nyc/all-boroughs/ap-top-news/2025/10/07/deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors)",
-          "The Register (6 October 2025), [Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report](https://www.theregister.com/software/2025/10/06/deloitte-refunds-australian-government-over-ai-in-report/722000)",
-          "Information Age, ACS (7 October 2025), [Deloitte to refund government over AI errors](https://ia.acs.org.au/article/2025/deloitte-to-refund-government-over-ai-errors.html)",
-          "CFO Dive (21 October 2025), [Deloitte refunds over $60K for report with AI errors, Australian government says](https://www.cfodive.com/news/deloitte-refunds-60k-report-ai-errors-australian-government-accounting/803321/)",
-          "Department of Employment and Workplace Relations (2026), [Targeted Compliance Framework Assurance Review – Final Report](https://www.dewr.gov.au/assuring-integrity-targeted-compliance-framework/resources/targeted-compliance-framework-assurance-review-final-report) (dewr.gov.au, updated 3 February 2026)"
+          "Associated Press, via NY1 (2025), [Deloitte to partially refund Australian government for report with apparent AI-generated errors](https://ny1.com/nyc/all-boroughs/ap-top-news/2025/10/07/deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors) (7 October 2025)",
+          "Information Age, ACS (2025), [Deloitte to refund government over AI errors](https://ia.acs.org.au/article/2025/deloitte-to-refund-government-over-ai-errors.html) (7 October 2025)",
+          "CFO Dive (2025), [Deloitte refunds over $60K for report with AI errors, Australian government says](https://www.cfodive.com/news/deloitte-refunds-60k-report-ai-errors-australian-government-accounting/803321/) (21 October 2025)",
+          "Department of Employment and Workplace Relations (2026), [Targeted Compliance Framework Assurance Review – Final Report](https://www.dewr.gov.au/assuring-integrity-targeted-compliance-framework/resources/targeted-compliance-framework-assurance-review-final-report) (updated 3 February 2026)"
         ]
       },
       {
@@ -2685,13 +2755,13 @@
           "Future17 Team 20 (2026), vendor assessment questionnaire, Microsoft Forms prototype (as at 8 December 2026)",
           "Future17 Team 20 (2026), playbook prototype (as at 8 December 2026)",
           "Future17 Team 20 (2026), framework document (descriptions as at 8 December 2026)",
-          "Future17 Team 20, concept for the model, 17 November 2026",
+          "Future17 Team 20 (2026), concept for the model, 17 November 2026",
           "Partner brief and meeting of 13 November 2026 (team notes)",
           "Partner feedback of 18 November 2026 (team notes)",
           "Mid-project review, 26 November 2026 (team notes)",
           "Project schedule",
           "Follow-up Te Tiriti review with Potaua Biasiny-Tule, 8 December 2026 (team notes)",
-          "Future17 Team 20, RTC framework document, section 1: rationale (as at 8 December 2026)",
+          "Future17 Team 20 (2026), framework document, section 1: rationale (as at 8 December 2026)",
           "Future17 Team 20 (2026), final presentation, 10 December 2026 (slides and script)"
         ]
       }
@@ -2829,17 +2899,17 @@
     "wheel": {
       "title": "Model 1: concentric rings",
       "caption": "The wheel before triage, and the rings filled at each tier.",
-      "source": "Drawing: team. Inspired by the Model for Responsible Innovation: UK Department for Science, Innovation and Technology, Responsible Technology Adoption Unit (2024)."
+      "source": "Drawing: team. Inspired by the Model for Responsible Innovation: UK Department for Science, Innovation and Technology (2024), from its Responsible Technology Adoption Unit."
     },
     "systems": {
       "title": "Model 2: systems map",
       "caption": "The decision as a loop. The Māori data trigger is asked first. The decision is assessed across the six sub-dimensions, then reviewed in light of what happens in practice, and the loop begins again.",
-      "source": "Inspired by MIT’s Considered Design cards: MIT OpenCourseWare, Das, Gupta and Springsteen (2024), CC BY-NC-SA 4.0; commercial adaptation is for Proxima to decide."
+      "source": "Inspired by MIT’s Considered Design Cards: MIT OpenCourseWare (n.d.), by Springsteen, Das and Gupta, CC BY-NC-SA 4.0; commercial adaptation is for Proxima to decide."
     },
     "askdo": {
       "title": "Model 2: ask and do",
       "caption": "One question and one action for each core dimension.",
-      "source": "Inspired by MIT’s Considered Design cards: MIT OpenCourseWare, Das, Gupta and Springsteen (2024), CC BY-NC-SA 4.0; commercial adaptation is for Proxima to decide."
+      "source": "Inspired by MIT’s Considered Design Cards: MIT OpenCourseWare (n.d.), by Springsteen, Das and Gupta, CC BY-NC-SA 4.0; commercial adaptation is for Proxima to decide."
     },
     "treetier": {
       "title": "Model 3: decision tree, trigger to tier",
@@ -2864,7 +2934,7 @@
     "record": {
       "title": "The decision log record, twelve fields",
       "caption": "Twelve fields the five steps fill in as you go.",
-      "source": "Drawing: team, from the playbook; Future-Fit Foundation, Future-Fit Business Benchmark for field 9."
+      "source": "Drawing: team, from the playbook; Future-Fit Foundation (2021), Future-Fit Business Benchmark for field 9."
     },
     "thread": {
       "title": "One decision through the compass",
@@ -2886,7 +2956,7 @@
     "ledger": {
       "title": "From target to measure",
       "caption": "Goal, target, indicator, where the playbook touches it, and what a client could report.",
-      "source": "UN DESA, SDG targets and indicators (sdgs.un.org); measures proposed by the team; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0."
+      "source": "UN DESA (n.d.), The 17 Goals, targets and indicators (sdgs.un.org); measures proposed by the team; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0."
     },
     "ewaste": {
       "title": "E-waste, 2022",
@@ -2901,7 +2971,7 @@
     "horizon": {
       "title": "From the project to the SDG horizon",
       "caption": "Project dates, then the review cadences the playbook already contains.",
-      "source": "Drawing: team; project schedule; UN DESA, sdgs.un.org for the 2030 horizon."
+      "source": "Drawing: team; project schedule; UN DESA (n.d.), The 17 Goals (sdgs.un.org), for the 2030 horizon."
     }
   },
   "tools": {
@@ -3021,6 +3091,7 @@
       "referencesHeading": "References",
       "referenceGroups": [
         "Principles and frameworks",
+        "Research literature",
         "Compass Framework: sources for the core dimensions",
         "Te Tiriti and Māori data",
         "SDG data"
@@ -3135,6 +3206,7 @@
       "referencesHeading": "References",
       "referenceGroups": [
         "Partner",
+        "Principles and frameworks",
         "Standards and codes",
         "Te Tiriti and Māori data"
       ]

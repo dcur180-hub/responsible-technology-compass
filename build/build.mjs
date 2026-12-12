@@ -563,7 +563,7 @@ function rPlaybook(L, mode, opt = {}) {
   const vendorBlock = mode === 'page' ? rVendorForm(L) : rVendorStatic(L) + P(C.report.toolNotes.vendor, 'note');
   return P(p.standfirst, 'lede') + P(p.start) + P(p.rules) + P(p.maoriLine) +
     `<section class="block" id="tiers-block" aria-labelledby="tiers">` + h(L, p.tiersHeading, 'tiers') +
-    table({ caption: 'The three tiers', cols: p.tiersCols, rows: tierRows, captionHidden: true, rowIds: ['tier-quick', 'tier-standard', 'tier-full'] }) + `</section>` +
+    table({ caption: 'The three tiers', cols: p.tiersCols, rows: tierRows, captionHidden: true, rowIds: ['tier-quick', 'tier-standard', 'tier-full'] }) + (p.tiersNote ? P(p.tiersNote) : '') + `</section>` +
     `<section class="block" aria-labelledby="five-steps">` + h(L, p.stepsHeading, 'five-steps') + steps + figTrack() + figGate() + `</section>` +
     `<section class="block" id="vendor-block" data-print-part="vendor" aria-labelledby="vendor-questions">` + h(L, p.vendorHeading, 'vendor-questions') + P(p.vendorIntro) +
     `<p>${t(p.vendorFormIntro)} <a href="${C.links.msForm}">${t(p.vendorFormLink)}</a>.</p>` +
@@ -578,10 +578,12 @@ function rPlaybook(L, mode, opt = {}) {
     table({ caption: p.signoffHeading, cols: p.signoffCols, rows: signRows, captionHidden: true }) +
     h(L + 1, p.dualHeading, 'dual-authorisation') + p.dual.map((x) => P(x)).join('') + `</section>` +
     `<section class="block" aria-labelledby="red-lines">` + h(L, p.redHeading, 'red-lines') +
-    `<ul class="redlines">${p.redLines.map((r) => `<li><svg class="icon stop-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 1h6l4 4v6l-4 4H5l-4-4V5z" fill="currentColor"/></svg> ${t(r)}</li>`).join('')}</ul>` +
+    `<ul class="redlines">${p.redLines.map((r) => `<li><svg class="icon stop-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 1h6l4 4v6l-4 4H5l-4-4V5z" fill="currentColor"/></svg> ${t(r)}</li>`).join('')}</ul>` + (p.redNote ? P(p.redNote) : '') +
     h(L + 1, p.candHeading, 'candidates') + `<p>${chip(C.chips.openQuestion, 'chip-open')} ${t(p.candNote)}</p>` + UL(p.candidates) +
     P(p.maoriRedPointer) + `</section>` +
-    (opt.choices === false ? '' : `<section class="block" aria-labelledby="playbook-design-choices">` + choicesBlock(L, p.choices, 'playbook-design-choices') + `</section>`) +
+    (opt.choices === false ? '' : `<section class="block" aria-labelledby="playbook-design-choices">` + choicesBlock(L, p.choices, 'playbook-design-choices') + `</section>` +
+      `<section class="block" aria-labelledby="playbook-research">` + h(L, p.research.heading, 'playbook-research') + P(p.research.intro) +
+      table({ caption: p.research.caption, cols: p.research.cols, rows: p.research.rows.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1])]), cls: 'stack research', captionHidden: true }) + `</section>`) +
     sources(C.sources.perSection.playbook);
 }
 function rExamples(L, mode) {
@@ -631,7 +633,7 @@ function rSdgs(L) {
     h(L, 'From target to measure', 'targets') + P(s.baseline) + figLedger() +
     h(L, s.fallingBehindHeading, 'falling-behind') + figEwaste() + figFootprint() +
     `<p>${chip(s.analysisLabel)} ${t(s.analysisNote)}</p>` +
-    h(L, s.contextHeading, 'context') + P(s.progress) + P(s.iso) + P(s.futureFit) +
+    h(L, s.contextHeading, 'context') + P(s.progress) + (s.ictShare ? P(s.ictShare) : '') + P(s.iso) + P(s.futureFit) +
     sources(C.sources.perSection.sdgs);
 }
 function rNext(L) {
@@ -669,7 +671,7 @@ function rAbout(L) {
 }
 function rSources(L) {
   const s = C.sources;
-  return P('Every source the site draws on, grouped. A linked title goes to the publisher’s own page. Each page also lists its own sources at the end of each section.', 'lede') +
+  return P('Every source the site draws on, grouped. A linked title opens the source online. Web sources were last checked on 12 and 13 December 2026. Each page also lists its own sources at the end of each section.', 'lede') +
     s.groups.map((g) => h(L, g.heading) + UL(g.items)).join('') +
     h(L, s.colophonHeading, 'colophon') + s.colophon.map((p) => P(p)).join('') + P(s.aboutPointer);
 }
