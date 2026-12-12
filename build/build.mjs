@@ -157,6 +157,9 @@ ${g}
 </svg>`;
 }
 
+/** Key to the two-letter codes ring B shows on a phone. */
+const wheelKey = () => `<p class="wheel-key">${C.dimensions.filter((d) => d.kind === 'sub').map((d) => `<span>${d.code} ${t(d.name)}</span>`).join(' · ')}</p>`;
+
 /** Word wrap for SVG text. */
 function wrap(s, n) {
   const words = s.split(' '); const lines = []; let cur = '';
@@ -257,7 +260,7 @@ const figTrigger = () => figure('trigger', `<div class="flow">
 <div class="flow-branch flow-clear"><p class="flow-label"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 8.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg> ${t(C.tiriti.flow.clearLabel)}</p><p>${t(C.tiriti.flow.clear)}</p></div>
 </div></div>`);
 const figCard = () => figure('card', `<img class="card-img" src="assets/${C.svgFiles.card}" width="640" height="${CARD.H}" alt="The compass card: a dial with the four core dimensions at north, east, south and west and the six sub-dimensions inside it, followed by the names of each core dimension’s five decisions and the six sub-dimensions, which apply across every core dimension. This page sets out the same content in full.">`, 'fig-card');
-const figWheel = (mode) => figure('wheel', wheelSVG() + (mode === 'page' ? `<p class="wheel-caption" id="wheel-caption" aria-live="polite">${t(C.model.captions.none)}</p>` : ''), 'fig-wheel');
+const figWheel = (mode) => figure('wheel', wheelSVG() + wheelKey() + (mode === 'page' ? `<p class="wheel-caption" id="wheel-caption" aria-live="polite">${t(C.model.captions.none)}</p>` : ''), 'fig-wheel');
 const MH = { esc, t };
 const figModelSystems = () => figure('systems', figSystems(C.model, MH, C), 'fig-model');
 const figModelAskDo = () => figure('askdo', figAskDo(C.model, MH, C), 'fig-model');
@@ -331,19 +334,20 @@ function figHorizon() {
 }
 
 /* ---------- section renderers (L = heading level for subsections) ---------- */
-function rSummary() {
+const split = (on, text, figs) => on ? `<div class="split"><div class="split-text">${text}</div><div class="split-figs">${figs}</div></div>` : text + figs;
+function rSummary(opt = {}) {
   const H = C.home;
-  return H.summary.map((p) => P(p)).join('\n') +
-    P(H.summaryRecsLead) + OL(C.next.recs.map((r) => r.title), 'recs-short') + P(H.summaryRecsMore) +
-    figInstrument() + figMethod() + sources(C.sources.perSection.summary);
+  return split(opt.split, H.summary.map((p) => P(p)).join('\n') +
+    P(H.summaryRecsLead) + OL(C.next.recs.map((r) => r.title), 'recs-short') + P(H.summaryRecsMore),
+    figInstrument() + figMethod()) + sources(C.sources.perSection.summary);
 }
-function rWhy(L) {
+function rWhy(L, opt = {}) {
   const w = C.home.why, px = w.proxima, cs = w.cases;
-  return w.intro.map((p) => P(p)).join('') +
+  return split(opt.split, w.intro.map((p) => P(p)).join('') +
     h(L, w.asksHeading, 'what-proxima-asked-for') + UL(w.asks) +
     `<blockquote class="pull"><p>${t('‘' + w.quote.text + '’')}</p><footer>${t(w.quote.attribution)}</footer></blockquote>` +
-    w.facts.map((p) => P(p)).join('') + P(w.closing) +
-    figNorth() + figGains() + sources(C.sources.perSection.why) +
+    w.facts.map((p) => P(p)).join('') + P(w.closing),
+    figNorth() + figGains()) + sources(C.sources.perSection.why) +
     h(L, px.heading, 'proxima-and-where-the-compass-fits') + px.text.map((p) => P(p)).join('') +
     P(px.tableNote) +
     table({ caption: px.tableCaption, cols: px.cols, rows: px.rows.map((r) => [{ html: `<strong>${t(r.service)}</strong> (${t(r.examples)})` }, t(r.part), t(r.why)]) }) +
@@ -410,7 +414,9 @@ function rCompass(L, opt = {}) {
       `<dl class="rings decisions">${d.decisions.map((x) => `<div class="decision" id="${uid(x.code.toLowerCase())}"><dt>${t(x.name)} <span class="muted">(${x.code})</span></dt><dd>${t(x.text)}</dd></div>`).join('')}</dl>` +
       sources(d.sources.map((x) => x.title).join('; ')) + `</section>`;
   };
-  return P(s.standfirst, 'lede') +
+  const card = '<div class="card-block">' + h(L, 'The compass card', 'compass-card') + P(s.cardNote) + figCard() +
+    `<p><a class="btn btn-secondary" href="assets/${C.svgFiles.card}" download="${C.svgFiles.card}">${t(s.download)}</a></p></div>`;
+  return P(s.standfirst, 'lede') + (extras ? card : '') +
     h(L, s.rationaleHeading, 'rationale') +
     s.rationale.map((r) => h(L + 1, r.label, 'rationale-' + slug(r.label)) + r.text.map((p) => P(p)).join('')).join('') +
     sources(s.rationaleSources) + P(s.lens) +
@@ -424,9 +430,7 @@ function rCompass(L, opt = {}) {
     (extras ? h(L + 1, s.subChecks.heading, 'sub-dimensions-at-work') + P(s.subChecks.intro) +
       table({ caption: s.subChecks.caption, cols: s.subChecks.cols, rows: s.subChecks.rows.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1])]), cls: 'sub-checks' }) +
       P(s.subChecks.example) + sources(s.subChecks.sources) +
-      choicesBlock(L, s.choices, 'framework-design-choices') : '') +
-    h(L, 'The compass card', 'compass-card') + P(s.cardNote) + figCard() +
-    `<p><a class="btn btn-secondary" href="assets/${C.svgFiles.card}" download="${C.svgFiles.card}">${t(s.download)}</a></p>` +
+      choicesBlock(L, s.choices, 'framework-design-choices') : card) +
     sources(C.sources.perSection.compass);
 }
 function rTriageStatic(L) {
@@ -484,9 +488,10 @@ function rVendorForm(L) {
       return `<fieldset class="vq" id="vq-${n}" data-q="${n}">
 <legend><span class="vq-n">${n}.</span> ${t(q)}</legend>
 <div class="options">${p.vendorAnswers.map((ans) => `<label class="opt"><input type="radio" name="vq-${n}" value="${esc(ans)}"> ${esc(ans)}</label>`).join('')}</div>
+<div class="vq-note"><label for="vq-${n}-note">${t(p.vendorNoteLabel)} <span class="muted">${t(p.vendorOptional)}</span></label><textarea id="vq-${n}-note" name="vq-${n}-note" rows="1"></textarea></div>
 <div class="task" id="vq-${n}-task" hidden><p class="task-head">${t(p.taskIntro)}</p>
-<div class="task-fields"><label for="vq-${n}-owner">${t(p.taskOwner)}</label><input type="text" id="vq-${n}-owner" name="vq-${n}-owner" autocomplete="off" placeholder="e.g. IT manager…">
-<label for="vq-${n}-date">${t(p.taskDate)}</label><input type="date" id="vq-${n}-date" name="vq-${n}-date" autocomplete="off"></div></div>
+<div class="task-fields"><label for="vq-${n}-owner">${t(p.taskOwner)}</label><input type="text" id="vq-${n}-owner" name="vq-${n}-owner" placeholder="e.g. IT manager…">
+<label for="vq-${n}-date">${t(p.taskDate)}</label><input type="date" id="vq-${n}-date" name="vq-${n}-date"></div></div>
 </fieldset>`;
     }).join('');
     return `<section class="vendor-area" aria-labelledby="${a.id}"><div class="area-head"><p class="area-count">Area ${ai + 1} of ${C.vendor.length} · ${a.questions.length} question${a.questions.length === 1 ? '' : 's'}</p>` + h(L + 1, a.area, a.id) + (a.note ? P(a.note, 'note') : '') + `<p class="tags">${t(p.tagsLabel)} ${t(a.tags.join(', '))}</p></div><div class="area-qs">` + qs + `</div></section>`;
@@ -504,9 +509,13 @@ ${areas}
 <div class="actions">
 <button type="button" class="btn" id="vendor-csv" data-js hidden>${t(p.csvAnswers)}</button>
 <a class="btn btn-secondary" href="assets/${C.csv.file}" download="${C.csv.file}">${t(p.csvBlank)}</a>
+<button type="button" class="btn btn-secondary" id="vendor-copy" data-js hidden>${t(p.vendorCopy)}</button>
 <button type="button" class="btn btn-secondary" data-print="vendor" data-js hidden>${t(p.printChecklist)}</button>
+<button type="button" class="btn btn-secondary" id="vendor-clear" data-js hidden>${t(p.vendorClear)}</button>
+<button type="button" class="btn btn-secondary" id="vendor-undo" hidden>${t(p.vendorUndo)}</button>
 </div>
-<p class="action-status" id="vendor-status" role="status"></p></div>`;
+<p class="action-status" id="vendor-status" role="status"></p>
+<div class="copy-fallback" id="vendor-fallback" hidden></div></div>`;
 }
 function rLogForm(L) {
   const p = C.playbook;
@@ -521,7 +530,9 @@ function rLogForm(L) {
 <textarea id="${id}" name="f4" rows="3" autocomplete="off"></textarea></fieldset>`;
     }
     if (x.n === 5) {
-      return `<div class="log-field"><label for="${id}">${lbl}</label><select id="${id}" name="f5" autocomplete="off"><option value="">Choose a tier</option>${['Quick', 'Standard', 'Full'].map((v) => `<option>${v}</option>`).join('')}</select></div>`;
+      return `<div class="log-field log-f5"><label for="${id}">${lbl}</label><select id="${id}" name="f5" autocomplete="off"><option value="">Choose a tier</option>${['Quick', 'Standard', 'Full'].map((v) => `<option>${v}</option>`).join('')}</select>
+<label for="${id}-why" class="sub-label">${t(p.formF5Why)}</label>
+<textarea id="${id}-why" name="f5-why" rows="2" autocomplete="off"></textarea></div>`;
     }
     const help = x.note ? `<p class="hint" id="${id}-hint">${chip(C.chips.openQuestion, 'chip-open')} ${t(x.note)}</p>` : '';
     const control = x.n === 1
@@ -532,13 +543,14 @@ function rLogForm(L) {
   return `<form id="log-form" class="tool" action="#decision-record" novalidate>
 <button type="submit" disabled hidden></button>
 <p class="print-only print-head">Decision log record · ${t(C.meta.title)} · template</p>
-<p class="hint">${t(p.formIntro)}</p>
-<noscript><p class="note">Saving, copying and clearing the record need JavaScript. You can still type in the fields and print the page.</p></noscript>
+<p class="hint print-hide">${t(p.formIntro)}</p>
+<noscript><p class="note">Saving, copying, downloading and clearing the record need JavaScript. You can still type in the fields and print the page.</p></noscript>
 <p class="note tool-failed" hidden>${t(C.tools.failed)}</p>
 <div class="log-grid">${f.map(field).join('')}</div>
 <p class="save-state" id="log-save">${t(p.formEmpty)}</p>
 <div class="actions" data-js hidden>
 <button type="button" class="btn" id="log-copy">${t(p.formCopy)}</button>
+<button type="button" class="btn btn-secondary" id="log-download">${t(p.formDownload)}</button>
 <button type="button" class="btn btn-secondary" data-print="log">${t(p.formPrint)}</button>
 <button type="button" class="btn btn-secondary" id="log-clear">${t(p.formClear)}</button>
 <button type="button" class="btn btn-secondary" id="log-undo" hidden>${t(p.formUndo)}</button>
@@ -567,7 +579,7 @@ function rPlaybook(L, mode, opt = {}) {
     `<section class="block" aria-labelledby="five-steps">` + h(L, p.stepsHeading, 'five-steps') + steps + figTrack() + figGate() + `</section>` +
     `<section class="block" id="vendor-block" data-print-part="vendor" aria-labelledby="vendor-questions">` + h(L, p.vendorHeading, 'vendor-questions') + P(p.vendorIntro) +
     `<p>${t(p.vendorFormIntro)} <a href="${C.links.msForm}">${t(p.vendorFormLink)}</a>.</p>` +
-    (mode === 'page' ? P(p.vendorPrivacy, 'hint') : '') + vendorBlock + P(p.vendorFootnote, 'note') +
+    (mode === 'page' ? P(p.vendorPrivacy, 'hint print-hide') + P(p.vendorNoHint, 'hint print-hide') : '') + vendorBlock + P(p.vendorFootnote, 'note') +
     `<p>${t(p.toolNote)} <a href="${C.links.prototype}">${t(p.toolLink)}</a>.</p></section>` +
     `<section class="block" id="record-block" data-print-part="log" aria-labelledby="decision-record">` + h(L, p.logHeading, 'decision-record') + P(p.logIntro) + figRecord() +
     h(L + 1, 'Rules for the record', 'record-rules') + UL(p.logRules) +
@@ -703,6 +715,7 @@ ${fs}
 </fieldset>
 <p class="hint">${t(q.unsureNote)}</p>
 <div class="actions"><button type="submit" class="btn" data-js hidden disabled>${t(q.take)}</button> <button type="button" class="btn btn-secondary" id="bearing-clear" data-js hidden>${t(q.clear)}</button></div>
+<p class="bearing-near" id="bearing-near" aria-hidden="true"></p>
 </form>
 <div class="bearing-out">
 <p class="print-only print-head">${t(C.meta.title)} · bearing</p>
@@ -814,9 +827,9 @@ ${P(H.standfirst, 'lede')}
 ${P(H.audience)}
 <p class="hero-actions"><a class="btn" href="#take-a-bearing">${t(H.heroActions.primary)}</a> <a class="btn btn-secondary" href="report.html">${t(H.heroActions.secondary)}</a></p>
 <p class="front-door">${t(H.tiritiLine)} <a href="tiriti.html">${t('Read the Māori data page')}</a>. ${tiritiChip()}</p>
-<p class="draft-line">${t(C.meta.draftLine)}. ${t(C.meta.byline)}. <a href="about.html">${t(H.aboutLink)}</a>.</p>
+<p class="hero-status">${t(C.meta.draftLine)}. ${t(C.meta.byline)}. <a href="about.html">${t(H.aboutLink)}</a>.</p>
 </div>
-<div class="hero-art">${wheelSVG()}<p class="hero-art-note">${t(H.wheelNote)} <a href="model.html">${t(H.wheelLink)}</a></p></div>
+<div class="hero-art">${wheelSVG()}${wheelKey()}<p class="hero-art-note">${t(H.wheelNote)} <a href="model.html">${t(H.wheelLink)}</a></p></div>
 </div>`;
   const deliverables = `<section class="block" aria-labelledby="deliverables">${h(2, H.deliverablesHeading, 'deliverables')}
 <p class="front-door"><strong>${t(H.tiritiFirst)}:</strong> <a href="${front.page}">${t(front.title)}</a>. ${t(front.text)} ${t(H.deliverablesIntro)}</p>
@@ -830,8 +843,8 @@ ${h(3, H.alsoHeading, 'also-on-this-site')}<ul class="link-list">${H.also.map((d
     body:
       `<section class="block tool-section" id="bearing-section" data-print-part="bearing" aria-labelledby="take-a-bearing">${h(2, C.triage.heading, 'take-a-bearing')}${rBearingTool()}</section>` +
       deliverables +
-      `<section class="block" aria-labelledby="executive-summary">${h(2, H.summaryHeading, 'executive-summary')}${rSummary()}</section>` +
-      `<section class="block" aria-labelledby="why-a-compass">${h(2, H.whyHeading, 'why-a-compass')}${rWhy(3)}</section>`
+      `<section class="block" aria-labelledby="executive-summary">${h(2, H.summaryHeading, 'executive-summary')}${rSummary({ split: true })}</section>` +
+      `<section class="block" aria-labelledby="why-a-compass">${h(2, H.whyHeading, 'why-a-compass')}${rWhy(3, { split: true })}</section>`
   };
 });
 
@@ -902,7 +915,7 @@ function buildPrint(file, def) {
 }
 // meta.status opens with who prepared it; the cover gives that sentence as its byline and the rest as the note
 const STATUS = C.meta.status.match(/^(.+?\.)\s+(.+)$/s);
-function cover(e) {
+function cover(e, art = '') {
   const online = X.siteUrl + e.for;
   return `<div class="cover">
 <p class="screen-only print-note">${t(e.printNote)}</p>
@@ -911,7 +924,7 @@ function cover(e) {
 <p class="cover-sub">${t(e.subtitle)}</p>
 <p class="cover-meta">${t(STATUS[1])}<br>${t(X.onlineLabel)} <a href="${online}" data-site>${esc(online)}</a></p>
 <p class="note">${t(STATUS[2])}</p>
-<p class="docx-only note">${t(X.docxNote)}</p>
+<p class="docx-only note">${t(X.docxNote)}</p>${art ? `<div class="cover-art">${art}</div>` : ''}
 </div>`;
 }
 const refs = (e, L) => h(L, e.referencesHeading, 'references') + e.referenceGroups.map((g) => {
@@ -930,7 +943,7 @@ buildPrint(X.framework.page, () => {
     cls: 'print-doc',
     docx: e.files.find((f) => f.kind === 'docx').file,
     docxTitle: e.title,
-    hero: cover(e),
+    hero: cover(e, wheelSVG()),
     body: P(e.about, 'lede') + rCompass(2, { extras: false }) +
       `<section class="block" aria-labelledby="dimension-statements">` + h(2, tir.dimsHeading, 'dimension-statements') +
       table({ caption: tir.dimsHeading, cols: tir.dimsCols, rows: tir.dims.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1]), t(r[2])]), captionHidden: true }) +
@@ -1096,7 +1109,7 @@ reportBody = reportBody.replace(/href="([a-z]+\.html)(#[\w-]+)?"/g, (m, pg, hash
 /* ---------- assets: data.js, CSV, card SVG, favicon ---------- */
 const csvCell = (s) => (/[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s);
 const csvRows = [C.csv.blankCols];
-for (const a of C.vendor) for (const q of a.questions) csvRows.push([a.area, q, C.csv.options, C.csv.note]);
+for (const a of C.vendor) for (const q of a.questions) csvRows.push([a.area, q, C.csv.options, C.csv.note, '']);
 fs.writeFileSync(path.join(SITE, 'assets', C.csv.file), String.fromCharCode(0xfeff) + csvRows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n', 'utf8');
 
 fs.writeFileSync(path.join(SITE, 'assets', C.svgFiles.card), CARD.svg('').replace(/<span lang="mi">([^<]*)<\/span>/g, '<tspan xml:lang="mi">$1</tspan>'), 'utf8');
@@ -1117,8 +1130,8 @@ const data = {
   vendorAnswers: C.playbook.vendorAnswers,
   csv: C.csv,
   tools: C.tools,
-  log: { fields: C.playbook.logFields.map((f) => ({ n: f.n, label: f.label })), saved: C.playbook.formSaved, blocked: C.playbook.formBlocked, empty: C.playbook.formEmpty, copied: C.playbook.formCopied, cleared: C.playbook.formCleared, restored: C.playbook.formRestored, tooLong: C.playbook.formTooLong, savedNoTime: C.playbook.formSavedNoTime, alreadyEmpty: C.playbook.formAlreadyEmpty, undoHint: C.playbook.formUndoHint, copyTitle: C.playbook.formCopyTitle, f4Options: C.triage.questions[0].options },
-  vendorText: { followEmpty: C.playbook.followEmpty, owner: C.playbook.taskOwner, date: C.playbook.taskDate, notSet: C.playbook.vendorNotSet, tally: C.playbook.vendorTally, tallyUnsure: C.playbook.vendorTallyUnsure, tallyNo: C.playbook.vendorTallyNo, downloaded: C.playbook.vendorDownloaded },
+  log: { fields: C.playbook.logFields.map((f) => ({ n: f.n, label: f.label })), saved: C.playbook.formSaved, blocked: C.playbook.formBlocked, empty: C.playbook.formEmpty, copied: C.playbook.formCopied, cleared: C.playbook.formCleared, restored: C.playbook.formRestored, tooLong: C.playbook.formTooLong, savedNoTime: C.playbook.formSavedNoTime, alreadyEmpty: C.playbook.formAlreadyEmpty, undoHint: C.playbook.formUndoHint, copyTitle: C.playbook.formCopyTitle, file: C.playbook.formFile, downloaded: C.playbook.formDownloaded, fromBearing: C.playbook.formFromBearing, fromBearingKept: C.playbook.formFromBearingKept, f4Options: C.triage.questions[0].options },
+  vendorText: { followEmpty: C.playbook.followEmpty, owner: C.playbook.taskOwner, date: C.playbook.taskDate, notSet: C.playbook.vendorNotSet, tally: C.playbook.vendorTally, tallyUnsure: C.playbook.vendorTallyUnsure, tallyNo: C.playbook.vendorTallyNo, downloaded: C.playbook.vendorDownloaded, noteLabel: C.playbook.vendorNoteLabel, copyTitle: C.playbook.vendorCopyTitle, copied: C.playbook.vendorCopied, cleared: C.playbook.vendorCleared, restored: C.playbook.vendorRestored, alreadyEmpty: C.playbook.vendorAlreadyEmpty, notKept: C.playbook.vendorNotKept },
   model: { captions: C.model.captions, stops: C.model.walk.stops, walk: C.model.walk }
 };
 fs.writeFileSync(path.join(SITE, 'assets', 'data.js'), '/* Generated by build/build.mjs from src/content.json. Do not edit by hand. */\nwindow.COMPASS = ' + JSON.stringify(data) + ';\n', 'utf8');

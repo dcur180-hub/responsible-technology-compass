@@ -30,5 +30,24 @@ for (const line of rows) {
     console.log(`FAIL row ${n}: ${m} / ${s} / ${f} / client ${client}\n  want ${want.join(' | ')}\n  got  ${got.join(' | ')}`);
   }
 }
-console.log(`${rows.length - failed} of ${rows.length} triage cases pass.`);
+// The page clears a question's error mark when triage.missing() no longer lists it (Involved or Unclear alone is enough).
+const missingCases = [
+  [{ maori: 'involved' }, []],
+  [{ maori: 'unclear' }, []],
+  [{ maori: 'not' }, ['std', 'full']],
+  [{ maori: 'not', full: 'yes' }, []],
+  [{ maori: 'not', full: 'unsure' }, []],
+  [{ maori: 'not', full: 'no' }, ['std']],
+  [{ maori: 'not', std: 'yes' }, ['full']],
+  [{}, ['maori', 'std', 'full']],
+  [{ full: 'yes' }, ['maori']]
+];
+let mFailed = 0;
+for (const [a, want] of missingCases) {
+  const got = triage.missing({ maori: a.maori || null, std: a.std || null, full: a.full || null, client: null });
+  if (got.join(' ') !== want.join(' ')) { mFailed++; console.log(`FAIL missing(${JSON.stringify(a)}): want [${want}] got [${got}]`); }
+}
+failed += mFailed;
+console.log(`${missingCases.length - mFailed} of ${missingCases.length} missing-answer cases pass.`);
+console.log(`${rows.length - (failed - mFailed)} of ${rows.length} triage cases pass.`);
 process.exit(failed ? 1 : 0);

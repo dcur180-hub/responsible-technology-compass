@@ -441,7 +441,8 @@
       "whyUnsure": {
         "standard": "You answered Unsure on the Standard triggers: personal information, heavy reliance on one supplier, or material energy or hardware impacts.",
         "full": "You answered Unsure on the Full triggers: serious or hard-to-reverse harm, decisions about people (eligibility, pricing, hiring, access), or biometrics."
-      }
+      },
+      "startRecord": "Start a decision log record with this bearing"
     },
     "copyTemplate": [
       "Responsible Technology Compass · bearing · {date}",
@@ -1728,8 +1729,8 @@
     "vendorIntro": "Six areas, asked at Evaluate: five for every decision, and a sixth on Māori data whenever the Māori data trigger is involved or unclear. Answer each question Yes, No, Unsure or N/A.",
     "vendorFormIntro": "All six areas are also in a Microsoft Form, a prototype that a vendor can fill in, with a box in each area for evidence and gaps. Answers entered in the Form are sent to the Form’s owner.",
     "vendorFormLink": "Answer the questions in the Microsoft Form",
-    "vendorPrivacy": "Answers you give in the checklist below are not stored or sent anywhere, so they are lost when you reload or close the page. Download your answers (CSV) before you leave.",
-    "vendorNoscript": "Counting answers, the owner and date fields for Unsure answers, the follow-up list and the answers download need JavaScript, which is turned off. You can still choose answers and print the page.",
+    "vendorPrivacy": "Answers you give in the checklist below stay in this browser tab and are never sent anywhere. They survive a reload but are lost when you close the tab, so download your answers (CSV) before you leave.",
+    "vendorNoscript": "Counting answers, the owner and date fields for Unsure answers, the follow-up list, copying, clearing and the answers download need JavaScript, which is turned off. You can still choose answers, type in the answer boxes and print the page.",
     "vendorTally": "The five main areas: {main} of {mainTotal} answered. Māori data: {maori} of {maoriTotal} answered.",
     "vendorTallyUnsure": "Unsure: {n}.",
     "vendorTallyNo": "No: {n}.",
@@ -1946,7 +1947,25 @@
           "A privacy impact assessment is ‘anticipatory in nature, conducted in advance of or in parallel with the development of an initiative, rather than retrospectively’ (Clarke, 2009). The first red line applies the same rule: the assessment comes before any personal information goes into an AI tool."
         ]
       ]
-    }
+    },
+    "vendorNoHint": "A No is read against its question: no personal data is good news, but no retention policy is a gap. Note each gap in the answer box under its question; it is evidence for decision log field 7.",
+    "vendorNoteLabel": "Answer or evidence",
+    "vendorOptional": "(optional)",
+    "vendorClear": "Clear answers",
+    "vendorUndo": "Undo clear",
+    "vendorCleared": "Answers cleared. Use “Undo clear” to bring them back.",
+    "vendorRestored": "Answers restored.",
+    "vendorAlreadyEmpty": "There are no answers to clear.",
+    "vendorCopy": "Copy your answers as text",
+    "vendorCopied": "Answers copied",
+    "vendorCopyTitle": "Vendor and procurement questions: answers",
+    "vendorNotKept": "Your browser blocked storage, so these answers will be lost if you reload the page. Download them before you leave.",
+    "formDownload": "Download record (.txt)",
+    "formDownloaded": "Your record is ready as {file}.",
+    "formFile": "decision-log-record.txt",
+    "formFromBearing": "Fields 4 and 5 are filled in from your bearing.",
+    "formFromBearingKept": "A record is already saved in this browser, so your bearing was not copied into it. Clear the record to start a new one.",
+    "formF5Why": "Why the tier isn’t higher"
   },
   "examples": {
     "standfirst": "The same layout for every tier: a decision, its outcome, the conditions and the review cadence. Depth is the only thing that changes. All three are examples written by the team to show the tiers at work; none is a real client decision.",
@@ -2983,6 +3002,7 @@
       "Area",
       "Question",
       "Answer",
+      "Answer or evidence",
       "Task owner (role title)",
       "Task due date"
     ],
@@ -2990,7 +3010,8 @@
       "Area",
       "Question",
       "Answer options",
-      "Note"
+      "Note",
+      "Answer or evidence"
     ],
     "options": "Yes / No / Unsure / N/A",
     "note": "each Unsure becomes a task with an owner and a date",

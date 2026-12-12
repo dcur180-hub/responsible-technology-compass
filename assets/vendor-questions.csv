@@ -1,21 +1,21 @@
-﻿Area,Question,Answer options,Note
-"Data, privacy and security",Does the technology collect or process personal data?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Data, privacy and security",Is personal data stored or processed overseas?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Data, privacy and security",Is there a documented data retention and deletion policy?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Data, privacy and security","Are security, safety and reliability controls documented?",Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Energy, carbon and e-waste",Do you measure the energy consumption of the technology?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Energy, carbon and e-waste",Can you provide information about associated carbon emissions?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Energy, carbon and e-waste",Do you have a hardware reuse or e-waste management policy?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Labour, supply chain and accessibility",Do you assess labour risks in your supply chain?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Labour, supply chain and accessibility",Do you have a supplier code of conduct?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Labour, supply chain and accessibility",Can you provide supporting evidence of supplier compliance?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-"Labour, supply chain and accessibility",Has the technology been assessed for accessibility?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-AI and human oversight,Does the technology use AI or automated decision-making?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-AI and human oversight,Do you conduct bias testing where applicable?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-AI and human oversight,Can you provide information about training data and human oversight?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-Exit,"If we stop using the service, can we export our data, confirm its deletion (including backups) and get support during the transition?",Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-Māori data,"Does your product store, process or train on Māori data, and where?",Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-Māori data,"Can Māori data be identified, exported and permanently deleted on request?",Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-Māori data,Was any training data gathered with consent?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-Māori data,How are credit and benefit returned to the people the data comes from?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
-Māori data,Who in your company is accountable for Māori data?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date
+﻿Area,Question,Answer options,Note,Answer or evidence
+"Data, privacy and security",Does the technology collect or process personal data?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Data, privacy and security",Is personal data stored or processed overseas?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Data, privacy and security",Is there a documented data retention and deletion policy?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Data, privacy and security","Are security, safety and reliability controls documented?",Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Energy, carbon and e-waste",Do you measure the energy consumption of the technology?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Energy, carbon and e-waste",Can you provide information about associated carbon emissions?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Energy, carbon and e-waste",Do you have a hardware reuse or e-waste management policy?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Labour, supply chain and accessibility",Do you assess labour risks in your supply chain?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Labour, supply chain and accessibility",Do you have a supplier code of conduct?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Labour, supply chain and accessibility",Can you provide supporting evidence of supplier compliance?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+"Labour, supply chain and accessibility",Has the technology been assessed for accessibility?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+AI and human oversight,Does the technology use AI or automated decision-making?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+AI and human oversight,Do you conduct bias testing where applicable?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+AI and human oversight,Can you provide information about training data and human oversight?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+Exit,"If we stop using the service, can we export our data, confirm its deletion (including backups) and get support during the transition?",Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+Māori data,"Does your product store, process or train on Māori data, and where?",Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+Māori data,"Can Māori data be identified, exported and permanently deleted on request?",Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+Māori data,Was any training data gathered with consent?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+Māori data,How are credit and benefit returned to the people the data comes from?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,
+Māori data,Who in your company is accountable for Māori data?,Yes / No / Unsure / N/A,each Unsure becomes a task with an owner and a date,

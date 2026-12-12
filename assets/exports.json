@@ -1,18 +1,18 @@
 {
   "print-framework.html": {
-    "hash": "2e9fa17950726b6f2374b7d5fa0edb20336f3fd2943dfac68eaf510c8e18679b",
+    "hash": "27aa758dba746f41cc4be8a2029816b32d365fd31a3689c11477ae4a3e2d6637",
     "files": [
       "compass-framework.pdf"
     ]
   },
   "print-playbook.html": {
-    "hash": "44cf0312b37e1f7bf1809fb5a3b21d187f997db68baefe42bf7adfa88db3acfc",
+    "hash": "1f52f2d0d997a8840d009a80b1b6ab997a1ffa1b68d702dbbfa7af4c9df1cf88",
     "files": [
       "implementation-playbook.pdf"
     ]
   },
   "print-poster.html": {
-    "hash": "48fe15197c2cefd7b078ff3bd595ef6700125d2695a73fe273d91571f6737be6",
+    "hash": "9819baf2df904882ea6c134bbe55ba3b5bfbfce0fe398d6aacaa5d510a5bc999",
     "files": [
       "visual-compass-model-poster-a3.pdf",
       "visual-compass-model-poster.png"

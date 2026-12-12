@@ -1,6 +1,7 @@
 /* Responsible Technology Compass: the interactive tools.
    Everything readable is already in the HTML; this file adds the bearing, wheel views,
-   walk-through, vendor tally and CSV, decision record saving, copy and print. */
+   walk-through, vendor tally, copy and CSV, decision record saving, copy and print, and the phone menu.
+   Nothing typed into a tool leaves the browser: no request is ever made. */
 (function () {
   'use strict';
 
@@ -52,7 +53,7 @@
     if (!el) return;
     hush(el);
     timers[el.id + ':show'] = window.setTimeout(function () { el.innerHTML = html(msg); }, 50);
-    if (!keep) timers[el.id] = window.setTimeout(function () { el.textContent = ''; }, 4000);
+    if (!keep) timers[el.id] = window.setTimeout(function () { el.textContent = ''; }, 5000);
   }
   function copyText(text, statusEl, okMsg, fallbackEl) {
     function fallback() {
@@ -66,13 +67,14 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        if (fallbackEl) fallbackEl.hidden = true;
+        if (fallbackEl) { fallbackEl.hidden = true; fallbackEl.textContent = ''; }
         say(statusEl, okMsg);
       }, fallback);
     } else {
       fallback();
     }
   }
+  // A file made in the browser from what is on the page; nothing is uploaded.
   function download(name, text, type) {
     var blob = new Blob([text], { type: type });
     var url = URL.createObjectURL(blob);
@@ -86,18 +88,56 @@
   }
   function csvCell(s) {
     s = String(s == null ? '' : s);
-    if (/^[=+\-@\t]/.test(s)) s = "'" + s; // stop spreadsheet formulas
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // stop spreadsheet formulas
     return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
+  // Text boxes grow with what is typed in them (a phone has no usable resize handle).
+  function grow(el) {
+    if (!el || el.tagName !== 'TEXTAREA' || !el.isConnected) return;
+    el.style.height = 'auto';
+    if (el.scrollHeight) el.style.height = (el.scrollHeight + 2) + 'px';
+  }
+  // The bearing handed from "Take a bearing" to the decision log form (kept for a few minutes at most, removed when read).
+  var BEARING_KEY = 'compass:bearing';
+  function handBearing(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-bearing-tier]') : null;
+    if (!a) return;
+    try {
+      window.localStorage.setItem(BEARING_KEY, JSON.stringify({ tier: a.getAttribute('data-bearing-tier'), maori: a.getAttribute('data-bearing-maori'), at: Date.now() }));
+    } catch (err) { /* storage blocked: the record opens without the bearing */ }
+  }
+  function storage(kind) {
+    try { var s = window[kind]; var k = 'compass:test'; s.setItem(k, '1'); s.removeItem(k); return s; } catch (e) { return null; }
+  }
+  function isFull(e) { return !!e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014); }
+  // Read and write every named control of a form as one plain object.
+  function readForm(form) {
+    var o = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.type === 'submit' || el.type === 'button') return;
+      if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; } else o[el.name] = el.value;
+    });
+    return o;
+  }
+  function writeForm(form, o) {
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.type === 'submit' || el.type === 'button') return;
+      if (el.type === 'radio') el.checked = o[el.name] === el.value;
+      else el.value = typeof o[el.name] === 'string' ? o[el.name] : '';
+    });
+  }
+  function isEmpty(o) { return !Object.keys(o).some(function (k) { return o[k] && String(o[k]).trim(); }); }
 
   /* ---------- print ---------- */
   var openedForPrint = [];
+  // Typed text prints in full as plain text (a text box would cut it off).
   function fillPrintValues() {
-    $$('#log-form textarea, #log-form input[type="text"]').forEach(function (el) {
+    $$('#log-form textarea, #log-form input[type="text"], #vendor-form textarea').forEach(function (el) {
       var pv = el.nextElementSibling;
       if (!pv || !pv.classList.contains('print-value')) {
         pv = document.createElement('div');
         pv.className = 'print-value';
+        pv.setAttribute('aria-hidden', 'true');
         el.parentNode.insertBefore(pv, el.nextSibling);
       }
       pv.textContent = el.value || ' ';
@@ -106,6 +146,8 @@
   window.addEventListener('beforeprint', function () {
     $$('details:not([open])').forEach(function (d) { d.open = true; openedForPrint.push(d); });
     fillPrintValues();
+    // an empty date box prints blank, not as dd/mm/yyyy
+    $$('input[type="date"]').forEach(function (el) { el.classList.toggle('is-empty', !el.value); });
   });
   window.addEventListener('afterprint', function () {
     openedForPrint.forEach(function (d) { d.open = false; });
@@ -120,6 +162,22 @@
     else root.removeAttribute('data-print-mode');
     window.print();
   });
+
+  /* ---------- the phone menu: Escape or a tap outside closes it ---------- */
+  function initMenu() {
+    var menu = $('.nav-menu');
+    if (!menu) return;
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        var s = menu.querySelector('summary');
+        if (s) s.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+  }
 
   /* ---------- take a bearing ---------- */
   function tierGlyph(level) {
@@ -136,8 +194,10 @@
     if (!form) return;
     if (!T || !D.triage) { unavailable($('#bearing-section')); return; }
     var card = $('#bearing-result');
+    if (card) { card.addEventListener('click', handBearing); card.addEventListener('auxclick', handBearing); }
     var empty = $('#bearing-empty');
     var status = $('#bearing-status');
+    var near = $('#bearing-near'); // the same short message under the buttons, for narrow screens
     var fb = $('#bearing-fallback');
     var C = D.triage.card;
     var state = { shown: false, preset: null, last: null, incomplete: false };
@@ -147,6 +207,8 @@
     function setRadio(name, v) { $$('input[name="' + name + '"]', form).forEach(function (r) { r.checked = r.value === v; }); }
     function firstRadio(name) { return form.querySelector('input[name="' + name + '"]'); }
     function preset(id) { return (D.presets || []).filter(function (p) { return p.id === id; })[0] || null; }
+    function tell(msg, keep) { say(status, msg, keep); say(near, msg, keep); }
+    function untell() { hush(status); hush(near); }
     function clearError(key) {
       var fs = $('#q-' + key), e = $('#err-' + key);
       fs.removeAttribute('aria-invalid');
@@ -174,7 +236,7 @@
     }
     function clearStatus() {
       state.incomplete = false;
-      hush(status);
+      untell();
     }
     function list(items) { return '<ul>' + items.map(function (x) { return '<li>' + html(x) + '</li>'; }).join('') + '</ul>'; }
     function row(label, body) { return '<div><dt>' + html(label) + '</dt><dd>' + body + '</dd></div>'; }
@@ -203,9 +265,16 @@
       var p = preset(state.preset);
       var ill = p && p.illustrative && r.tier === 'full';
       var maoriLine = r.held ? C.maoriLines.held : C.maoriLines.clear;
+      // What to do next sits under the heading, so it is in view without scrolling the card.
       card.innerHTML =
         '<h3 id="bearing-heading" tabindex="-1">' + tierGlyph(r.level) + '<span>' + html(C.headerPrefix + ': ' + tier.name) +
         (ill ? ' <span class="ill">' + html(C.illustrative) + '</span>' : '') + '</span></h3>' +
+        '<div class="bearing-next">' +
+        '<p class="bearing-links"><a href="playbook.html#fill-in-a-record" data-bearing-tier="' + r.tier + '" data-bearing-maori="' + r.maori + '">' + html(C.startRecord) + '</a>' +
+        '<a href="playbook.html#tier-' + r.tier + '">' + html(fill(C.openPlaybook, { tier: tier.name })) + '</a>' +
+        '<a href="examples.html#' + D.examples[r.tier] + '">' + html(fill(C.seeExample, { tier: tier.name })) + '</a></p>' +
+        '<div class="actions"><button type="button" class="btn btn-secondary" id="bearing-copy">' + html(C.copy) + '</button>' +
+        '<button type="button" class="btn btn-secondary" data-print="bearing">' + html(C.print) + '</button></div></div>' +
         '<dl class="bearing-rows">' +
         row(C.why, list(why)) +
         row(C.buildUp, html(tier.adds)) +
@@ -213,11 +282,7 @@
         row(C.review, html(tier.review)) +
         row(C.redLines, list(reds) + (r.held ? '<p>' + html(C.maoriRedMore) + ' <a href="tiriti.html#maori-red-lines">' + html('Read the red lines for Māori data') + '</a>.</p>' : '')) +
         row(C.maori, html(maoriLine)) +
-        '</dl>' +
-        '<p class="bearing-links"><a href="examples.html#' + D.examples[r.tier] + '">' + html(fill(C.seeExample, { tier: tier.name })) + '</a>' +
-        '<a href="playbook.html#tier-' + r.tier + '">' + html(fill(C.openPlaybook, { tier: tier.name })) + '</a></p>' +
-        '<div class="actions"><button type="button" class="btn btn-secondary" id="bearing-copy">' + html(C.copy) + '</button>' +
-        '<button type="button" class="btn btn-secondary" data-print="bearing">' + html(C.print) + '</button></div>';
+        '</dl>';
       card.setAttribute('data-tier', r.tier);
       card.hidden = false;
       empty.hidden = true;
@@ -254,7 +319,7 @@
       if (val('maori')) {
         setPrompt(null);
         take(true);
-        if (state.shown) say(status, fill(D.triage.presetDone, { label: p.label }) + boxCleared);
+        if (state.shown) tell(fill(D.triage.presetDone, { label: p.label }) + boxCleared);
       } else {
         hideCard();
         clearStatus();
@@ -270,25 +335,34 @@
     if (takeBtn) takeBtn.disabled = false;
     form.addEventListener('change', function (e) {
       var n = e.target.name;
-      if (n === 'maori' || n === 'std' || n === 'full') clearError(n);
+      if (n === 'maori' || n === 'std' || n === 'full') {
+        // Clear the marks on every question that no longer needs an answer (Involved alone is enough).
+        var need = T.missing(answers());
+        ['maori', 'std', 'full'].forEach(function (k) { if (k === n || need.indexOf(k) === -1) clearError(k); });
+      }
       if (n === 'maori') setPrompt(null);
-      if (n === 'full' && (val('full') === 'yes' || val('full') === 'unsure')) clearError('std');
       // The client request does not change the example, so an illustrative example keeps its label.
       if (n === 'std' || n === 'full') state.preset = null;
       if (state.shown) {
         var r = T.bearing(answers());
         if (r.ready) {
           render(r);
-          say(status, C.changed + ' ' + C.headerPrefix + ': ' + D.tiers[r.tier].name + '.');
+          tell(C.changed + ' ' + C.headerPrefix + ': ' + D.tiers[r.tier].name + '.');
         } else {
           hideCard();
           r.missing.forEach(showError);
           state.incomplete = true;
-          say(status, C.incomplete, true);
+          tell(C.incomplete, true);
         }
-      } else if (state.incomplete && T.bearing(answers()).ready) {
-        ['maori', 'std', 'full'].forEach(clearError);
-        clearStatus();
+      } else if (state.incomplete) {
+        // The answers are complete again: bring the bearing back, as it was updating before.
+        var r2 = T.bearing(answers());
+        if (r2.ready) {
+          ['maori', 'std', 'full'].forEach(clearError);
+          state.incomplete = false;
+          render(r2);
+          tell(C.changed + ' ' + C.headerPrefix + ': ' + D.tiers[r2.tier].name + '.');
+        }
       }
     });
     card.addEventListener('click', function (e) {
@@ -318,8 +392,18 @@
         firstRadio('maori').focus();
       });
     }
+    // A link from the examples page (index.html?preset=video#take-a-bearing). It runs after the browser's own
+    // jump to the heading, so the focus it sets is kept, and the address loses the preset so a reload does not repeat it.
     var m = /[?&]preset=([\w-]+)/.exec(window.location.search);
-    if (m) applyPreset(m[1]);
+    if (m) {
+      var run = function () {
+        window.setTimeout(function () {
+          applyPreset(m[1]);
+          try { window.history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) { /* file:// */ }
+        }, 0);
+      };
+      if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+    }
   }
 
   /* ---------- the wheel: tier views and the walk-through ---------- */
@@ -327,18 +411,33 @@
     var svg = $('svg.wheel');
     var views = $('#wheel-views');
     if (!svg || !views) return;
-    if (!D.model) { views.hidden = true; var wc = $('.walk-controls'); if (wc) wc.hidden = true; return; }
+    var wc = $('.walk-controls');
+    if (!D.model) { views.hidden = true; if (wc) wc.hidden = true; return; }
     var cap = $('#wheel-caption');
     views.addEventListener('change', function (e) {
       if (e.target.name !== 'wheel-view') return;
       svg.setAttribute('data-tier', e.target.value);
       cap.innerHTML = html(D.model.captions[e.target.value]);
     });
+    // Back or a restored tab can bring back a checked view: keep the wheel in step with it.
+    function syncView() {
+      var on = views.querySelector('input[name="wheel-view"]:checked');
+      var v = on ? on.value : 'none';
+      svg.setAttribute('data-tier', v);
+      if (cap && D.model.captions[v]) cap.innerHTML = html(D.model.captions[v]);
+    }
+    syncView();
+    window.addEventListener('pageshow', syncView);
 
     var W = D.model.walk, stops = D.model.stops, n = stops.length;
     var prev = $('#walk-prev'), next = $('#walk-next'), st = $('#walk-status');
+    if (!prev || !next || !wc) return;
     var parts = ['hub', 'triage', 'rings', 'wider', 'hub'];
     var at = 0;
+    function wheelInView() {
+      var b = svg.getBoundingClientRect(), bar = wc.getBoundingClientRect();
+      return b.top >= 0 && b.bottom <= Math.min(window.innerHeight, bar.top + 1);
+    }
     function go(i) {
       at = i;
       $$('#walk-list > li').forEach(function (li, k) {
@@ -350,11 +449,16 @@
       if (wasPrev && prev.disabled) next.focus();
       next.textContent = i === 0 ? W.start : (i === n ? W.end : W.next);
       st.innerHTML = i ? html('Stop ' + i + ' of ' + n + ': ' + stops[i - 1].label + '. ' + stops[i - 1].text) : '';
+      // While walking, the buttons and the stop text stay at the foot of the screen and the wheel is brought into view.
+      wc.classList.toggle('is-walking', i > 0);
+      if (i > 0) {
+        if (!wheelInView()) svg.scrollIntoView({ block: 'start' });
+      } else {
+        wc.scrollIntoView({ block: 'nearest' });
+      }
     }
-    if (prev && next) {
-      next.addEventListener('click', function () { go(at === n ? 0 : at + 1); });
-      prev.addEventListener('click', function () { if (at > 1) go(at - 1); });
-    }
+    next.addEventListener('click', function () { go(at === n ? 0 : at + 1); });
+    prev.addEventListener('click', function () { if (at > 1) go(at - 1); });
   }
 
   /* ---------- vendor questions ---------- */
@@ -362,6 +466,7 @@
     var form = $('#vendor-form');
     if (!form) return;
     if (!D.vendor || !D.vendorText) { unavailable($('#vendor-block')); return; }
+    var V = D.vendorText;
     var flat = [], maoriArea = 0;
     D.vendor.forEach(function (a, ai) {
       if (a.id === 'vendor-maori') maoriArea = ai + 1;
@@ -372,6 +477,8 @@
     var progress = $('#vendor-progress');
     var list = $('#vendor-followups');
     var status = $('#vendor-status');
+    var undo = $('#vendor-undo'), clr = $('#vendor-clear');
+    var fbk = $('#vendor-fallback');
     function ans(i) { var el = form.querySelector('input[name="vq-' + (i + 1) + '"]:checked'); return el ? el.value : ''; }
     function field(i, k) { var el = $('#vq-' + (i + 1) + '-' + k); return el ? el.value.trim() : ''; }
     function niceDate(v) {
@@ -385,9 +492,9 @@
         if (ans(i) !== 'Unsure') return;
         var owner = field(i, 'owner'), date = field(i, 'date');
         items.push('<li><a href="#vq-' + (i + 1) + '">' + html(x.area + ': ' + x.q) + '</a> <span class="muted">' +
-          html(D.vendorText.owner + ': ' + (owner || D.vendorText.notSet) + '. ' + D.vendorText.date + ': ' + (date ? niceDate(date) : D.vendorText.notSet) + '.') + '</span></li>');
+          html(V.owner + ': ' + (owner || V.notSet) + '. ' + V.date + ': ' + (date ? niceDate(date) : V.notSet) + '.') + '</span></li>');
       });
-      var out = items.length ? items.join('') : '<li class="muted">' + html(D.vendorText.followEmpty) + '</li>';
+      var out = items.length ? items.join('') : '<li class="muted">' + html(V.followEmpty) + '</li>';
       // Rebuild only when something changed: a rebuild on blur would swallow a click on a link.
       if (out !== shown) { list.innerHTML = out; shown = out; }
     }
@@ -402,7 +509,6 @@
         var task = $('#vq-' + (i + 1) + '-task');
         if (task) task.hidden = a !== 'Unsure';
       });
-      var V = D.vendorText;
       var text = fill(V.tally, { main: main, mainTotal: total - maoriTotal, n: maoriArea, maori: maori, maoriTotal: maoriTotal });
       if (unsure) text += ' ' + fill(V.tallyUnsure, { n: unsure });
       if (no) text += ' ' + fill(V.tallyNo, { n: no });
@@ -410,23 +516,109 @@
       tally.innerHTML = html(text);
       followups();
     }
-    form.addEventListener('change', function (e) { if (/^vq-\d+$/.test(e.target.name)) update(); else followups(); });
-    form.addEventListener('input', function (e) { if (e.target.type !== 'radio') followups(); });
+
+    // Answers are kept for this browser tab only (sessionStorage), so a reload or Back keeps them; closing the tab ends them.
+    var KEY = 'compass:vendor:v1';
+    var store = storage('sessionStorage');
+    var snapshot = null, timer = null;
+    function save() {
+      if (!store) return;
+      var o = readForm(form);
+      try {
+        if (isEmpty(o)) store.removeItem(KEY);
+        else store.setItem(KEY, JSON.stringify({ v: 1, fields: o }));
+      } catch (e) {
+        if (isFull(e)) { try { store.removeItem(KEY); } catch (e2) { /* storage blocked */ } }
+        say(status, V.notKept, true);
+      }
+    }
+    function restore() {
+      if (!store) return false;
+      var d = null;
+      try { d = JSON.parse(store.getItem(KEY) || 'null'); } catch (e) { d = null; }
+      if (d && d.v === 1 && d.fields && typeof d.fields === 'object') { writeForm(form, d.fields); return true; }
+      try { store.removeItem(KEY); } catch (e) { /* storage blocked */ }
+      return false;
+    }
+    function edited(e) {
+      if (e && e.target && e.target.tagName === 'TEXTAREA') grow(e.target);
+      // Undo stays offered after a clear: typing does not throw the old answers away.
+      if (fbk) { fbk.hidden = true; fbk.textContent = ''; }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { timer = null; save(); }, 300);
+    }
+    function flush() { if (timer === null) return; window.clearTimeout(timer); timer = null; save(); }
+    function growAll() { $$('textarea', form).forEach(grow); }
+
+    form.addEventListener('change', function (e) { if (/^vq-\d+$/.test(e.target.name)) update(); else followups(); edited(e); });
+    form.addEventListener('input', function (e) { if (e.target.type !== 'radio') followups(); edited(e); });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
-    // Count answers the browser filled back in (Back, a restored tab).
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
+    if (!restore()) save(); // keep what the browser filled back in, if anything
+    if (!store) say(status, V.notKept, true);
     update();
-    window.addEventListener('pageshow', update);
+    growAll();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { update(); growAll(); } });
+
+    function noteText(i) { return field(i, 'note'); }
     var btn = $('#vendor-csv');
     if (btn) {
       btn.addEventListener('click', function () {
         var rows = [D.csv.cols];
         flat.forEach(function (x, i) {
           var a = ans(i);
-          rows.push([x.area, x.q, a, a === 'Unsure' ? field(i, 'owner') : '', a === 'Unsure' ? field(i, 'date') : '']);
+          rows.push([x.area, x.q, a, noteText(i), a === 'Unsure' ? field(i, 'owner') : '', a === 'Unsure' ? field(i, 'date') : '']);
         });
         var text = String.fromCharCode(0xfeff) + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
         download(D.csv.answersFile, text, 'text/csv;charset=utf-8');
-        say(status, fill(D.vendorText.downloaded, { file: D.csv.answersFile }));
+        say(status, fill(V.downloaded, { file: D.csv.answersFile }));
+      });
+    }
+    var copyBtn = $('#vendor-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var lines = [V.copyTitle + ' · ' + D.title + ' · ' + today(), ''];
+        var area = null;
+        flat.forEach(function (x, i) {
+          if (x.area !== area) { if (area !== null) lines.push(''); area = x.area; lines.push(x.area); }
+          var a = ans(i), note = noteText(i);
+          lines.push((i + 1) + '. ' + x.q + ' ' + (a || '—'));
+          if (note) lines.push('   ' + V.noteLabel + ': ' + note.replace(/\r?\n/g, '\n   '));
+          if (a === 'Unsure') {
+            var owner = field(i, 'owner'), date = field(i, 'date');
+            lines.push('   ' + V.owner + ': ' + (owner || V.notSet) + '. ' + V.date + ': ' + (date ? niceDate(date) : V.notSet) + '.');
+          }
+        });
+        copyText(lines.join('\n'), status, V.copied, fbk);
+      });
+    }
+    if (clr && undo) {
+      clr.addEventListener('click', function () {
+        var o = readForm(form);
+        if (isEmpty(o)) { writeForm(form, {}); save(); update(); growAll(); say(status, V.alreadyEmpty); return; }
+        writeForm(form, {});
+        save();
+        update();
+        growAll();
+        if (fbk) { fbk.hidden = true; fbk.textContent = ''; }
+        snapshot = o;
+        undo.hidden = false;
+        say(status, V.cleared, true);
+      });
+      undo.addEventListener('click', function () {
+        if (!snapshot) return;
+        // Keep anything typed since the clear in places the old answers left empty.
+        var cur = readForm(form);
+        Object.keys(cur).forEach(function (k) { if (cur[k] && !snapshot[k]) snapshot[k] = cur[k]; });
+        writeForm(form, snapshot);
+        save();
+        update();
+        growAll();
+        snapshot = null;
+        undo.hidden = true;
+        clr.focus();
+        say(status, V.restored);
       });
     }
   }
@@ -457,6 +649,7 @@
     var obs = new IntersectionObserver(queue, { rootMargin: '0px 0px -65% 0px' });
     heads.forEach(function (h) { if (h) obs.observe(h); });
     window.addEventListener('scrollend', queue, { passive: true });
+    window.addEventListener('scroll', function () { window.clearTimeout(timers.rail); timers.rail = window.setTimeout(queue, 120); }, { passive: true });
   }
 
   /* ---------- decision record ---------- */
@@ -469,22 +662,8 @@
     var snapshot = null, timer = null, fbk = $('#log-fallback');
     function hideFallback() { if (fbk) { fbk.hidden = true; fbk.textContent = ''; } }
     function stamp(d) { return fmt(d, { dateStyle: 'medium', timeStyle: 'short' }); }
-    function read() {
-      var o = {};
-      Array.prototype.forEach.call(form.elements, function (el) {
-        if (!el.name) return;
-        if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; } else o[el.name] = el.value;
-      });
-      return o;
-    }
-    function write(o) {
-      Array.prototype.forEach.call(form.elements, function (el) {
-        if (!el.name) return;
-        if (el.type === 'radio') el.checked = o[el.name] === el.value;
-        else el.value = typeof o[el.name] === 'string' ? o[el.name] : '';
-      });
-    }
-    function isEmpty(o) { return !Object.keys(o).some(function (k) { return o[k] && String(o[k]).trim(); }); }
+    function read() { return readForm(form); }
+    function write(o) { writeForm(form, o); $$('textarea', form).forEach(grow); }
     function save() {
       var o = read();
       try {
@@ -493,12 +672,12 @@
         saveEl.textContent = fill(D.log.saved, { time: stamp(new Date()) });
       } catch (e) {
         // A full store is not a blocked one: say so, and drop the older copy so it does not come back.
-        var full = e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
+        var full = isFull(e);
         if (full) { try { window.localStorage.removeItem(KEY); } catch (e2) { /* storage blocked */ } }
         saveEl.textContent = full ? D.log.tooLong : D.log.blocked;
       }
     }
-    var raw = null, d = null;
+    var raw = null, d = null, had = false;
     try {
       raw = window.localStorage.getItem(KEY);
     } catch (e) {
@@ -508,6 +687,7 @@
       try { d = JSON.parse(raw); } catch (e) { d = null; }
       if (d && d.v === 1 && d.fields && typeof d.fields === 'object') {
         write(d.fields);
+        had = !isEmpty(d.fields);
         var when = new Date(d.saved);
         saveEl.textContent = isNaN(when.getTime()) ? D.log.savedNoTime : fill(D.log.saved, { time: stamp(when) });
       } else {
@@ -515,10 +695,35 @@
         try { window.localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
       }
     }
-    function edited() {
-      if (snapshot) hush(status);
-      undo.hidden = true;
-      snapshot = null;
+    $$('textarea', form).forEach(grow);
+    // Arriving from a bearing: the bearing tool leaves the tier and the Māori data answer in this browser's storage when its
+    // record link is used. They never go in the page address, so nothing a reader answers is sent to the web host.
+    var handed = null;
+    try {
+      var rawBearing = window.localStorage.getItem(BEARING_KEY);
+      if (rawBearing) {
+        window.localStorage.removeItem(BEARING_KEY);
+        var hb = JSON.parse(rawBearing);
+        if (hb && window.location.hash === '#fill-in-a-record' && Date.now() - hb.at < 300000) handed = hb;
+      }
+    } catch (e3) { handed = null; }
+    var mt = handed && /^(quick|standard|full)$/.test(handed.tier) ? [null, handed.tier] : null;
+    var mm = handed && /^(involved|not|unclear)$/.test(handed.maori) ? [null, handed.maori] : null;
+    if (mt || mm) {
+      if (had) {
+        say(status, D.log.fromBearingKept, true);
+      } else {
+        var o = read();
+        if (mt) o.f5 = D.tiers[mt[1]] ? D.tiers[mt[1]].name : '';
+        if (mm) o['f4-answer'] = mm[1];
+        write(o);
+        save();
+        say(status, D.log.fromBearing, true);
+      }
+    }
+    function edited(e) {
+      if (e && e.target && e.target.tagName === 'TEXTAREA') grow(e.target);
+      // Undo stays offered after a clear: one keystroke must not throw the old record away.
       hideFallback();
       window.clearTimeout(timer);
       timer = window.setTimeout(function () { timer = null; save(); }, 400);
@@ -535,7 +740,7 @@
     window.addEventListener('pagehide', flush);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
-    $('#log-copy').addEventListener('click', function () {
+    function asText() {
       var o = read();
       var lines = [D.log.copyTitle + ' · ' + D.title, ''];
       D.log.fields.forEach(function (f) {
@@ -544,13 +749,25 @@
           var a = (D.log.f4Options.filter(function (x) { return x[0] === o['f4-answer']; })[0] || [null, ''])[1];
           v = [a, v].filter(Boolean).join('. ');
         }
+        if (f.n === 5) v = [v, (o['f5-why'] || '').trim()].filter(Boolean).join(': ');
         lines.push(f.n + '. ' + f.label.charAt(0).toUpperCase() + f.label.slice(1) + ': ' + (v || '—'));
       });
-      copyText(lines.join('\n'), status, D.log.copied, $('#log-fallback'));
+      return lines.join('\n');
+    }
+    $('#log-copy').addEventListener('click', function () {
+      copyText(asText(), status, D.log.copied, fbk);
     });
+    var dl = $('#log-download');
+    if (dl) {
+      dl.addEventListener('click', function () {
+        download(D.log.file, String.fromCharCode(0xfeff) + asText().replace(/\n/g, '\r\n') + '\r\n', 'text/plain;charset=utf-8');
+        say(status, fill(D.log.downloaded, { file: D.log.file }));
+      });
+    }
     clear.addEventListener('click', function () {
       var o = read();
-      if (isEmpty(o)) { say(status, D.log.alreadyEmpty); return; }
+      // Spaces alone count as empty, but they are cleared too.
+      if (isEmpty(o)) { write({}); save(); say(status, D.log.alreadyEmpty); return; }
       write({});
       save();
       hideFallback();
@@ -560,6 +777,9 @@
     });
     undo.addEventListener('click', function () {
       if (!snapshot) return;
+      // Keep anything typed since the clear in fields the old record left empty.
+      var cur = read();
+      Object.keys(cur).forEach(function (k) { if (cur[k] && String(cur[k]).trim() && !(snapshot[k] && String(snapshot[k]).trim())) snapshot[k] = cur[k]; });
       write(snapshot);
       save();
       snapshot = null;
@@ -569,6 +789,7 @@
     });
   }
 
+  initMenu();
   initBearing();
   initWheel();
   initVendor();

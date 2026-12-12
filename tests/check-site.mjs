@@ -289,6 +289,22 @@ if (/\[[^\]]+\]\(http:/.test(JSON.stringify(C.sources.groups))) note('src/conten
 for (const b of fs.readFileSync(path.join(SITE, 'assets/tools.js'), 'utf8').matchAll(/<button\b[^>]*>/g)) {
   if (!/\stype="button"/.test(b[0])) note('assets/tools.js', 'button built by script without type="button": ' + b[0]);
 }
+// tools (13 Dec): every vendor question has an optional answer box that reaches the answers CSV and the blank CSV; task fields are restorable after Back
+{
+  const pb = parsed['playbook.html'] ? parsed['playbook.html'].html : '';
+  const nq = (C.vendor || []).reduce((n, a) => n + a.questions.length, 0);
+  const boxes = (pb.match(/<textarea id="vq-\d+-note"/g) || []).length;
+  if (boxes !== nq) note('playbook.html', `${boxes} vendor answer boxes for ${nq} questions`);
+  if (/id="vq-\d+-(owner|date)"[^>]*autocomplete="off"/.test(pb)) note('playbook.html', 'vendor task fields have autocomplete="off", so Back loses them');
+  if (!C.csv.cols.includes('Answer or evidence')) note('src/content.json', 'csv.cols has no Answer or evidence column');
+  const blank = fs.readFileSync(path.join(SITE, 'assets', C.csv.file), 'utf8').split('\r\n')[0];
+  if (!/Answer or evidence/.test(blank)) note('assets/' + C.csv.file, 'blank CSV has no Answer or evidence column');
+  for (const id of ['vendor-copy', 'vendor-clear', 'vendor-undo', 'log-download']) if (!pb.includes(`id="${id}"`)) note('playbook.html', 'missing control #' + id);
+  // record field 5 is 'Tier, and why it isn't higher': the form needs a box for the reason, not only the tier
+  if (!/<textarea id="log-f5-why" name="f5-why"/.test(pb)) note('playbook.html', 'record field 5 has no box for why the tier is not higher');
+  // the bearing is handed to the record in browser storage, never in the address
+  if (/playbook\.html\?(tier|maori)=/.test(fs.readFileSync(path.join(SITE, 'assets', 'tools.js'), 'utf8'))) note('assets/tools.js', 'the bearing is put in the page address');
+}
 // the print running head in the stylesheet is a second copy of the draft line, which a rebuild does not update
 if (!fs.readFileSync(path.join(SITE, 'assets/site.css'), 'utf8').includes(`${C.meta.title} · ${C.meta.draftLine}`)) note('assets/site.css', 'print running head does not match meta.title and meta.draftLine');
 // the home page title says the site is for Proxima, not by it
