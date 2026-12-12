@@ -25,13 +25,6 @@ const FORBIDDEN = [
   // Sources must name the report or document: outlet and date, or model and year.
   [/News reports on Deloitte/i, 'case study source with no outlet or date'],
   [/Apple and Microsoft product environmental reports/i, 'laptop figure source with no model or year'],
-  // Names that must never appear are kept in tests/private-names.txt (one per line, not published).
-  ...(() => {
-    const f = path.join(SITE, 'tests', 'private-names.txt');
-    if (!fs.existsSync(f)) return [];
-    const names = fs.readFileSync(f, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-    return names.length ? [[new RegExp('\\b(' + names.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b'), 'private name']] : [];
-  })(),
   [/viewport-fit|generator|C2PA/i, 'vendor/provenance meta'],
   [/30 November 2026|26 Nov 2026|27 Nov 2026/, 'stale draft date'],
   // 8 Dec deck feedback: The Proxima Way is only ever The Proxima Way (Proxima's own guidance), and the 14 Nov research brief is not cited.
@@ -42,6 +35,48 @@ const MI_RE = new RegExp('(?<![\\p{L}])(' + [...C.mi].sort((a, b) => b.length - 
 
 const problems = [];
 const note = (file, msg) => problems.push(`${file}: ${msg}`);
+
+// Every page the site is meant to have. A page that is missing, or one that is not listed here, is a problem.
+const EXPECTED_PAGES = ['index.html', 'tiriti.html', 'compass.html', 'model.html', 'playbook.html', 'examples.html', 'sdgs.html', 'next.html', 'about.html', 'sources.html', 'report.html', C.exports.framework.page, C.exports.playbook.page, C.exports.model.page];
+for (const f of EXPECTED_PAGES) if (!pages.includes(f)) note(f, 'page is missing (run node build/build.mjs)');
+for (const f of pages) if (!EXPECTED_PAGES.includes(f)) note(f, 'page is not in the expected list in tests/check-site.mjs');
+for (const n of C.nav) if (!EXPECTED_PAGES.includes(n.page)) note('src/content.json', `nav links to ${n.page}, which is not a page of the site`);
+
+// People's names: an allow-list.
+// Team members are named in two blocks only: the team block (About this report, and section 11 of the report) and the author list in the report's title block.
+// The name pattern is each full name in content.json (team), each part of a name with four or more letters, and any extra names in tests/private-names.txt (one per line, not published).
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const TEAM_NAMES = (C.team || []).map((m) => m.name);
+const EXTRA_NAMES = (() => {
+  const f = path.join(SITE, 'tests', 'private-names.txt');
+  return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean) : [];
+})();
+const MEMBER_WORDS = [...new Set([...TEAM_NAMES, ...TEAM_NAMES.flatMap((n) => n.split(/\s+/)).filter((w) => w.length >= 4), ...EXTRA_NAMES])];
+const MEMBER_RE = MEMBER_WORDS.length ? new RegExp('\\b(' + MEMBER_WORDS.map(escRe).join('|') + ')\\b') : null;
+const TEAM_BLOCK = /<ul class="team-grid">[\s\S]*?<\/ul>/g;
+const AUTHOR_BLOCK = /<ul class="tb-authors">[\s\S]*?<\/ul>/g;
+const NAME_BLOCKS = { 'about.html': { team: 1, authors: 0 }, 'report.html': { team: 1, authors: 1 } };
+const memberLeak = (s) => (MEMBER_RE ? (s.match(MEMBER_RE) || [null])[0] : null);
+// The reviewer, the partner contact and the mentor are named only on the pages listed, which are the pages that named them before the acknowledgements moved, plus About this report.
+// On About this report the partner contact and the mentor are named in the acknowledgements list and nowhere else.
+const NAMED_ELSEWHERE = [
+  [/Potaua|Biasiny-Tule/, 'the reviewer', ['index.html', 'tiriti.html', 'compass.html', 'model.html', 'playbook.html', 'next.html', 'about.html', 'sources.html', 'report.html', C.exports.framework.page, C.exports.playbook.page, C.exports.model.page]],
+  [/Saskia|Verraes|Claudia|\bNisa\b/, 'the partner contact or the mentor', ['about.html', 'sources.html', 'report.html']]
+];
+const ACK_BLOCK = /<ul class="ack">[\s\S]*?<\/ul>/g;
+// No email address in any built file. No student ID either: no run of seven or more digits, and no university username (two to four letters, then three digits).
+// The live site address is left out of the username check: its host name is the hosting account's name.
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/;
+const idLeak = (s) => {
+  const text = s.split(C.exports.siteUrl).join(' ').split(C.exports.siteUrl.replace(/^https:\/\//, '')).join(' ').replace(/\?v=[0-9a-f]+/g, '');
+  return (text.match(/(?<![\w.])\d{7,}(?![\w.])/) || text.match(/\b[a-z]{2,4}\d{3}\b/) || [null])[0];
+};
+function personalData(file, s) {
+  const e = s.match(EMAIL_RE);
+  if (e) note(file, `email address: "${e[0]}"`);
+  const id = idLeak(s);
+  if (id) note(file, `looks like a student ID or username: "${id}"`);
+}
 const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)(?:="([^"]*)")?/g)].slice(1).map((m) => [m[1], m[2] ?? '']));
 
@@ -152,6 +187,22 @@ for (const f of pages) {
   if (leak) note(f, 'te reo not marked lang="mi": ' + [...new Set(leak)].join(', '));
   // forbidden strings (whole file, including attributes)
   for (const [re, label] of FORBIDDEN) { const m = html.match(re); if (m) note(f, `forbidden ${label}: "${m[0]}"`); }
+  // names, email addresses and IDs
+  {
+    const want = NAME_BLOCKS[f] || { team: 0, authors: 0 };
+    const team = (html.match(TEAM_BLOCK) || []).length, authors = (html.match(AUTHOR_BLOCK) || []).length;
+    if (team !== want.team) note(f, `${team} team block(s); expected ${want.team}`);
+    if (authors !== want.authors) note(f, `${authors} author list(s) in a title block; expected ${want.authors}`);
+    const leak = memberLeak(html.replace(TEAM_BLOCK, '').replace(AUTHOR_BLOCK, ''));
+    if (leak) note(f, `a team member's name outside the team block and the report title block: "${leak}"`);
+    for (const m of [...(html.match(TEAM_BLOCK) || []), ...(html.match(AUTHOR_BLOCK) || [])]) {
+      for (const n of TEAM_NAMES) if (!m.includes(n)) note(f, `a team block or author list does not name ${n.split(' ').map((w) => w[0]).join('')} (see team in content.json)`);
+      if (/\d{5,}|@/.test(m.replace(/\s(?:width|height)="\d+"/g, ''))) note(f, 'a team block or author list holds a long number or an @ sign');
+    }
+    for (const [re, who, allowed] of NAMED_ELSEWHERE) if (re.test(html) && !allowed.includes(f)) note(f, `names ${who}, which this page did not do before; the acknowledgements are in About this report`);
+    if (f === 'about.html' && NAMED_ELSEWHERE[1][0].test(html.replace(ACK_BLOCK, ''))) note(f, 'names the partner contact or the mentor outside the acknowledgements list');
+    personalData(f, html);
+  }
   // sources and figures
   if (!/class="sources"/.test(html) && f !== 'sources.html') note(f, 'no sources line');
   for (const fig of html.matchAll(/<figure[\s\S]*?<\/figure>/g)) {
@@ -170,6 +221,10 @@ for (const f of pages) {
 for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'assets/site.css', 'assets/vendor-questions.csv', 'assets/compass-card.svg', 'src/content.json']) {
   const s = fs.readFileSync(path.join(SITE, a), 'utf8');
   for (const [re, label] of FORBIDDEN) { const m = s.match(re); if (m) note(a, `forbidden ${label}: "${m[0]}"`); }
+  // names: in content.json the members are listed under team and nowhere else; no other asset names them
+  const leak = memberLeak(a.endsWith('content.json') ? JSON.stringify({ ...C, team: [] }) : s);
+  if (leak) note(a, `a team member's name outside team in content.json: "${leak}"`);
+  personalData(a, s);
   if (/https?:\/\/(?!www\.w3\.org)/.test(s) && !a.endsWith('content.json')) {
     const urls = s.match(/https?:\/\/[^\s"')]+/g).filter((u) => !u.startsWith('http://www.w3.org'));
     if (urls.length) note(a, 'URL in asset: ' + urls.join(', '));
@@ -272,6 +327,11 @@ for (const [key, page] of [['framework', 'compass.html'], ['model', 'model.html'
       for (const [name, xml] of Object.entries(parts)) {
         for (const [re, label] of FORBIDDEN) { const m = xml.match(re); if (m) note(`assets/${x.file} ${name}`, `forbidden ${label}: "${m[0]}"`); }
         if (LOCAL_ADDR.test(xml)) note(`assets/${x.file} ${name}`, 'contains a local address');
+        // the Word files carry no team member's name and no email address (the report, not the deliverables, names the authors)
+        const leak = memberLeak(xml);
+        if (leak) note(`assets/${x.file} ${name}`, `a team member's name: "${leak}"`);
+        const mail = xml.match(EMAIL_RE);
+        if (mail) note(`assets/${x.file} ${name}`, `email address: "${mail[0]}"`);
       }
       // te reo in a run must carry the Māori language tag, as lang="mi" does on the pages
       for (const r of (parts['word/document.xml'] || '').matchAll(/<w:r>([\s\S]*?)<\/w:r>/g)) {
@@ -310,6 +370,31 @@ for (const f of [...pages, 'assets/data.js', 'assets/exports.json', 'src/content
 // figure numbering is continuous in the report
 const nums = [...parsed['report.html'].html.matchAll(/class="fig-num">Figure&nbsp;(\d+)\./g)].map((m) => +m[1]);
 if (nums.join() !== nums.map((_, i) => i + 1).join()) note('report.html', 'figure numbers not 1..n in order: ' + nums.join(','));
+// the report reads as a report: a title block, then the numbered sections in the order of content.json, then the sources
+{
+  const html = parsed['report.html'].html;
+  const secs = [...html.matchAll(/<h2 id="([^"]+)"><span class="sec-num">(\d\d)<\/span>/g)].map((m) => m[2] + ' ' + m[1]);
+  const want = C.report.sections.map((s, i) => String(i + 1).padStart(2, '0') + ' ' + s.id);
+  if (secs.join() !== want.join()) note('report.html', 'numbered sections are not those of report.sections, in order: ' + secs.join(', '));
+  if (want.length !== 11 || want[0] !== '01 executive-summary' || want[9] !== '10 recommendations' || want[10] !== '11 about-this-report') note('src/content.json', 'report.sections is not the eleven sections from 01 Executive summary to 11 About this report');
+  if (!html.includes('<div class="page-head title-block">') || !html.includes(`<h1 id="top-heading">${C.report.title}</h1>`)) note('report.html', 'no title block with the report title');
+  if (/<div class="page-head title-block">[\s\S]*?<img\b[\s\S]*?<\/div>/.test(html.split('<section')[0])) note('report.html', 'the title block holds an image');
+  if ((html.match(/id="rec-\d+"/g) || []).length !== C.next.recs.length) note('report.html', 'the recommendations table does not have one row per recommendation');
+}
+// the statement on generative AI is printed once on About this report and once in the report, word for word, under its heading
+for (const f of ['about.html', 'report.html']) {
+  const html = parsed[f].html;
+  const n = html.split(`<p>${C.about.ai}</p>`).length - 1;
+  if (n !== 1) note(f, `the statement on generative AI appears ${n} times as written in about.ai; expected once`);
+  if (!new RegExp(`<h[23] id="how-we-used-generative-ai">${escRe(C.about.aiHeading)}</h[23]><p>`).test(html)) note(f, 'the statement on generative AI does not follow its heading');
+}
+// team photos: square, sized, lazy, with empty alt (the name beside each photo is its caption); print pages carry no photo
+for (const [f, { html }] of Object.entries(parsed)) {
+  for (const img of html.matchAll(/<img\b[^>]*class="team-photo"[^>]*>/g)) {
+    if (!/\salt=""/.test(img[0]) || !/\swidth="\d+"/.test(img[0]) || !/\sheight="\d+"/.test(img[0]) || !/\sloading="lazy"/.test(img[0])) note(f, 'team photo without empty alt, width, height or loading="lazy": ' + img[0]);
+  }
+  if (f.startsWith('print-') && /assets\/team\//.test(html)) note(f, 'a print page holds a team photo');
+}
 
 console.log(`Checked ${pages.length} pages; ${nums.length} figures in the report.`);
 if (problems.length) { console.log(problems.join('\n')); process.exit(1); }

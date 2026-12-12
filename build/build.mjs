@@ -322,15 +322,25 @@ function figHorizon() {
 
 /* ---------- section renderers (L = heading level for subsections) ---------- */
 function rSummary() {
-  return C.home.summary.map((p) => P(p)).join('\n') + figInstrument() + figMethod() + sources(C.sources.perSection.summary);
+  const H = C.home;
+  return H.summary.map((p) => P(p)).join('\n') +
+    P(H.summaryRecsLead) + OL(C.next.recs.map((r) => r.title), 'recs-short') + P(H.summaryRecsMore) +
+    figInstrument() + figMethod() + sources(C.sources.perSection.summary);
 }
 function rWhy(L) {
-  const w = C.home.why;
+  const w = C.home.why, px = w.proxima, cs = w.cases;
   return w.intro.map((p) => P(p)).join('') +
     h(L, w.asksHeading, 'what-proxima-asked-for') + UL(w.asks) +
     `<blockquote class="pull"><p>${t('‘' + w.quote.text + '’')}</p><footer>${t(w.quote.attribution)}</footer></blockquote>` +
     w.facts.map((p) => P(p)).join('') + P(w.closing) +
-    figNorth() + figGains() + sources(C.sources.perSection.why);
+    figNorth() + figGains() + sources(C.sources.perSection.why) +
+    h(L, px.heading, 'proxima-and-where-the-compass-fits') + px.text.map((p) => P(p)).join('') +
+    P(px.tableNote) +
+    table({ caption: px.tableCaption, cols: px.cols, rows: px.rows.map((r) => [{ html: `<strong>${t(r.service)}</strong> (${t(r.examples)})` }, t(r.part), t(r.why)]) }) +
+    sources(px.sources) +
+    h(L, cs.heading, 'when-technology-decisions-go-wrong') +
+    table({ caption: cs.heading, cols: cs.cols, rows: cs.rows.map((r) => [{ html: `<strong>${t(r.name)}</strong><br><span class="muted">${t(r.where)}</span>` }, t(r.what), t(r.check)]), captionHidden: true }) +
+    P(cs.closing) + sources(cs.sources);
 }
 function rTiriti(L) {
   const s = C.tiriti;
@@ -357,7 +367,7 @@ function rTiriti(L) {
     P(s.maoriRed.proposedLabel) + UL(s.maoriRed.proposed, 'redlines') +
     h(L, s.wrong.heading, 'when-things-go-wrong') + P(s.wrong.intro) +
     `<ol class="steps-plain">${s.wrong.steps.map(([a, b]) => `<li><strong>${t(a)}:</strong> ${t(b)}</li>`).join('')}</ol>` + P(s.wrong.note, 'note') +
-    h(L, s.checklist.heading, 'maori-data-checklist') + `<p>${chip(C.chips.draft)} ${t(s.checklist.intro)}</p>` +
+    h(L, s.checklist.heading, 'maori-data-checklist') + P(s.checklist.intro) +
     table({ caption: s.checklist.heading, cols: s.checklist.cols, rows: s.checklist.rows.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1]), t(r[2])]), captionHidden: true }) +
     h(L, 'Names', 'names') + P(s.names) +
     sources(C.sources.perSection.tiriti);
@@ -589,19 +599,42 @@ function rSdgs(L) {
 }
 function rNext(L) {
   const n = C.next;
+  const first = (cell) => ({ html: `<strong>${t(cell)}</strong>` });
+  const recRows = n.recs.map((r, i) => [{ html: `<strong>${i + 1}. ${t(r.title)}</strong>${r.detail ? ' ' + t(r.detail) : ''}` }, t(r.why), t(r.who), t(r.when), t(r.evidence)]);
   return P(n.standfirst, 'lede') +
-    h(L, n.timelineHeading, 'timeline') + figHorizon() +
-    h(L, n.inProgressHeading, 'in-progress') + UL(n.inProgress) +
+    h(L, n.recsHeading, 'what-we-recommend') + P(n.recsIntro) +
+    table({ caption: n.recsHeading, cols: n.recsCols, rows: recRows, cls: 'recs stack-wide', captionHidden: true, rowIds: n.recs.map((r, i) => 'rec-' + (i + 1)) }) +
+    P(n.recsClosing) +
+    h(L, n.pilotHeading, 'the-pilot') + P(n.pilotIntro) +
+    table({ caption: n.pilotHeading, cols: n.pilotCols, rows: n.pilot.map((r) => [first(r[0]), ...r.slice(1).map(t)]), captionHidden: true }) +
+    P(n.pilotTestsLead) + UL(n.pilotTests) + P(n.pilotTime) +
+    h(L, n.rolesHeading, 'who-does-what') + P(n.rolesIntro) +
+    table({ caption: n.rolesHeading, cols: n.rolesCols, rows: n.roles.map((r) => [first(r[0]), ...r.slice(1).map(t)]), captionHidden: true }) +
     h(L, n.forProximaHeading, 'for-proxima') + `<p>${chip(C.chips.openQuestion, 'chip-open')} ${t('Each of these is for Proxima to decide; this site does not resolve them.')}</p>` + UL(n.forProxima) +
     h(L, n.livingHeading, 'living-tool') + UL(n.living) +
+    h(L, n.timelineHeading, 'timeline') + figHorizon() +
     sources(C.sources.perSection.next);
+}
+// The team: photo (or an initials tile), name and university. The name beside each photo is its caption, so the image alt is empty.
+function teamGrid() {
+  return `<ul class="team-grid">${C.team.map((m) => `<li>${m.photo
+    ? `<img class="team-photo" src="assets/team/${m.photo}" alt="" width="320" height="320" loading="lazy">`
+    : `<span class="team-photo team-initials" aria-hidden="true">${esc(m.initials)}</span>`}<p class="team-name">${esc(m.name)}</p><p class="team-uni">${esc(m.university)}</p></li>`).join('')}</ul>`;
+}
+function rAbout(L) {
+  const a = C.about;
+  return P(a.standfirst, 'lede') +
+    h(L, a.workedHeading, 'how-we-worked') + a.worked.map((p) => P(p)).join('') +
+    h(L, a.limitsHeading, 'limits-of-this-work') + UL(a.limits) + sources(C.sources.perSection.about) +
+    h(L, a.teamHeading, 'the-team') + P(a.teamIntro) + teamGrid() +
+    h(L, a.ackHeading, 'acknowledgements') + P(a.ackIntro) + `<ul class="ack">${a.ack.map((x) => `<li><strong>${t(x.who)}</strong>, ${t(x.why)}</li>`).join('')}</ul>` +
+    h(L, a.aiHeading, 'how-we-used-generative-ai') + P(a.ai);
 }
 function rSources(L) {
   const s = C.sources;
   return P('Every source the site draws on, grouped. A linked title goes to the publisher’s own page. Each page also lists its own sources at the end of each section.', 'lede') +
     s.groups.map((g) => h(L, g.heading) + UL(g.items)).join('') +
-    h(L, s.ackHeading, 'acknowledgements') + P(s.acknowledgements) +
-    h(L, s.colophonHeading, 'colophon') + s.colophon.map((p) => P(p)).join('');
+    h(L, s.colophonHeading, 'colophon') + s.colophon.map((p) => P(p)).join('') + P(s.aboutPointer);
 }
 
 /* ---------- home page tool ---------- */
@@ -692,7 +725,7 @@ function page({ file, title, h1, lede = '', body, withRail = true, cls = '', her
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap header-inner">
-<a class="brand" href="index.html"><span class="brand-name">${t(C.meta.title)}</span> <span class="brand-sub">${t(C.meta.forLabel)} · ${t(C.meta.draftLine)}</span></a>
+<a class="brand" href="index.html"><span class="brand-name">${t(C.meta.title)}</span> <span class="brand-sub"><span class="brand-for">${t(C.meta.forLabel)}</span><span class="brand-sep"> · </span><span class="brand-status">${t(C.meta.draftLine)}</span></span></a>
 <nav class="nav-wide" aria-label="Site">${navList(file)}</nav>
 <details class="nav-menu"><summary>Menu</summary><nav aria-label="Site menu">${navList(file)}</nav></details>
 </div>
@@ -742,7 +775,7 @@ ${P(H.standfirst, 'lede')}
 ${P(H.audience)}
 <p class="hero-actions"><a class="btn" href="#take-a-bearing">${t(H.heroActions.primary)}</a> <a class="btn btn-secondary" href="report.html">${t(H.heroActions.secondary)}</a></p>
 <p class="front-door">${t(H.tiritiLine)} <a href="tiriti.html">${t('Read the Māori data page')}</a>. ${tiritiChip()}</p>
-<p class="draft-line">${t(C.meta.draftLine)}. ${t(C.meta.byline)}.</p>
+<p class="draft-line">${t(C.meta.draftLine)}. ${t(C.meta.byline)}. <a href="about.html">${t(H.aboutLink)}</a>.</p>
 </div>
 <div class="hero-art">${wheelSVG()}<p class="hero-art-note">${t(H.wheelNote)} <a href="model.html">${t(H.wheelLink)}</a></p></div>
 </div>`;
@@ -758,7 +791,7 @@ ${h(3, H.alsoHeading, 'also-on-this-site')}<ul class="link-list">${H.also.map((d
     body:
       `<section class="block tool-section" id="bearing-section" data-print-part="bearing" aria-labelledby="take-a-bearing">${h(2, C.triage.heading, 'take-a-bearing')}${rBearingTool()}</section>` +
       deliverables +
-      `<section class="block" aria-labelledby="in-one-minute">${h(2, H.summaryHeading, 'in-one-minute')}${rSummary()}</section>` +
+      `<section class="block" aria-labelledby="executive-summary">${h(2, H.summaryHeading, 'executive-summary')}${rSummary()}</section>` +
       `<section class="block" aria-labelledby="why-a-compass">${h(2, H.whyHeading, 'why-a-compass')}${rWhy(3)}</section>`
   };
 });
@@ -779,8 +812,9 @@ build('examples.html', () => ({
     `<section class="block" aria-labelledby="case-study">${h(2, C.caseStudy.heading, 'case-study')}${rCase(3)}</section>`
 }));
 build('sdgs.html', () => ({ title: `SDGs 12 and 9 · ${C.meta.title}`, h1: 'Sustainable Development Goals 12 and 9', body: rSdgs(2) }));
-build('next.html', () => ({ title: `Where this goes next · ${C.meta.title}`, h1: 'Where this goes next', body: rNext(2) }));
-build('sources.html', () => ({ title: `Sources and colophon · ${C.meta.title}`, h1: 'Sources, acknowledgements and colophon', body: rSources(2) }));
+build('next.html', () => ({ title: `Recommendations and next steps · ${C.meta.title}`, h1: 'Recommendations and next steps', body: rNext(2) }));
+build('about.html', () => ({ title: `About this report · ${C.meta.title}`, h1: 'About this report', body: rAbout(2) }));
+build('sources.html', () => ({ title: `Sources and colophon · ${C.meta.title}`, h1: 'Sources and colophon', body: rSources(2) }));
 
 /* ---------- downloads (exports of each deliverable) ---------- */
 function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
@@ -960,47 +994,53 @@ for (const [file, d] of Object.entries(DOCX)) {
 }
 
 /* ---------- report ---------- */
-const REPORT = [
-  { id: 'in-one-minute', title: 'In one minute', page: 'index.html', render: () => rSummary() },
-  { id: 'why-a-compass', title: 'Why a compass', page: null, render: () => rWhy(3) },
-  { id: 'te-tiriti', title: 'Māori data', page: 'tiriti.html', render: () => P(C.tiriti.approach, 'lede') + rTiriti(3), brk: true },
-  { id: 'compass-framework', title: 'The Compass Framework', page: 'compass.html', render: () => rCompass(3), brk: true },
-  { id: 'visual-compass-model', title: 'The Visual Compass Model', page: 'model.html', render: () => rModel(3, 'report'), brk: true },
-  { id: 'implementation-playbook', title: 'The Implementation Playbook', page: 'playbook.html', render: () => rPlaybook(3, 'report'), brk: true },
-  { id: 'three-bearings', title: 'Three bearings', page: 'examples.html', render: () => rExamples(3, 'report'), brk: true },
-  { id: 'case-study', title: C.caseStudy.heading.replace('Case study: ', 'Case study: '), page: 'examples.html#case-study', render: () => rCase(3) },
-  { id: 'sdgs', title: 'Sustainable Development Goals 12 and 9', page: 'sdgs.html', render: () => rSdgs(3), brk: true },
-  { id: 'where-next', title: 'Where this goes next', page: 'next.html', render: () => rNext(3) }
-];
-const reportDesc = {
-  'in-one-minute': 'aim, users, scope, method, the three deliverables and status',
-  'why-a-compass': 'the brief, what Proxima asked for, the Proxima Way',
-  'te-tiriti': 'the front door to the compass and the foundation under it',
-  'compass-framework': 'ten dimensions, their descriptions and decisions',
-  'visual-compass-model': 'a wheel with a triage first',
-  'implementation-playbook': 'tiers, five steps, vendor questions, decision log, sign-off, red lines',
-  'three-bearings': 'one worked example per tier, compared',
-  'case-study': 'Deloitte and DEWR, 2025',
-  'sdgs': 'targets, indicators, measures and evidence',
-  'where-next': 'dates, work in progress, questions for Proxima, the living tool'
+// Section titles and contents lines are in content.json (report.sections); each is matched to its renderer by id.
+const RENDER = {
+  'executive-summary': () => rSummary(),
+  'why-a-compass': () => rWhy(3),
+  'te-tiriti': () => P(C.tiriti.approach, 'lede') + rTiriti(3),
+  'compass-framework': () => rCompass(3),
+  'visual-compass-model': () => rModel(3, 'report'),
+  'implementation-playbook': () => rPlaybook(3, 'report'),
+  'three-bearings': () => rExamples(3, 'report'),
+  'case-study': () => rCase(3),
+  'sdgs': () => rSdgs(3),
+  'recommendations': () => rNext(3),
+  'about-this-report': () => rAbout(3)
 };
-const PAGE_TO_SECTION = { 'tiriti.html': 'te-tiriti', 'compass.html': 'compass-framework', 'model.html': 'visual-compass-model', 'playbook.html': 'implementation-playbook', 'examples.html': 'three-bearings', 'sdgs.html': 'sdgs', 'next.html': 'where-next', 'sources.html': 'sources-and-colophon' };
+// These follow the section before them on the same printed page; every other section starts a new page.
+const NO_BREAK = new Set(['why-a-compass', 'case-study']);
+const REPORT = C.report.sections.map((sec) => {
+  if (!RENDER[sec.id]) throw new Error('No renderer for report section ' + sec.id);
+  return { ...sec, render: RENDER[sec.id], brk: !NO_BREAK.has(sec.id) };
+});
+const PAGE_TO_SECTION = { 'tiriti.html': 'te-tiriti', 'compass.html': 'compass-framework', 'model.html': 'visual-compass-model', 'playbook.html': 'implementation-playbook', 'examples.html': 'three-bearings', 'sdgs.html': 'sdgs', 'next.html': 'recommendations', 'about.html': 'about-this-report', 'sources.html': 'sources-and-colophon' };
 
 IDS = new Set(['main', 'top-heading']);
 const reportIds = ['contents', ...REPORT.map((s) => s.id), 'sources-and-colophon'];
 reportIds.forEach((i) => IDS.add(i));
-let reportBody = `<p class="lede">${t(C.report.intro)}</p>
-<p class="draft-line">${t(C.meta.byline)}. ${t(C.meta.draftLine)}.</p>
-<p data-js hidden><button type="button" class="btn" data-print="page">${t(C.report.printButton)}</button></p>
+// Title block: who the report is for and by, its authors by university, the date, and where the interactive version is. No photos here.
+const UNIS = [...new Set(C.team.map((m) => m.university))];
+const titleBlock = `<div class="page-head title-block">
+<p class="page-kicker">${t(C.kickers['report.html'])}</p>
+<h1 id="top-heading">${t(C.report.title)}</h1>
+<p class="tb-sub">${t(C.report.subtitle)}</p>
+<p class="tb-label">${t(C.report.authorsLabel)}</p>
+<ul class="tb-authors">${UNIS.map((u) => `<li><span class="tb-uni">${esc(u)}:</span> ${C.team.filter((m) => m.university === u).map((m) => esc(m.name)).join(', ')}</li>`).join('')}</ul>
+<p class="tb-date"><time datetime="${C.meta.dateISO}">${t(C.meta.date)}</time></p>
+<p class="tb-online">${t(C.report.onlineLabel)} <a href="${X.siteUrl}">${esc(X.siteUrl)}</a></p>
+<p class="note">${t(C.report.note)}</p>
+</div>`;
+let reportBody = `<p data-js hidden><button type="button" class="btn" data-print="page">${t(C.report.printButton)}</button></p>
 <section class="report-section contents" aria-labelledby="contents"><h2 id="contents">${t(C.report.contentsHeading)}</h2>
-<ol class="toc">${REPORT.map((s, i) => `<li><a href="#${s.id}"><span class="sec-num">${String(i + 1).padStart(2, '0')}</span> ${t(s.title)}</a><span class="muted"> ${t(reportDesc[s.id])}</span></li>`).join('')}<li><a href="#sources-and-colophon"><span class="sec-num"></span> ${t('Sources and colophon')}</a></li></ol>
+<ol class="toc">${REPORT.map((s, i) => `<li><a href="#${s.id}"><span class="sec-num">${String(i + 1).padStart(2, '0')}</span> ${t(s.title)}</a><span class="muted"> ${t(s.desc)}</span></li>`).join('')}<li><a href="#sources-and-colophon"><span class="sec-num"></span> ${t(C.report.sourcesTitle)}</a></li></ol>
 ${h(3, C.report.routesHeading, 'ways-to-read')}<ul>${C.report.routes.map((r) => `<li><strong>${t(r.label)}:</strong> ${t(r.text)}</li>`).join('')}</ul>${P(C.report.routesGuide)}
 </section>`;
 REPORT.forEach((s, i) => {
   const num = String(i + 1).padStart(2, '0');
   reportBody += `<section class="report-section${s.brk ? ' page-break' : ''}" aria-labelledby="${s.id}"><h2 id="${s.id}"><span class="sec-num">${num}</span> ${t(s.title)}</h2>${s.render()}</section>\n`;
 });
-reportBody += `<section class="report-section page-break" aria-labelledby="sources-and-colophon"><h2 id="sources-and-colophon">${t('Sources and colophon')}</h2>${rSources(3)}</section>`;
+reportBody += `<section class="report-section page-break" aria-labelledby="sources-and-colophon"><h2 id="sources-and-colophon">${t(C.report.sourcesTitle)}</h2>${rSources(3)}</section>`;
 // Point page links at the matching report anchors where the target is in the report.
 reportBody = reportBody.replace(/href="([a-z]+\.html)(#[\w-]+)?"/g, (m, pg, hash) => {
   if (pg === 'report.html') return m;
@@ -1009,7 +1049,7 @@ reportBody = reportBody.replace(/href="([a-z]+\.html)(#[\w-]+)?"/g, (m, pg, hash
   return m;
 });
 {
-  const html = page({ file: 'report.html', title: `${C.report.title} (${C.meta.date})`, h1: C.report.title, body: reportBody, cls: 'report' });
+  const html = page({ file: 'report.html', title: `${C.report.title} (${C.meta.date})`, hero: titleBlock, body: reportBody, cls: 'report' });
   fs.writeFileSync(path.join(SITE, 'report.html'), html, 'utf8');
   PAGES.push('report.html');
 }

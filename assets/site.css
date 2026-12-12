@@ -106,18 +106,19 @@ table { font-variant-numeric: tabular-nums lining-nums; }
 
 .site-header { border-bottom: 1px solid var(--rule); background: #FFFFFF; }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); padding-top: var(--s3); padding-bottom: var(--s3); }
-.brand { text-decoration: none; color: var(--heading); display: flex; flex-direction: column; min-height: 44px; justify-content: center; }
+.brand { text-decoration: none; color: var(--heading); display: flex; flex-direction: column; min-height: 44px; justify-content: center; min-width: 0; }
 .brand:hover { color: var(--heading); }
 .brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
-.brand-sub { font-size: 0.875rem; color: var(--text-muted); }
+.brand-sub { font-size: 0.875rem; line-height: 1.4; color: var(--text-muted); }
 .nav-wide { display: none; }
 .nav-wide ul, .nav-menu ul { list-style: none; margin: 0; padding: 0; }
-.nav-wide ul { display: flex; flex-wrap: wrap; gap: 0 var(--s1); }
+.nav-wide ul { display: flex; flex-wrap: nowrap; }
 .nav-wide li, .nav-menu li { margin: 0; }
 .nav-wide a, .nav-menu a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2);
   text-decoration: none; color: var(--text); font-size: 0.9375rem;
 }
+.nav-wide a { white-space: nowrap; padding: 0 6px; }
 .nav-wide a:hover, .nav-menu a:hover { color: var(--link); text-decoration: underline; }
 .nav-wide a[aria-current="page"], .nav-menu a[aria-current="page"] {
   color: var(--heading); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em;
@@ -134,9 +135,13 @@ table { font-variant-numeric: tabular-nums lining-nums; }
 .nav-menu ul { border-top: 1px solid var(--rule); }
 .nav-menu li { border-bottom: 1px solid var(--rule); }
 .nav-menu a { width: 100%; }
-@media (min-width: 1000px) {
-  .nav-wide { display: block; }
+/* Eleven links and the brand fit on one row from 1260px. Below that the Menu button shows, so the links never wrap to a second line. */
+@media (min-width: 1260px) {
+  .header-inner { flex-wrap: nowrap; }
+  .nav-wide { display: block; flex: none; }
   .nav-menu { display: none; }
+  .brand-for, .brand-status { display: block; }
+  .brand-sep { display: none; }
 }
 
 /* ---------- page layout ---------- */
@@ -371,6 +376,25 @@ table.track td, table.compare td { width: 26%; }
   }
   table.stack tbody th { font-size: 1rem; }
 }
+@media (max-width: 999px) {
+  table.stack-wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.stack-wide, table.stack-wide tbody, table.stack-wide tr, table.stack-wide th, table.stack-wide td { display: block; width: auto; }
+  table.stack-wide caption { display: block; }
+  table.stack-wide tr { padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+  table.stack-wide th, table.stack-wide td { border: 0; padding: var(--s1) 0; }
+  table.stack-wide td[data-label]:not([data-label=""])::before {
+    content: attr(data-label); display: block; font-size: 0.875rem; font-weight: 700; color: var(--text-muted);
+  }
+  table.stack-wide tbody th { font-size: 1rem; }
+}
+@media (min-width: 1000px) {
+  table.recs th:nth-child(1) { width: 27%; }
+  table.recs td:nth-child(2) { width: 27%; }
+  table.recs td:nth-child(3) { width: 13%; }
+  table.recs td:nth-child(4) { width: 11%; }
+  table.recs th, table.recs td { padding-left: var(--s3); padding-right: var(--s3); }
+}
+table.recs td, table.recs th { overflow-wrap: break-word; }
 
 /* ---------- buttons and controls ---------- */
 .btn {
@@ -528,6 +552,23 @@ fieldset[aria-invalid="true"] .opt { border-color: var(--stop); }
 
 /* report */
 .report .page-head h1 { max-width: 24ch; }
+.title-block .tb-sub { font-family: var(--serif); font-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.375rem); line-height: 1.4; margin-bottom: var(--s5); }
+.tb-label { font-size: 0.9375rem; font-weight: 700; margin-bottom: var(--s1); }
+.tb-authors { list-style: none; padding: 0; margin: 0 0 var(--s4); }
+.tb-authors li { margin: 0 0 var(--s1); }
+.tb-uni { color: var(--text-muted); }
+.tb-date { font-weight: 700; margin-bottom: var(--s1); }
+.tb-online { overflow-wrap: anywhere; }
+.tb-online a { display: inline-block; }
+
+/* the team: four across, two across on phones; each photo is square */
+.team-grid { list-style: none; padding: 0; margin: var(--s5) 0 var(--s6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s4); max-width: 56rem; }
+.team-grid li { margin: 0; max-width: none; }
+.team-photo { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius); background: var(--panel); }
+.team-initials { display: flex; align-items: center; justify-content: center; border: 1px solid var(--rule); font-family: var(--serif); font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); font-weight: 700; color: var(--heading); }
+.team-name { font-weight: 700; margin: var(--s2) 0 0; line-height: 1.3; }
+.team-uni { font-size: 0.9375rem; line-height: 1.4; color: var(--text-muted); margin: 0; }
+@media (min-width: 700px) { .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s6) var(--s5); } }
 .report-section h2 .sec-num, .toc .sec-num { font-family: var(--sans); font-size: 0.8em; color: var(--text-muted); font-weight: 600; margin-right: var(--s2); font-variant-numeric: tabular-nums; }
 .toc { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
 .toc li { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); margin: 0; max-width: none; }
@@ -664,6 +705,16 @@ table.vendor-t thead th:nth-child(2) { width: 30%; }
   .print-doc .site-footer { display: none !important; }
   .print-doc a[data-site]::after { content: none; }
   .cover { break-after: page; padding-top: 38mm; }
+  .title-block { break-after: page; padding-top: 38mm; }
+  .title-block h1 { font-size: 30pt; }
+  .title-block .tb-sub { font-size: 14pt; }
+  .tb-online a::after { content: none; }
+  .team-photo { display: none !important; }
+  .team-grid { display: block; margin: 0 0 8pt; }
+  .team-grid li { margin: 0 0 2pt; }
+  .team-name, .team-uni { display: inline; font-size: inherit; color: inherit; }
+  .team-name::after { content: ", "; font-weight: 400; }
+  table.recs { break-inside: auto; }
   .cover h1 { font-size: 30pt; }
   .cover-sub { font-size: 14pt; }
   h2.part { break-before: page; }

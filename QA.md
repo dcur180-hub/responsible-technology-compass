@@ -10,7 +10,7 @@ Checked on 6 December 2026 against the local build, served at http://localhost:8
 | Static checks: `node tests/check-site.mjs` | pass | 10 pages and 16 report figures. Covers `lang`, te reo in `lang="mi"`, one h1 and one main, heading order, labels, table captions, links and anchors, the external URL allow-list, CSP, no inline styles or scripts, sources lines, figure numbers and sources, the print running head against the draft line, links from the Te Tiriti status chip, and forbidden strings. A negative test showed it catches each class of problem. |
 | Weight (gzip) | pass | Home page plus all CSS and JS, including the generated `assets/data.js`: 28 KB (29,090 bytes at gzip level 9, measured 7 December 2026). report.html alone: 24 KB. No font files and no images except SVG. |
 | Copy greps: "...", "--", "Submit", "Learn more", straight quotes, "here" links | pass | None found in page text. |
-| Colour contrast of text tokens | pass | Computed: body 14.6:1, muted 7.7:1, links 6.6:1 (5.7:1 on the selected tint), green 4.8:1, red 7.3:1, ink on the yellow draft chip 9.5:1, control borders 5.2:1. Teal-500 (4.1:1) and grey-200 are used only for rules and borders, never for text. |
+| Colour contrast of text tokens | pass | Computed: body 14.6:1, muted 7.7:1, links 6.6:1 (5.7:1 on the selected tint), green 4.8:1, red 7.3:1, ink on the yellow chip 9.5:1 (no page uses that chip now), control borders 5.2:1. Teal-500 (4.1:1) and grey-200 are used only for rules and borders, never for text. |
 
 ## WCAG 2.2 AA checks
 
@@ -34,7 +34,7 @@ Checked on 6 December 2026 against the local build, served at http://localhost:8
 | 16 | Live regions exist at load | pass | `role="status"` regions are in the HTML. **Whether they are announced is not checked**: this needs NVDA. |
 | 17 | Errors identified and fixable | pass | Manual. Bearing tool: error text sits by each question, linked with `aria-describedby`, with `aria-invalid` on the question group, and focus moved to the first unanswered question. There is no separate error summary. |
 | 18 | Reduced motion and forced colours | not checked | Rules exist in the CSS but were not emulated. |
-| 19 | Consistent navigation and help | pass | The same header, nav and footer "About this draft" link on every page. |
+| 19 | Consistent navigation and help | pass | The same header, nav and footer "About this report" link on every page. |
 | 20 | Unique titles, meaningful link text | pass | Ten distinct titles; no "here" or "read more" links. |
 
 ## Pre-delivery checks
@@ -57,7 +57,7 @@ Checked on 6 December 2026 against the local build, served at http://localhost:8
 
 What changed:
 
-- **Grid at 1000px and wider.** Text stays at 66ch. A right-hand column holds a sticky "On this page" list that highlights the current section, plus a draft note and links to the report and to print.
+- **Grid at 1000px and wider.** Text stays at 66ch. A right-hand column holds a sticky "On this page" list that highlights the current section, plus a status note and links to the report and to print.
 - **Home.**
   - The hero has a kicker, title, lede and actions, with the wheel SVG on the right.
   - The bearing tool comes next: form on the left, result on the right. The result panel is sticky while it is shorter than the form.
@@ -69,7 +69,7 @@ What changed:
   - Section spacing is larger.
 - **Tables** have a tinted header row.
 - **Vendor questions** have a sticky answer bar with a progress bar, and areas grouped with a heading column.
-- **Footer** is dark teal, with the title, the status note, links to About this draft, Take a bearing and the full report, and a Print this page button.
+- **Footer** is dark teal, with the title, the status note, links to About this report, Take a bearing and the full report, and a Print this page button.
 - **Cache-busting.** Asset URLs carry a content hash, so returning visitors never run stale scripts.
 
 | Check after the design pass | Result | Notes |
@@ -84,3 +84,18 @@ What changed:
 | Report prints as A4 | pass | 34 pages; kicker and contents verified. |
 | Contrast of new colours | pass | White on dark teal 9.3:1; grey-200 footer text 6.2:1; heading teal on the table tint 8.0:1. |
 | Forced colours, zoom, NVDA, Lighthouse | not checked | As above. |
+
+## Report structure pass (12 December 2026)
+
+Checked against the local build, served at 127.0.0.1, in a private headless Edge. All 14 pages (11 site pages and the three print pages) at 1280, 1200, 1100, 1024, 768 and 375 px. Results are from measurements of the page, plus eight screenshots.
+
+| Check | Result | Notes |
+|---|---|---|
+| Both test scripts | pass | 192 of 192 triage cases; static checker clean on 14 pages and 16 report figures. |
+| No sideways scroll | pass | Every page at all six widths. Four pages were also checked with the menu open at 1200, 768 and 375. |
+| Header | pass | At 1280 the eleven links sit on one line beside the title (header 86 px). At 1200, 1100, 1024 and 768 the Menu button sits on the title's row (68 px). At 375 the Menu button sits under the title (142 px), as before. The links show from 1260 px and cannot wrap. |
+| Console and requests | pass | No console errors or warnings, and no failed or off-site requests, on any page at any width. |
+| Team block | pass | Four across in two rows from 700 px; two across in four rows at 375. The photos and the initials tile are the same square size. Each photo has an empty `alt`, `width`, `height` and lazy loading. |
+| Recommendations table | pass | A five-column table from 1000 px; below that each recommendation stacks with its labels. |
+| Print | pass by measurement and text extraction; **not checked** by eye | `report.html` prints as 63 A4 pages, starting with a title page. No photo is printed on `report.html` or `about.html`; the team prints as a list of names and universities. An A4 page is 673 px wide in print, so every table prints stacked with labels, as it did before this pass. |
+| Screen reader, zoom, forced colours, a real print dialog | not checked | |
