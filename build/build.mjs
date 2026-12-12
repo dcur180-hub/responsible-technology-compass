@@ -19,13 +19,20 @@ const MI_RE = new RegExp('(?<![\\p{L}])(' + [...C.mi].sort((a, b) => b.length - 
 const mi = (html) => html.replace(MI_RE, '<span lang="mi">$1</span>');
 const links = (html) => html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, href) => `<a href="${href}">${txt}</a>`);
 const nbsp = (html) => html.replace(/\b(SDGs?|Article|Figure|target|indicator|field|fields|Fig\.) (\d)/g, '$1&nbsp;$2');
-/** Text to HTML: escape, te reo spans, [links](href), non-breaking spaces. Link addresses are set aside first, so a te reo word in a URL is never wrapped. */
+// A token such as {fig:ewaste} at the end of a sentence becomes " (Figure 19)" in the report (FIGREF on) and is dropped everywhere else.
+let FIGREF = false;
+const FIGTOK = /\s*\{fig:([a-z]+)\}/g;
+const figRefs = (s) => String(s == null ? '' : s).replace(FIGTOK, (m, k) => {
+  if (!FIGNUM[k]) throw new Error('Unknown figure token {fig:' + k + '}');
+  return FIGREF ? ` (Figure ${FIGNUM[k]})` : '';
+});
+/** Text to HTML: figure tokens, escape, te reo spans, [links](href), non-breaking spaces. Link addresses are set aside first, so a te reo word in a URL is never wrapped. */
 const t = (s) => {
   const hrefs = [];
-  const kept = esc(s).replace(/\]\(([^)\s]+)\)/g, (m, href) => `](\u0000${hrefs.push(href) - 1}\u0000)`);
+  const kept = esc(figRefs(s)).replace(/\]\(([^)\s]+)\)/g, (m, href) => `](\u0000${hrefs.push(href) - 1}\u0000)`);
   return nbsp(links(mi(kept).replace(/\u0000(\d+)\u0000/g, (m, i) => hrefs[+i])));
 };
-const plain = (s) => String(s).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const plain = (s) => figRefs(s).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const attr = (s) => esc(plain(s));
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const stripTags = (h) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
@@ -387,8 +394,8 @@ function rTiriti(L) {
     sources(C.sources.perSection.tiriti);
 }
 // design choices: one card per choice; the table roles keep the semantics when the rows are laid out as cards
-const choicesBlock = (L, x, id) => h(L, x.heading, id) + P(x.intro) +
-  table({ caption: x.caption, cols: x.cols, rows: x.rows.map((r) => [{ html: t(r[0]) }, ...r.slice(1).map(t)]), cls: 'choices', captionHidden: true }) + sources(x.sources);
+const choicesBlock = (L, x, id, withSources = true) => h(L, x.heading, id) + P(x.intro) +
+  table({ caption: x.caption, cols: x.cols, rows: x.rows.map((r) => [{ html: t(r[0]) }, ...r.slice(1).map(t)]), cls: 'choices', captionHidden: true }) + (withSources ? sources(x.sources) : '');
 function rCompass(L, opt = {}) {
   const s = C.compass;
   // the print deliverable is the framework document as it stands; the page and the report add the presentation's questions, the worked checks and the design choices
@@ -425,13 +432,14 @@ function rCompass(L, opt = {}) {
     table({ caption: s.subTableCaption, cols: s.subTableCols, rows: subRows, cls: 'dim-summary' }) +
     P(s.note, 'note') + (extras ? P(s.questionNote, 'note') : '') +
     h(L, s.coreHeading, 'core-dimensions') + core.map(block).join('') +
-    h(L, s.subHeading, 'sub-dimensions') + P(s.subIntro) + P(s.subNote, 'note') +
+    h(L, s.subHeading, 'sub-dimensions') + P(s.subIntro) +
     `<dl class="rings definitions">${sub.map((d) => `<div class="definition" id="${uid(anchor(d))}"><dt>${t(d.name)} <span class="muted">(${d.code})</span></dt><dd>${t(d.definition)}</dd></div>`).join('')}</dl>` + sources(s.subSources) +
     (extras ? h(L + 1, s.subChecks.heading, 'sub-dimensions-at-work') + P(s.subChecks.intro) +
       table({ caption: s.subChecks.caption, cols: s.subChecks.cols, rows: s.subChecks.rows.map((r) => [{ html: `<strong>${t(r[0])}</strong>` }, t(r[1])]), cls: 'sub-checks' }) +
       P(s.subChecks.example) + sources(s.subChecks.sources) +
-      choicesBlock(L, s.choices, 'framework-design-choices') : card) +
-    sources(C.sources.perSection.compass);
+      choicesBlock(L, s.choices, 'framework-design-choices', false) : card) +
+    // with the design choices, their sources join the section's line, so the section ends with one sources line
+    sources(extras ? s.choices.sources.replace(/\.$/, '') + '; ' + C.sources.perSection.compass : C.sources.perSection.compass);
 }
 function rTriageStatic(L) {
   const q = C.triage;
@@ -464,7 +472,7 @@ function rModel(L, mode) {
     `<section class="block model-block" aria-labelledby="model-2">` + h(L, s.m2.heading, 'model-2') + s.m2.intro.map((p) => P(p)).join('') +
     figModelSystems() + P(s.m2.askdoIntro, 'keep-next') + figModelAskDo() + `</section>` +
     `<section class="block model-block" aria-labelledby="model-3">` + h(L, s.m3.heading, 'model-3') + P(s.m3.intro) +
-    figModelTreeTier() + figModelTreeOutcome() + P(s.m3.bearing[mode]) +
+    figModelTreeTier() + figModelTreeOutcome() + P(s.m3.outcomeNote) + P(s.m3.bearing[mode]) +
     h(L + 1, s.m3.workedHeading, 'one-decision-through-the-tree') + P(s.m3.workedIntro) +
     `<ol class="worked-path">${s.m3.worked.map(([k, v]) => `<li><strong>${t(k)}.</strong> ${t(v)}</li>`).join('')}</ol>` + P(s.m3.workedLink) + `</section>` +
     h(L, 'Borrowed patterns and an open question', 'patterns') + P(s.patterns) +
@@ -579,7 +587,7 @@ function rPlaybook(L, mode, opt = {}) {
     `<section class="block" aria-labelledby="five-steps">` + h(L, p.stepsHeading, 'five-steps') + steps + figTrack() + figGate() + `</section>` +
     `<section class="block" id="vendor-block" data-print-part="vendor" aria-labelledby="vendor-questions">` + h(L, p.vendorHeading, 'vendor-questions') + P(p.vendorIntro) +
     `<p>${t(p.vendorFormIntro)} <a href="${C.links.msForm}">${t(p.vendorFormLink)}</a>.</p>` +
-    (mode === 'page' ? P(p.vendorPrivacy, 'hint print-hide') + P(p.vendorNoHint, 'hint print-hide') : '') + vendorBlock + P(p.vendorFootnote, 'note') +
+    (mode === 'page' ? P(p.vendorPrivacy, 'hint print-hide') + P(p.vendorNoHint, 'hint print-hide') : P(p.vendorNoHintStatic, 'hint')) + vendorBlock + P(p.vendorFootnote, 'note') +
     `<p>${t(p.toolNote)} <a href="${C.links.prototype}">${t(p.toolLink)}</a>.</p></section>` +
     `<section class="block" id="record-block" data-print-part="log" aria-labelledby="decision-record">` + h(L, p.logHeading, 'decision-record') + P(p.logIntro) + figRecord() +
     h(L + 1, 'Rules for the record', 'record-rules') + UL(p.logRules) +
@@ -587,7 +595,7 @@ function rPlaybook(L, mode, opt = {}) {
     table({ caption: 'The worked example (Standard) as a decision log record', cols: ['Field', 'What it holds', 'Worked example'], rows: exRows }) +
     (mode === 'page' ? h(L + 1, p.formHeading, 'fill-in-a-record') + rLogForm(L) : P(C.report.toolNotes.log, 'note')) + `</section>` +
     `<section class="block" aria-labelledby="sign-off">` + h(L, p.signoffHeading, 'sign-off') +
-    table({ caption: p.signoffHeading, cols: p.signoffCols, rows: signRows, captionHidden: true }) +
+    table({ caption: p.signoffHeading, cols: p.signoffCols, rows: signRows, captionHidden: true }) + (p.signoffNote ? P(p.signoffNote, 'note') : '') +
     h(L + 1, p.dualHeading, 'dual-authorisation') + p.dual.map((x) => P(x)).join('') + `</section>` +
     `<section class="block" aria-labelledby="red-lines">` + h(L, p.redHeading, 'red-lines') +
     `<ul class="redlines">${p.redLines.map((r) => `<li><svg class="icon stop-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 1h6l4 4v6l-4 4H5l-4-4V5z" fill="currentColor"/></svg> ${t(r)}</li>`).join('')}</ul>` + (p.redNote ? P(p.redNote) : '') +
@@ -608,6 +616,7 @@ function rExamples(L, mode) {
     }).join('');
     const record = !x.record ? '' : mode === 'page'
       ? `<details class="record"><summary>${t(e.recordSummary)}</summary><p class="note">${t(e.recordNote)}</p><dl class="record-list">${rec}</dl></details>`
+      : x.tier === 'standard' ? P(e.recordPointer, 'note')
       : `<p class="part-head">${t('As a decision-log record')}</p><dl class="record-list">${rec}</dl>`;
     const preset = C.presets.find((pp) => pp.example === x.id);
     return `<section class="example" id="${uid(x.id)}" aria-labelledby="${x.id}-h">
@@ -651,19 +660,20 @@ function rSdgs(L) {
 function rNext(L) {
   const n = C.next;
   const first = (cell) => ({ html: `<strong>${t(cell)}</strong>` });
-  const recRows = n.recs.map((r, i) => [{ html: `<strong>${i + 1}. ${t(r.title)}</strong>${r.detail ? ' ' + t(r.detail) : ''}` }, t(r.why), t(r.who), t(r.when), t(r.evidence)]);
+  const recRows = n.recs.map((r, i) => [{ html: `<strong>${i + 1}. ${t(r.title)}</strong>${r.detail ? ' ' + t(r.detail) : ''}${r.measure ? `<span class="rec-measure"><strong>${t(n.recsMeasureLabel)}:</strong> ${t(r.measure)}</span>` : ''}` }, t(r.why), t(r.who), t(r.when), t(r.evidence)]);
   return P(n.standfirst, 'lede') +
     h(L, n.recsHeading, 'what-we-recommend') + P(n.recsIntro) +
     table({ caption: n.recsHeading, cols: n.recsCols, rows: recRows, cls: 'recs stack-wide', captionHidden: true, rowIds: n.recs.map((r, i) => 'rec-' + (i + 1)) }) +
     P(n.recsClosing) +
     h(L, n.pilotHeading, 'the-pilot') + P(n.pilotIntro) +
     table({ caption: n.pilotHeading, cols: n.pilotCols, rows: n.pilot.map((r) => [first(r[0]), ...r.slice(1).map(t)]), captionHidden: true }) +
-    P(n.pilotTestsLead) + UL(n.pilotTests) + P(n.pilotTime) +
+    P(n.pilotTestsLead) + UL(n.pilotTests) + P(n.pilotNote) + P(n.pilotTime) +
     h(L, n.rolesHeading, 'who-does-what') + P(n.rolesIntro) +
     table({ caption: n.rolesHeading, cols: n.rolesCols, rows: n.roles.map((r) => [first(r[0]), ...r.slice(1).map(t)]), captionHidden: true }) +
     h(L, n.forProximaHeading, 'for-proxima') + `<p>${chip(C.chips.openQuestion, 'chip-open')} ${t('Each of these is for Proxima to decide; this site does not resolve them.')}</p>` + UL(n.forProxima) +
     h(L, n.livingHeading, 'living-tool') + UL(n.living) +
     h(L, n.timelineHeading, 'timeline') + figHorizon() +
+    h(L, n.conclusionHeading, 'conclusion') + n.conclusion.map((p) => P(p)).join('') +
     sources(C.sources.perSection.next);
 }
 // The team: photo (or an initials tile), name and university. The name beside each photo is its caption, so the image alt is empty.
@@ -731,7 +741,7 @@ ${sources(C.sources.perSection.bearing)}`;
 
 /* ---------- page shell ---------- */
 // Content hash on asset URLs, so a browser never runs a stale copy after an update.
-const ver = (f) => { const p = path.join(SITE, f); return fs.existsSync(p) ? crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0, 8) : '0'; };
+const ver = (f) => { const p = path.join(SITE, f); return fs.existsSync(p) ? crypto.createHash('sha256').update(fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8) : '0'; }; // CRLF read as LF
 const CSP = "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 function navList(current) {
   // one span per label: the links are inline-flex, which would drop the space after a lang="mi" word ("Māori data")
@@ -985,7 +995,7 @@ buildPrint(X.playbook.page, () => {
       h(3, e.recordHeading, 'record-template') + P(e.recordIntro) + UL(p.logRules) +
       table({ caption: e.recordHeading, cols: e.recordCols, rows: recordRows, captionHidden: true, cls: 'template' }).replace('<table ', '<table data-docx-widths="38,62" ') +
       h(3, e.vendorHeading, 'vendor-template') + P(e.vendorIntro) +
-      `<p>${t(p.vendorFormIntro)} <a href="${C.links.msForm}">${t(p.vendorFormLink)}</a>.</p>` + vendor + P(p.vendorFootnote, 'note') +
+      `<p>${t(p.vendorFormIntro)} <a href="${C.links.msForm}">${t(p.vendorFormLink)}</a>.</p>` + P(p.vendorNoHintStatic, 'hint') + vendor + P(p.vendorFootnote, 'note') +
       h(2, e.part4, 'part-4', ' class="part docx-break"') +
       h(3, e.gateHeading, 'gate-checklist') + P(e.gateIntro) +
       P(e.redCheck, 'part-head') + tickList(p.redLines) +
@@ -1088,10 +1098,12 @@ let reportBody = `<p data-js hidden><button type="button" class="btn" data-print
 <ol class="toc">${REPORT.map((s, i) => `<li><a href="#${s.id}"><span class="sec-num">${String(i + 1).padStart(2, '0')}</span> ${t(s.title)}</a><span class="muted"> ${t(s.desc)}</span></li>`).join('')}<li><a href="#sources-and-colophon"><span class="sec-num"></span> ${t(C.report.sourcesTitle)}</a></li></ol>
 ${h(3, C.report.routesHeading, 'ways-to-read')}<ul>${C.report.routes.map((r) => `<li><strong>${t(r.label)}:</strong> ${t(r.text)}</li>`).join('')}</ul>${P(C.report.routesGuide)}
 </section>`;
+FIGREF = true;
 REPORT.forEach((s, i) => {
   const num = String(i + 1).padStart(2, '0');
   reportBody += `<section class="report-section${s.brk ? ' page-break' : ''}" aria-labelledby="${s.id}"><h2 id="${s.id}"><span class="sec-num">${num}</span> ${t(s.title)}</h2>${s.render()}</section>\n`;
 });
+FIGREF = false;
 reportBody += `<section class="report-section page-break" aria-labelledby="sources-and-colophon"><h2 id="sources-and-colophon">${t(C.report.sourcesTitle)}</h2>${rSources(3)}</section>`;
 // Point page links at the matching report anchors where the target is in the report.
 reportBody = reportBody.replace(/href="([a-z]+\.html)(#[\w-]+)?"/g, (m, pg, hash) => {
@@ -1134,6 +1146,6 @@ const data = {
   vendorText: { followEmpty: C.playbook.followEmpty, owner: C.playbook.taskOwner, date: C.playbook.taskDate, notSet: C.playbook.vendorNotSet, tally: C.playbook.vendorTally, tallyUnsure: C.playbook.vendorTallyUnsure, tallyNo: C.playbook.vendorTallyNo, downloaded: C.playbook.vendorDownloaded, noteLabel: C.playbook.vendorNoteLabel, copyTitle: C.playbook.vendorCopyTitle, copied: C.playbook.vendorCopied, cleared: C.playbook.vendorCleared, restored: C.playbook.vendorRestored, alreadyEmpty: C.playbook.vendorAlreadyEmpty, notKept: C.playbook.vendorNotKept },
   model: { captions: C.model.captions, stops: C.model.walk.stops, walk: C.model.walk }
 };
-fs.writeFileSync(path.join(SITE, 'assets', 'data.js'), '/* Generated by build/build.mjs from src/content.json. Do not edit by hand. */\nwindow.COMPASS = ' + JSON.stringify(data) + ';\n', 'utf8');
+fs.writeFileSync(path.join(SITE, 'assets', 'data.js'), '/* Generated by build/build.mjs from src/content.json. Do not edit by hand. */\nwindow.COMPASS = ' + JSON.stringify(data).replace(/\s*\{fig:[a-z]+\}/g, '') + ';\n', 'utf8');
 
 console.log('Built', PAGES.length, 'pages:', PAGES.join(', '));

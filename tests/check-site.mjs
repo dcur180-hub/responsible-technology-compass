@@ -29,7 +29,15 @@ const FORBIDDEN = [
   [/30 November 2026|26 Nov 2026|27 Nov 2026/, 'stale draft date'],
   // 8 Dec deck feedback: The Proxima Way is only ever The Proxima Way (Proxima's own guidance), and the 14 Nov research brief is not cited.
   [/procurement hotspot/i, '"procurement hotspot guide" (call it The Proxima Way)'],
-  [/research brief/i, 'research brief citation']
+  [/research brief/i, 'research brief citation'],
+  // tests/private-names.txt is a local file that is not published (one name per line). A line that starts with "!" is a name that must never
+  // appear anywhere, the team block and the author list included. The other lines are extra words for the member-name check below.
+  ...(() => {
+    const f = path.join(SITE, 'tests', 'private-names.txt');
+    if (!fs.existsSync(f)) return [];
+    const names = fs.readFileSync(f, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s.startsWith('!')).map((s) => s.slice(1).trim()).filter(Boolean);
+    return names.length ? [[new RegExp('\\b(' + names.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b'), 'private name']] : [];
+  })()
 ];
 // The site is the final written piece (15 December 2026): nothing a reader sees may read as unfinished.
 // Checked against visible page text, the tools' strings and every string in content.json. To allow a
@@ -51,6 +59,8 @@ const statusProblems = (text) => {
 };
 const MI_RE = new RegExp('(?<![\\p{L}])(' + [...C.mi].sort((a, b) => b.length - a.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}])', 'iu');
 
+// The Content-Security-Policy every page carries, word for word (as the pages had it on 13 Dec 2026).
+const CSP_WANT = "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const problems = [];
 const note = (file, msg) => problems.push(`${file}: ${msg}`);
 
@@ -62,12 +72,12 @@ for (const n of C.nav) if (!EXPECTED_PAGES.includes(n.page)) note('src/content.j
 
 // People's names: an allow-list.
 // Team members are named in two blocks only: the team block (About this report, and section 11 of the report) and the author list in the report's title block.
-// The name pattern is each full name in content.json (team), each part of a name with four or more letters, and any extra names in tests/private-names.txt (one per line, not published).
+// The name pattern is each full name in content.json (team), each part of a name with four or more letters, and any extra names in tests/private-names.txt (one per line, not published; a leading "!" marks a name that is never published and is ignored here).
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const TEAM_NAMES = (C.team || []).map((m) => m.name);
 const EXTRA_NAMES = (() => {
   const f = path.join(SITE, 'tests', 'private-names.txt');
-  return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean) : [];
+  return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split(/\r?\n/).map((s) => s.replace(/^\s*!/, '').trim()).filter(Boolean) : [];
 })();
 const MEMBER_WORDS = [...new Set([...TEAM_NAMES, ...TEAM_NAMES.flatMap((n) => n.split(/\s+/)).filter((w) => w.length >= 4), ...EXTRA_NAMES])];
 const MEMBER_RE = MEMBER_WORDS.length ? new RegExp('\\b(' + MEMBER_WORDS.map(escRe).join('|') + ')\\b') : null;
@@ -122,6 +132,7 @@ for (const f of pages) {
   if (/\sstyle="/.test(html)) note(f, 'inline style attribute (blocked by CSP)');
   if (/<script(?![^>]*\ssrc=)[^>]*>/.test(html)) note(f, 'inline script');
   if (!/http-equiv="Content-Security-Policy"/.test(html)) note(f, 'no CSP meta');
+  else if ((html.match(/http-equiv="Content-Security-Policy"/g) || []).length !== 1 || !html.includes('http-equiv="Content-Security-Policy" content="' + CSP_WANT + '"')) note(f, 'CSP is not exactly the expected policy (CSP_WANT in tests/check-site.mjs)');
   if (/img-src[^;"]*data:/.test(html)) note(f, 'CSP allows data: images, which nothing uses');
   // forms: nothing typed may reach the address bar or the host, with scripts on, off or failing
   if (!/form-action 'none'/.test(html)) note(f, "CSP does not set form-action 'none'");
@@ -158,6 +169,9 @@ for (const f of pages) {
       continue;
     }
     const a = attrs('<' + name + rest);
+    // no inline event handler (onclick= and the like): the scripts attach their own listeners
+    const onAttr = rest.replace(/"[^"]*"|'[^']*'/g, '""').match(/\son[a-z]+\s*=/i);
+    if (onAttr) note(f, 'inline event handler attribute on <' + name + '>: ' + onAttr[0].trim());
     if (name === 'title' && !stack.some((s) => s.name === 'svg')) inTitle = true;
     if (/^h[1-6]$/.test(name)) {
       const lvl = +name[1];
@@ -305,6 +319,28 @@ for (const b of fs.readFileSync(path.join(SITE, 'assets/tools.js'), 'utf8').matc
   // the bearing is handed to the record in browser storage, never in the address
   if (/playbook\.html\?(tier|maori)=/.test(fs.readFileSync(path.join(SITE, 'assets', 'tools.js'), 'utf8'))) note('assets/tools.js', 'the bearing is put in the page address');
 }
+// links that tools.js builds at run time: every target page and id must exist
+{
+  const tj = fs.readFileSync(path.join(SITE, 'assets', 'tools.js'), 'utf8');
+  const exampleId = (k) => ((C.examples.items || []).find((e) => e.tier === k) || {}).id;
+  // literal targets, such as playbook.html#fill-in-a-record and tiriti.html#maori-red-lines
+  const want = [...new Set([...tj.matchAll(/([a-z]+\.html)#([a-z][a-z0-9-]*[a-z0-9])(?=["'])/g)].map((m) => m[1] + '#' + m[2]))];
+  // targets built from the tier: playbook.html#tier-<tier> and examples.html#<the tier's example id>
+  for (const k of ['quick', 'standard', 'full']) {
+    if (tj.includes("playbook.html#tier-' + r.tier")) want.push('playbook.html#tier-' + k);
+    if (tj.includes("examples.html#' + D.examples[r.tier]")) {
+      if (!exampleId(k)) note('src/content.json', 'no worked example for the ' + k + ' tier, which the bearing card links to');
+      else want.push('examples.html#' + exampleId(k));
+    }
+  }
+  for (const need of ['playbook.html#fill-in-a-record', 'tiriti.html#maori-red-lines', 'playbook.html#tier-quick', 'examples.html#' + exampleId('quick')]) {
+    if (!want.includes(need)) note('assets/tools.js', 'no longer builds the link ' + need + ' in the way this check reads it: update the check');
+  }
+  for (const w of want) {
+    const [pg, id] = w.split('#');
+    if (!idsByPage[pg] || !idsByPage[pg].has(id)) note('assets/tools.js', 'builds a link to ' + w + ', which does not exist');
+  }
+}
 // the print running head in the stylesheet is a second copy of the draft line, which a rebuild does not update
 if (!fs.readFileSync(path.join(SITE, 'assets/site.css'), 'utf8').includes(`${C.meta.title} · ${C.meta.draftLine}`)) note('assets/site.css', 'print running head does not match meta.title and meta.draftLine');
 // the home page title says the site is for Proxima, not by it
@@ -415,6 +451,21 @@ for (const f of [...pages, 'assets/data.js', 'assets/exports.json', 'src/content
 // figure numbering is continuous in the report
 const nums = [...parsed['report.html'].html.matchAll(/class="fig-num">Figure&nbsp;(\d+)\./g)].map((m) => +m[1]);
 if (nums.join() !== nums.map((_, i) => i + 1).join()) note('report.html', 'figure numbers not 1..n in order: ' + nums.join(','));
+// figure references: a {fig:key} token in content.json becomes "(Figure N)" in the report only and is dropped from every other output;
+// no token survives in a built file, and every "(Figure N)" in the report's text names a figure the report has
+{
+  const outs = [...pages, 'assets/data.js', 'assets/vendor-questions.csv', 'assets/compass-card.svg'];
+  for (const f of outs) if (fs.existsSync(path.join(SITE, f)) && fs.readFileSync(path.join(SITE, f), 'utf8').includes('{fig:')) note(f, 'a {fig:...} token was not replaced or removed');
+  for (const x of Object.values(C.exports).filter((e) => e && Array.isArray(e.files)).flatMap((e) => e.files).filter((x) => x.kind === 'docx')) {
+    const p = path.join(SITE, 'assets', x.file);
+    if (!fs.existsSync(p)) continue;
+    try { if (Object.values(unzipStored(fs.readFileSync(p))).some((xml) => xml.includes('{fig:'))) note('assets/' + x.file, 'a {fig:...} token reached the Word file'); } catch (err) { /* unreadable files are reported by the downloads check */ }
+  }
+  const have = new Set(nums);
+  const refs = [...parsed['report.html'].html.replace(/<figcaption[\s\S]*?<\/figcaption>/g, '').matchAll(/\(Figure(?:&nbsp;|\s)(\d+)\)/g)].map((m) => +m[1]);
+  for (const n of refs) if (!have.has(n)) note('report.html', `the text refers to Figure ${n}, which the report does not have`);
+  for (const f of pages.filter((p) => p !== 'report.html')) if (/\(Figure(?:&nbsp;|\s)\d+\)/.test(parsed[f].html.replace(/<figcaption[\s\S]*?<\/figcaption>/g, ''))) note(f, 'a "(Figure N)" reference outside the report: figure numbers in the text belong to the report');
+}
 // the report reads as a report: a title block, then the numbered sections in the order of content.json, then the sources
 {
   const html = parsed['report.html'].html;

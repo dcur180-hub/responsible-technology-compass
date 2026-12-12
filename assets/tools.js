@@ -97,8 +97,17 @@
     el.style.height = 'auto';
     if (el.scrollHeight) el.style.height = (el.scrollHeight + 2) + 'px';
   }
-  // The bearing handed from "Take a bearing" to the decision log form (kept for a few minutes at most, removed when read).
+  // The bearing handed from "Take a bearing" to the decision log form. It is written when the record link is clicked,
+  // removed when the record reads it, and removed by any page of the site once it is older than five minutes or unreadable.
   var BEARING_KEY = 'compass:bearing';
+  try {
+    var oldBearing = window.localStorage.getItem(BEARING_KEY);
+    if (oldBearing !== null) {
+      var ob = null;
+      try { ob = JSON.parse(oldBearing); } catch (x) { ob = null; }
+      if (!ob || typeof ob.at !== 'number' || !(Date.now() - ob.at < 300000)) window.localStorage.removeItem(BEARING_KEY);
+    }
+  } catch (e) { /* storage blocked */ }
   function handBearing(e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-bearing-tier]') : null;
     if (!a) return;
@@ -520,16 +529,19 @@
     // Answers are kept for this browser tab only (sessionStorage), so a reload or Back keeps them; closing the tab ends them.
     var KEY = 'compass:vendor:v1';
     var store = storage('sessionStorage');
-    var snapshot = null, timer = null;
+    var snapshot = null, timer = null, notKeptShown = false;
     function save() {
       if (!store) return;
       var o = readForm(form);
       try {
         if (isEmpty(o)) store.removeItem(KEY);
         else store.setItem(KEY, JSON.stringify({ v: 1, fields: o }));
+        // A save that works takes back an earlier "not kept" message.
+        if (notKeptShown) { hush(status); notKeptShown = false; }
       } catch (e) {
         if (isFull(e)) { try { store.removeItem(KEY); } catch (e2) { /* storage blocked */ } }
         say(status, V.notKept, true);
+        notKeptShown = true;
       }
     }
     function restore() {
@@ -737,6 +749,18 @@
     }
     form.addEventListener('input', edited);
     form.addEventListener('change', edited);
+    // Another tab of this site saved or cleared the record: show its version here, so this tab does not write an old copy over it.
+    // While this tab has unsaved typing (its timer is pending), its own save follows and wins, as before.
+    window.addEventListener('storage', function (e) {
+      if (e.key !== KEY || e.storageArea !== window.localStorage) return;
+      if (timer !== null) return;
+      var d2 = null;
+      try { d2 = JSON.parse(e.newValue || 'null'); } catch (x) { d2 = null; }
+      var ok = !!(d2 && d2.v === 1 && d2.fields && typeof d2.fields === 'object');
+      write(ok ? d2.fields : {});
+      var when2 = ok ? new Date(d2.saved) : null;
+      saveEl.textContent = !ok ? D.log.empty : isNaN(when2.getTime()) ? D.log.savedNoTime : fill(D.log.saved, { time: stamp(when2) });
+    });
     window.addEventListener('pagehide', flush);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
