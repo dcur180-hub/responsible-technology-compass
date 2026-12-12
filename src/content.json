@@ -272,14 +272,14 @@
         "rows": [
           {
             "name": "Robodebt",
-            "where": "Australia, 2015 to 2019",
-            "what": "Automated income averaging raised welfare debts; the Royal Commission found the scheme did not comply with the Social Security Act.",
+            "where": "Australia, 2015 to 2020",
+            "what": "A government scheme that raised and recovered welfare debts. The Royal Commission found it ‘neither fair nor legal’ and recommended a body to monitor automated decision-making by government agencies.",
             "check": "Legal basis and a challenge route first"
           },
           {
             "name": "Foodstuffs facial recognition trial",
             "where": "Aotearoa New Zealand, 2024",
-            "what": "Ran in 25 stores; the Privacy Commissioner found it complied with the Privacy Act, but the intrusion was high.",
+            "what": "Ran in 25 supermarkets. The Privacy Commissioner found the trial complied with the Privacy Act: the level of privacy intrusion was high, and the trial’s safeguards reduced it to an acceptable level.",
             "check": "Show necessity, keep a human check"
           },
           {
@@ -291,12 +291,12 @@
           {
             "name": "Manage My Health breach",
             "where": "Aotearoa New Zealand, 2026",
-            "what": "99,416 patients affected; Health NZ had relied on the vendor’s own security assurances.",
+            "what": "99,416 patients were affected. The Privacy Commissioner found that Health NZ’s project team appeared to have relied too much on what the vendor told it about security and privacy.",
             "check": "Vendor answers need evidence"
           }
         ],
         "closing": "People and organisations carry the cost. The compass asks these questions before a decision, not after it.",
-        "sources": "Robodebt Royal Commission (7 July 2023), final report; Office of the Privacy Commissioner (4 June 2025), inquiry into Foodstuffs North Island’s trial use of facial recognition technology; Associated Press, via NY1 (7 October 2025); The Register (6 October 2025); Office of the Privacy Commissioner (27 May and 30 October 2026), Manage My Health inquiry."
+        "sources": "Royal Commission into the Robodebt Scheme (7 July 2023), Report; Prime Minister of Australia (7 July 2023), Final report of the Royal Commission into the Robodebt Scheme (media release); iTnews (10 July 2023), Robodebt report calls for automated decision-making review body; Office of the Privacy Commissioner (4 June 2025), inquiry into Foodstuffs North Island’s trial use of facial recognition technology; Associated Press, via NY1 (7 October 2025); The Register (6 October 2025); Office of the Privacy Commissioner (27 May and 30 October 2026), Manage My Health inquiry."
       }
     },
     "heroActions": {
@@ -1916,7 +1916,7 @@
         "why": "Vendor questions turn claims into evidence. In the worked example the vendor’s terms did not say whether recordings and summaries are stored or processed overseas, so the answer was Unsure and the IT manager checks with the vendor by a set date. If anyone later asks why the decision was made, the record shows what was asked, what was unclear, who followed it up and what was agreed.",
         "who": "The consultant asks the vendor; the task owner at the client follows up",
         "when": "At the Evaluate step, in every decision",
-        "evidence": "Office of the Privacy Commissioner (2026), Manage My Health inquiry: Health NZ had relied on the vendor’s own security assurances (see [When technology decisions go wrong](index.html#when-technology-decisions-go-wrong)); the playbook’s [vendor questions](playbook.html#vendor-questions); final presentation, 10 December 2026 (‘Following one answer into the log’)."
+        "evidence": "Office of the Privacy Commissioner (2026), Manage My Health inquiry: Health NZ’s project team appeared to have relied too much on what the vendor told it about security and privacy (see [When technology decisions go wrong](index.html#when-technology-decisions-go-wrong)); the playbook’s [vendor questions](playbook.html#vendor-questions); final presentation, 10 December 2026 (‘Following one answer into the log’)."
       },
       {
         "title": "Start recording four measures now, so the first review has a baseline.",
@@ -2182,7 +2182,7 @@
       },
       {
         "who": "AI Forum NZ",
-        "why": "for introducing us to Potaua."
+        "why": "for introducing us to Potaua Biasiny-Tule."
       }
     ],
     "aiHeading": "How we used generative AI",
@@ -2297,9 +2297,11 @@
       {
         "heading": "When technology decisions go wrong",
         "items": [
-          "Robodebt Royal Commission (7 July 2023), final report",
+          "Royal Commission into the Robodebt Scheme (7 July 2023), [Report](https://robodebt.royalcommission.gov.au/publications/report)",
+          "Prime Minister of Australia (7 July 2023), [Final report of the Royal Commission into the Robodebt Scheme](https://www.pm.gov.au/media/final-report-royal-commission-robodebt-scheme) (media release)",
+          "iTnews (10 July 2023), [Robodebt report calls for automated decision-making review body](https://www.itnews.com.au/news/robodebt-report-calls-for-automated-decision-making-review-body-597734)",
           "Office of the Privacy Commissioner (4 June 2025), [Inquiry into Foodstuffs North Island trial use of facial recognition technology](https://www.privacy.org.nz/resources-and-learning/public-inquiries/inquiry-into-foodstuffs-north-island-trial-use-of-facial-recognition-technology/)",
-          "Office of the Privacy Commissioner (27 May 2026), [Executive summary – Manage My Health phase one](https://www.privacy.org.nz/focus-areas/manage-my-health-inquiry/executive-summary-manage-my-health-phase-one/)",
+          "Office of the Privacy Commissioner (27 May 2026), [Manage My Health phase one report](https://www.privacy.org.nz/focus-areas/manage-my-health-inquiry/executive-summary-manage-my-health-phase-one/) (executive summary)",
           "Office of the Privacy Commissioner (30 October 2026), [Final report into Manage My Health inquiry a wake-up call for agencies](https://privacy.org.nz/tuhono-connect/statements-media-releases/final-report-into-manage-my-health-inquiry-a-wake-up-call-for-agencies/)",
           "The Deloitte report for DEWR: see Case study, below"
         ]
@@ -2548,7 +2550,7 @@
     "playbook.html": "Section 06 · Deliverable 3",
     "examples.html": "Sections 07 and 08 · Worked examples and case study",
     "sdgs.html": "Section 09 · Impact",
-    "next.html": "Section 10 · Next steps",
+    "next.html": "Section 10 · Recommendations",
     "about.html": "Section 11 · Method, limits and team",
     "sources.html": "Sources",
     "report.html": "QS Future17 SDG Challenge · Final written piece"
