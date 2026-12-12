@@ -9,7 +9,7 @@
     "status": "Prepared by Future17 Team 20 for Proxima Consulting as part of the QS Future17 SDG Challenge. The tools are proposals for Proxima to test; nothing here has been approved by Proxima Consulting, QS or the project’s mentors. Not affiliated with the United Nations.",
     "svgTitle": "Future17 Team 20 for Proxima Consulting, 15 December 2026",
     "closing": "Responsible Technology Compass · for Proxima Consulting · 15 December 2026",
-    "description": "A framework, three visual models and a playbook that help Proxima Consulting consultants and their clients make everyday technology decisions responsibly. Prepared by Future17 Team 20."
+    "description": "A framework, three visual models and a playbook that help consultants at Proxima Consulting and their clients make everyday technology decisions responsibly. Prepared by Future17 Team 20."
   },
   "links": {
     "msForm": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=lW6z0VAN6UKVj7Y_qQa-qtqjRAuNl-xIglIEtrUzFM5UNFdGVlhVQlpWMFUyNUlNOUw0NEVFRTlXUi4u",
@@ -62,7 +62,7 @@
   ],
   "chips": {
     "illustrative": "Illustrative",
-    "tiriti": "Reviewed · follow-up 8 Dec",
+    "tiriti": "Reviewed · follow-up 8 December",
     "openQuestion": "Open question for Proxima"
   },
   "nav": [
@@ -113,7 +113,7 @@
   ],
   "home": {
     "headline": "A compass for everyday technology decisions",
-    "standfirst": "Three tools for Proxima consultants and their clients: a framework of ten dimensions, a visual model with a triage step first, and a playbook that turns any decision to buy, trial, renew or change digital technology, software, cloud, data or devices, into five steps, starting with whether to buy at all.",
+    "standfirst": "Three tools for Proxima consultants and their clients: a framework of ten dimensions, a visual model with a triage step first, and a playbook. The playbook turns any decision to buy, trial, renew or change digital technology (software, cloud, data or devices) into five steps, starting with whether to buy at all.",
     "audience": "It is written for Proxima consultants working with clients, and assumes no background in technology ethics or sustainability. Each tool can be used on its own; together they take a decision from the first question to a signed, reviewable record.",
     "tiritiLine": "Māori data is the front door and the foundation of the compass: it is asked about first, before any other question, and decided with Māori. Māori data sovereignty sits under every dimension.",
     "deliverablesHeading": "The three deliverables",
@@ -122,7 +122,7 @@
       {
         "page": "tiriti.html",
         "title": "Māori data",
-        "text": "The front door and the foundation: the Māori data trigger, Te Tiriti’s articles, a statement and a question for each dimension, and red lines for Māori data."
+        "text": "The front door and the foundation: the Māori data trigger, Te Tiriti’s articles, a statement and a question for each core dimension, and red lines for Māori data."
       },
       {
         "page": "compass.html",
@@ -279,7 +279,7 @@
           {
             "name": "Foodstuffs facial recognition trial",
             "where": "Aotearoa New Zealand, 2024",
-            "what": "Ran in 25 supermarkets. The Privacy Commissioner found the trial complied with the Privacy Act: the level of privacy intrusion was high, and the trial’s safeguards reduced it to an acceptable level.",
+            "what": "It ran in 25 supermarkets. The Privacy Commissioner found the trial complied with the Privacy Act: the level of privacy intrusion was high, and the trial’s safeguards reduced it to an acceptable level.",
             "check": "Show necessity, keep a human check"
           },
           {
@@ -400,11 +400,11 @@
       "std": "Choose Yes, No or Unsure for the Standard triggers.",
       "full": "Choose Yes, No or Unsure for the Full triggers."
     },
-    "presetPrompt": "The tier questions are filled in for “{label}”. Now answer question 1, the Māori data trigger, and take the bearing.",
-    "presetDone": "The tier questions are filled in for “{label}”, and your answer to question 1 is kept.",
+    "presetPrompt": "The tier questions are filled in for ‘{label}’. Now answer question 1, the Māori data trigger, and take the bearing.",
+    "presetDone": "The tier questions are filled in for ‘{label}’, and your answer to question 1 is kept.",
     "rulesHeading": "How the tier is set",
     "rules": [
-      "Question 1, the Māori data trigger, is always answered first. Involved or Unclear sends the decision to Full on its own: sign-off is held until the rights holders agree a route, permission is sought at each later step, and the Māori data red lines are added. Not involved is recorded in decision log field 4.",
+      "Question 1, the Māori data trigger, is always answered first. Involved or unclear sends the decision to Full on its own: sign-off is held until the rights holders agree a route, permission is sought at each later step, and the Māori data red lines are added. Not involved is recorded in decision log field 4.",
       "Yes or Unsure on the Standard triggers sets the tier to Standard.",
       "Yes or Unsure on the Full triggers sets the tier to Full. The Standard question is not needed then.",
       "If no trigger applies, the tier is Quick.",
@@ -658,7 +658,7 @@
         "A spirituality question across every dimension, pointing to Te Whare Tapa Whā (Sir Mason Durie), where taha wairua is one of the four walls of wellbeing"
       ]
     ],
-    "dimsHeading": "A statement and a question for each dimension",
+    "dimsHeading": "Statements and questions by dimension",
     "dimsCols": [
       "Dimension",
       "Statement",
@@ -816,7 +816,7 @@
       ],
       "precedentHeading": "The precedent: Te Hiku Media’s Kaitiakitanga License",
       "precedent": [
-        "Te Hiku Media, a Māori media organisation in the Far North, developed te reo Māori speech recognition and released the model under its own Kaitiakitanga License. IEEE Spectrum describes the licence as a legal instrument under which the data can be used only for the benefit of Māori (Winkless, 2026). Kukutai (2024) reports that Te Hiku Media’s licences draw on tikanga to set conditions of data access, sharing and use, and that the licence for its API prohibits use for surveillance, tracking, mining Māori data and anything inconsistent with Māori data sovereignty principles.",
+        "Te Hiku Media, a Māori media organisation in the Far North, developed te reo Māori speech recognition and released the model under its own Kaitiakitanga License. IEEE Spectrum describes the licence as a legal instrument under which the data can be used only for the benefit of Māori (Winkless, 2026). Kukutai (2024) reports that Te Hiku Media’s licences draw on tikanga to set conditions of data access, sharing and use. Kukutai also reports that the licence for its API prohibits use for surveillance, tracking, mining Māori data and anything inconsistent with Māori data sovereignty principles.",
         "In the follow-up review, Potaua Biasiny-Tule described a licence like this as creating a relationship: it covers ownership, commercial rights and the responsibility to look after the data. That is the relationship the example above asks a client to build before any recording is transcribed."
       ],
       "sources": "Te Hiku Media, Kaitiakitanga License (repository README, github.com/TeHikuMedia/Kaitiakitanga-License; the licence text itself was not read); Winkless (2026), IEEE Spectrum; Kukutai (2024), Science; follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes). The hypothetical decision is the team’s illustration."
@@ -862,13 +862,13 @@
         ]
       ]
     },
-    "renameNote": "We renamed this from Te Tiriti to Māori data, as Potaua Biasiny-Tule suggested in our 8 Dec follow-up review."
+    "renameNote": "We renamed this from Te Tiriti to Māori data, as Potaua Biasiny-Tule suggested in our 8 December 2026 follow-up review."
   },
   "compass": {
     "standfirst": "Ten dimensions: the four cardinal points are the core dimensions, and the other six are sub-dimensions. Each core dimension has a description, target SDGs and five decisions; each sub-dimension has a definition.",
     "note": "The descriptions, target SDGs, decisions and definitions are as at 8 December 2026.",
     "theory": "The framework draws on the OECD AI Principles, New Zealand’s Public Service AI Framework and Australia’s AI Ethics Principles.",
-    "lens": "Each core dimension below carries its Māori data lens, because Māori data sovereignty sits under every dimension. Every dimension’s Māori data statement and question is set out in [the Māori data section](tiriti.html#dimension-statements).",
+    "lens": "Each core dimension below carries its Māori data lens, because Māori data sovereignty sits under every dimension. The Māori data statements and questions are set out in [the Māori data section](tiriti.html#dimension-statements).",
     "tableCaption": "The ten dimensions at a glance",
     "tableCols": [
       "Code",
@@ -933,7 +933,7 @@
       "Definition"
     ],
     "lensHead": "Māori data lens",
-    "lensNote": "From the Māori data statements for each dimension.",
+    "lensNote": "From the Māori data statements for each core dimension.",
     "questionNote": "The question under each core dimension’s name is the one we used to introduce it in the final presentation of 10 December 2026. It is not part of the framework document.",
     "subChecks": {
       "heading": "The sub-dimensions at work",
@@ -969,7 +969,7 @@
           "Explain what the tool does with recordings and transcripts."
         ]
       ],
-      "example": "Applied to a core dimension, a sub-dimension becomes a question. Equity applied to People asks whether some groups are disadvantaged by a digital technology, or unable to share in its benefits. Transparency applied to Planet asks whether the organisation has fully disclosed how it uses the technology.",
+      "example": "Applied to a core dimension, a sub-dimension becomes a question. Equity applied to People asks whether some groups are disadvantaged by a digital technology, or unable to share in its benefits. Transparency applied to Planet asks whether the organisation has fully disclosed how it uses the technology, and how that will affect its direction on Scope 1, 2 or 3 emissions and other environmental initiatives.",
       "sources": "Future17 Team 20, final presentation (10 December 2026)."
     },
     "choices": {
@@ -1498,7 +1498,7 @@
     },
     "triageLink": "Take a bearing on the home page",
     "lensLabel": "The Māori data lens",
-    "lens": "Māori data frames the whole wheel rather than one segment of it. The Māori data trigger is asked before any ring is opened. If Māori data is involved or unclear, the decision goes to Full, every ring applies, and sign-off is held until the rights holders agree a route. Each dimension on the wheel also carries a Māori data statement and question, set out in [the Māori data section](tiriti.html#dimension-statements).",
+    "lens": "Māori data frames the whole wheel rather than one segment of it. The Māori data trigger is asked before any ring is opened. If Māori data is involved or unclear, the decision goes to Full, every ring applies, and sign-off is held until the rights holders agree a route. Each core dimension on the wheel also carries a Māori data statement and question, set out in [the Māori data section](tiriti.html#dimension-statements).",
     "m1": {
       "heading": "Model 1: concentric rings",
       "intro": "Start with the decision and work outwards to the people and issues it affects. The technology decision sits at the centre, with the dimensions around it and a wider-system ring for people, suppliers, data, energy and environment.",
@@ -1832,7 +1832,7 @@
     "formTooLong": "Not saved: the record is too long to keep in this browser, so no copy is kept here. Copy it as text before you leave the page.",
     "formSavedNoTime": "Saved in this browser only.",
     "formAlreadyEmpty": "The record is already empty.",
-    "formUndoHint": "Use “Undo clear” to bring it back.",
+    "formUndoHint": "Use ‘Undo clear’ to bring it back.",
     "formCopyTitle": "Decision log record (template)",
     "signoffHeading": "Sign-off and review by tier",
     "signoffCols": [
@@ -1857,7 +1857,7 @@
     "dual": [
       "The client’s executive team keeps the final decision. When the Māori data trigger is involved or unclear, the decision also needs the rights holders’ agreement to the route, so it is authorised twice: by the rights holders and by the executive.",
       "This makes the playbook two-way rather than top-down. The rights holders’ conditions, and any compromise agreed between them and the executive, are recorded in decision log fields 4 and 8, and sign-off stays held until both have agreed.",
-      "Proposed in our 8 December follow-up review; for Proxima to decide."
+      "Proposed in our 8 December 2026 follow-up review; for Proxima to decide."
     ],
     "choices": {
       "heading": "Design choices and what they cost",
@@ -1881,7 +1881,7 @@
         [
           "Māori data first",
           "The Māori data trigger is asked before the tier questions. If Māori data is involved or unclear, the decision goes to Full and sign-off is held until the rights holders agree a route.",
-          "A lens applied across the dimensions only, which was our first proposal. The lens is still there: each dimension carries a Māori data statement and question.",
+          "A lens applied across the dimensions only, which was our first proposal. The lens is still there: each core dimension carries a Māori data statement and question.",
           "Māori data is the front door and the foundation: it is asked about first, and decided with Māori.",
           "A hold can slow a decision. It applies only when Māori data is involved or unclear, and agreeing a route first is far cheaper than a breach or a lost relationship."
         ],
@@ -1953,7 +1953,7 @@
     "vendorOptional": "(optional)",
     "vendorClear": "Clear answers",
     "vendorUndo": "Undo clear",
-    "vendorCleared": "Answers cleared. Use “Undo clear” to bring them back.",
+    "vendorCleared": "Answers cleared. Use ‘Undo clear’ to bring them back.",
     "vendorRestored": "Answers restored.",
     "vendorAlreadyEmpty": "There are no answers to clear.",
     "vendorCopy": "Copy your answers as text",
@@ -2067,7 +2067,7 @@
           "1": "#001; 26 November 2026; Open until the conditions are met",
           "2": "a 30-person firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries",
           "3": "operations manager owns; responsible-tech owner signs (role titles)",
-          "4": "Not involved (assumed for this example). If the tool were asked to record and transcribe meetings held in te reo Māori, the recordings and transcripts would be Māori data and knowledge, and the answer would be Involved: see the [Māori data example](tiriti.html#maori-data-example).",
+          "4": "Not involved (assumed for this example). If the tool were asked to record and transcribe meetings held in te reo Māori, the recordings and transcripts would be Māori data and knowledge, and the answer would be involved: see the [Māori data example](tiriti.html#maori-data-example).",
           "5": "Standard: client conversations are personal information, and no Full trigger applies",
           "6": "enable or procure automated notes; or option zero: keep the current process and take notes by hand",
           "7": "The vendor’s answers on storage, training use, staff hours and accessibility. One answer followed through: ‘Is personal data stored or processed overseas?’ Unsure: the vendor’s terms don’t say. Task: the IT manager checks with the vendor by a set date.",
@@ -2094,7 +2094,7 @@
         "sdgTarget": null
       }
     ],
-    "recordSummary": "Show as a decision-log record",
+    "recordSummary": "Show as a decision log record",
     "recordNote": "Record view: the fields this example fills, in the decision log’s order.",
     "takeThis": "Take this bearing",
     "outcome": "Outcome",
@@ -2304,7 +2304,7 @@
     ],
     "footprintAxis": "Production share of lifecycle emissions, from the manufacturers’ own documents",
     "analysisLabel": "Team analysis",
-    "analysisNote": "For these two laptops most of the footprint is in production (materials, manufacture and assembly), so option zero and a longer service life act where most of the footprint is. A life-cycle study of smartphones found a similar pattern: the bill of materials made up 62% of the carbon footprint and device assembly 16%, and replacing a phone every three years instead of every two could cut the footprint by 23 to 30% (Cordella, Alfieri and Sanfelix, 2021). A life-cycle assessment of second-hand laptops in commercial reuse found that ‘use extension reduces all impacts considerably since there are large embedded impacts in components’ (André, Ljunggren Söderman and Nordelöf, 2019).",
+    "analysisNote": "For these two laptops most of the footprint is in production (materials, manufacture and assembly), so option zero and a longer service life act where most of the footprint is. A lifecycle study of smartphones found a similar pattern: the bill of materials made up 62% of the carbon footprint and device assembly 16%. The same study found that replacing a phone every three years instead of every two could cut the footprint by 23 to 30% (Cordella, Alfieri and Sanfelix, 2021). A lifecycle assessment of second-hand laptops in commercial reuse found that ‘use extension reduces all impacts considerably since there are large embedded impacts in components’ (André, Ljunggren Söderman and Nordelöf, 2019).",
     "contextHeading": "Progress and related standards",
     "progress": "The United Nations’ Sustainable Development Goals Report 2025 says ‘the current pace of change is insufficient to fully achieve all the Goals by 2030’. Under SDG 12 it reports that the global material footprint grew by 21.3% between 2015 and 2022, and it gives the same e-waste figure as the chart above.",
     "ictShare": "Peer-reviewed estimates put ICT’s share of global greenhouse gas emissions at 1.8 to 2.8%, and it could be 2.1 to 3.9% once the parts of the supply chain those studies leave out are added (Freitag et al., 2021).",
@@ -2325,7 +2325,7 @@
     "recs": [
       {
         "title": "Pilot the compass on one anonymised decision.",
-        "detail": "Choose a recent technology decision with a clear owner, facilitate the compass and complete one decision record, then review tier agreement, evidence gaps and time to complete.",
+        "detail": "Choose a recent technology decision with a clear owner, facilitate the compass and complete one decision log record, then review tier agreement, evidence gaps and time to complete.",
         "why": "The tools have not been used on a real client decision. The pilot tests whether two facilitators reach the same tier, whether the record explains why an option proceeds or stays open, and where facilitators or decision owners need clearer guidance.",
         "who": "A Proxima consultant with a client’s decision owner",
         "when": "First",
@@ -2337,7 +2337,7 @@
         "why": "It follows the Proxima Way: ‘Our standard buying philosophy is that we do not buy.’ Recording option zero keeps the comparison honest: the change has to be better than not changing. For two laptops, production is about 71% and about 78% of lifecycle emissions, so option zero and a longer service life act where most of the footprint is.",
         "who": "The consultant who facilitates, and the client’s decision owner",
         "when": "From the first decision, at the Identify step",
-        "evidence": "The Proxima Way; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ITU and UNITAR (2024), The Global E-waste Monitor 2024; Cordella, Alfieri and Sanfelix (2021), a life-cycle study of smartphones; André, Ljunggren Söderman and Nordelöf (2019), on reused laptops. See [SDGs 12 and 9](sdgs.html#falling-behind)."
+        "evidence": "The Proxima Way; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ITU and UNITAR (2024), The Global E-waste Monitor 2024; Cordella, Alfieri and Sanfelix (2021), a lifecycle study of smartphones; André, Ljunggren Söderman and Nordelöf (2019), on reused laptops. See [SDGs 12 and 9](sdgs.html#falling-behind)."
       },
       {
         "title": "Name the roles at each client before the first decision, and keep one record per decision.",
@@ -2350,7 +2350,7 @@
       {
         "title": "Ask vendors in writing, and turn every Unsure into a task with an owner and a date.",
         "detail": "The vendor questions are asked at the Evaluate step and answered Yes, No, Unsure or N/A.",
-        "why": "Vendor questions turn claims into evidence. In the worked example the vendor’s terms did not say whether recordings and summaries are stored or processed overseas, so the answer was Unsure and the IT manager checks with the vendor by a set date. If anyone later asks why the decision was made, the record shows what was asked, what was unclear, who followed it up and what was agreed.",
+        "why": "Vendor questions turn claims into evidence. In the worked example the vendor’s terms did not say whether recordings and summaries are stored or processed overseas, so the answer was Unsure and the IT manager was to check with the vendor by a set date. If anyone later asks why the decision was made, the record shows what was asked, what was unclear, who followed it up and what was agreed.",
         "who": "The consultant asks the vendor; the task owner at the client follows up",
         "when": "At the Evaluate step, in every decision",
         "evidence": "Office of the Privacy Commissioner (2026), Manage My Health inquiry: Health NZ’s project team appeared to have relied too much on what the vendor told it about security and privacy (see [When technology decisions go wrong](index.html#when-technology-decisions-go-wrong)); the playbook’s [vendor questions](playbook.html#vendor-questions); final presentation, 10 December 2026 (‘Following one answer into the log’). On public procurement of AI: Hickok (2024). On assessing privacy before, not after: Clarke (2009)."
@@ -2399,8 +2399,8 @@
       [
         "2. Facilitate",
         "The consultant facilitates; the decision owner answers",
-        "Facilitate the compass and complete one decision record.",
-        "One completed decision record"
+        "Facilitate the compass and complete one decision log record.",
+        "One completed decision log record"
       ],
       [
         "3. Review",
@@ -2603,7 +2603,7 @@
     "ack": [
       {
         "who": "Potaua Biasiny-Tule",
-        "why": "for reviewing our Te Tiriti approach on 1 December 2026 and giving further feedback on 8 December. The changes are our response to his reviews. None of this is his sign-off or endorsement."
+        "why": "for reviewing our Māori data approach on 1 December 2026 and giving further feedback on 8 December. The changes are our response to his reviews. None of this is his sign-off or endorsement."
       },
       {
         "who": "Saskia Verraes and Proxima Consulting",
@@ -2878,8 +2878,8 @@
     ],
     "routesGuide": "Preparing for a client meeting? Start at 05 and 06. New to this? Start at 02 and 07.",
     "toolNotes": {
-      "bearing": "On the website, the home page has the “Take a bearing” tool, which applies these rules to your answers and prints the result.",
-      "wheel": "On the website, the model page shows the wheel at each tier and steps through the walk-through.",
+      "bearing": "On the website, the home page has the ‘Take a bearing’ tool, which applies these rules to your answers and prints the result.",
+      "wheel": "On the website, the model page shows the wheel at each tier and has a step-by-step walk-through.",
       "vendor": "On the website, the playbook page lets you answer these questions, turns each Unsure into a task and downloads your answers as a CSV file.",
       "log": "On the website, the playbook page has a fillable record that is saved in your browser only."
     }
@@ -3088,7 +3088,7 @@
       "kicker": "Responsible Technology Compass · Deliverable 1",
       "title": "The Compass Framework",
       "subtitle": "Ten dimensions for everyday technology decisions: four core dimensions, each with target SDGs and five decisions, and six sub-dimensions.",
-      "about": "This report sets out the framework: why it is built this way, each core dimension with its description, target SDGs and five decisions, the six sub-dimensions, the compass card, and the Māori data statement and question for each dimension.",
+      "about": "This report sets out the framework: why it is built this way, each core dimension with its description, target SDGs and five decisions, the six sub-dimensions, the compass card, and the Māori data statements and questions.",
       "printNote": "This page is the print layout that the PDF and Word files are made from. [Open the Compass Framework page](compass.html) for the interactive version.",
       "heading": "Download the Compass Framework",
       "intro": "The framework as a report to print or share, and as a Word document you can edit.",
@@ -3177,8 +3177,8 @@
       "parts": [
         "Part 1, the guide: three tiers, five steps, vendor questions, the decision log, sign-off and red lines.",
         "Part 2, decision tools: the triage worksheet that sets the tier, and how the tier sets the rings of the wheel.",
-        "Part 3, templates: a blank decision record and the vendor questions.",
-        "Part 4, checklists: the decision gate before Respond, the red lines for Māori data, and the companion checklist for Māori data."
+        "Part 3, templates: a blank decision log record and the vendor questions.",
+        "Part 4, checklists: the decision gate at Respond, the red lines for Māori data, and the companion checklist for Māori data."
       ],
       "part1": "Part 1: the guide",
       "part2": "Part 2: decision tools",
@@ -3197,12 +3197,12 @@
       "resultRows": [
         "Tier set by the triggers (the minimum)",
         "Tier agreed with the client",
-        "Recorded in decision log field 4 and field 5 by (name and date)"
+        "Recorded in decision log field 4 and field 5 by (role title and date)"
       ],
       "ringsHeading": "How the tier sets the rings",
       "ringsIntro": "The tier sets how much of the Visual Compass Model a decision works through.",
       "part3": "Part 3: templates",
-      "recordHeading": "Decision record template",
+      "recordHeading": "Decision log record template",
       "recordIntro": "Keep one record per decision and fill it in as you work through the five steps.",
       "recordCols": [
         "Field",
@@ -3216,7 +3216,7 @@
         "Notes and evidence"
       ],
       "part4": "Part 4: checklists",
-      "gateHeading": "The decision gate before Respond",
+      "gateHeading": "The decision gate at Respond",
       "gateIntro": "Check the red lines first. If any red line is hit, stop.",
       "redCheck": "No red line is hit:",
       "gateChecks": "The gate checks are met:",
