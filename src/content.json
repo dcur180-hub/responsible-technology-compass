@@ -571,7 +571,7 @@
       "level": 1,
       "trigger": "Routine, lower-impact decisions with no Standard or Full trigger.",
       "why": "No Standard or Full trigger applies: a routine, lower-impact decision.",
-      "adds": "The base checks; option zero is always included.",
+      "adds": "The base checks: basic impacts and open questions. Option zero is always included.",
       "signs": "The decision owner self-certifies.",
       "review": "At the first trigger, plus a quarterly sample.",
       "signsShort": "the decision owner self-certifies",
@@ -583,7 +583,7 @@
       "level": 2,
       "trigger": "Personal information, heavy reliance on one supplier, or material energy or hardware impacts.",
       "why": "A Standard trigger applies: personal information, heavy reliance on one supplier, or material energy or hardware impacts.",
-      "adds": "Standard adds to Quick: at Identify, map the people, suppliers and systems involved.",
+      "adds": "Standard adds to Quick: evidence and follow-up, and at Identify a map of the people, suppliers and systems involved.",
       "signs": "The responsible-tech owner signs.",
       "review": "Six months after go-live, or at the first trigger.",
       "signsShort": "the responsible-tech owner signs",
@@ -595,7 +595,7 @@
       "level": 3,
       "trigger": "Serious or hard-to-reverse harm, decisions about people (eligibility, pricing, hiring, access), or biometrics.",
       "why": "A Full trigger applies: serious or hard-to-reverse harm, decisions about people (eligibility, pricing, hiring, access), or biometrics.",
-      "adds": "Full adds to Quick and Standard: map the people, suppliers and systems involved; group review and executive sign-off.",
+      "adds": "Full adds to Quick and Standard: risk testing and human review. Affected people can ask for a human review, a named reviewer can intervene, and serious failure and misuse scenarios are tested.",
       "signs": "Group review and executive sign-off.",
       "review": "Before go-live, at three months, then yearly.",
       "signsShort": "group review and executive sign-off",
@@ -1666,7 +1666,7 @@
       },
       {
         "name": "Evaluate",
-        "text": "Benefits, harms and costs. Run the checklist for your tier, ask the vendor questions, choose the SDG target the decision touches and record a baseline."
+        "text": "Benefits, harms and costs. Run the checks for your tier, ask the vendor questions, choose the SDG target the decision touches, if any, and record a baseline."
       },
       {
         "name": "Prioritise",
@@ -1682,7 +1682,7 @@
       }
     ],
     "panelLabel": "In the worked example (Standard)",
-    "panelIntro": "A 30-person Auckland firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries.",
+    "panelIntro": "A 30-person firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries.",
     "panels": {
       "Identify": "Client conversations are personal information, so it is Standard and a privacy impact assessment comes first.",
       "Evaluate": "Video-call apps are a ‘No excuse’ row in the Proxima Way, so the vendor is asked about staff hours and wellbeing; the RBA Code’s 60-hour cap is a minimum, not best practice (confirmed by Proxima, 18 November 2026).",
@@ -1692,19 +1692,19 @@
     },
     "laneCells": {
       "quick": {
-        "Evaluate": "checklist for your tier",
+        "Evaluate": "basic impacts and open questions",
         "Respond": "owner self-certifies",
         "Review": "at the first trigger, plus a quarterly sample"
       },
       "standard": {
         "Identify": "map the people, suppliers and systems involved",
-        "Evaluate": "checklist for your tier",
+        "Evaluate": "adds evidence and follow-up",
         "Respond": "responsible-tech owner signs",
         "Review": "six months after go-live, or at the first trigger"
       },
       "full": {
         "Identify": "map the people, suppliers and systems involved",
-        "Evaluate": "checklist for your tier",
+        "Evaluate": "adds risk testing and human review",
         "Respond": "group review and executive sign-off",
         "Review": "before go-live, at three months, then yearly"
       }
@@ -1851,7 +1851,7 @@
       "A person checks AI-assisted reports before decision-makers see them.",
       "Biometrics need a documented proportionality assessment first, in line with the Office of the Privacy Commissioner’s Biometric Processing Privacy Code 2025."
     ],
-    "candNote": "Each candidate is for Proxima to decide; neither is in the playbook yet.",
+    "candNote": "Each candidate is for Proxima to decide; neither is a red line in the playbook yet. The Full tier already asks for a documented proportionality assessment. Adopted as a red line, the second candidate would stop any biometric option that has none.",
     "maoriRedPointer": "Red lines for Māori data: three from the Te Tiriti review and five proposed in response. They are set out on [the Māori data page](tiriti.html#maori-red-lines).",
     "dualHeading": "Dual authorisation for Māori data (proposed)",
     "dual": [
@@ -1923,7 +1923,7 @@
           "The five steps can be compared with the four dimensions of responsible innovation set out by Stilgoe, Owen and Macnaghten (2013): anticipation, reflexivity, inclusion and responsiveness."
         ],
         [
-          "The checklist at Evaluate",
+          "The checks at Evaluate",
           "Checklists help only when they fit how people already work: ‘unless checklists are grounded in practitioners’ needs, they may be misused’ (Madaio et al., 2020)."
         ],
         [
@@ -1936,7 +1936,7 @@
         ],
         [
           "The vendor questions",
-          "A review of public procurement of AI found that the public sector deploys AI systems ‘without robust due diligence, monitoring, or transparency’ (Hickok, 2024). The vendor questions ask for that evidence in writing before a decision."
+          "An analysis of public procurement of AI states that AI systems are deployed by the public sector ‘without robust due diligence, monitoring, or transparency’ (Hickok, 2024). The vendor questions ask for that evidence in writing before a decision."
         ],
         [
           "The decision log",
@@ -2045,7 +2045,7 @@
         "tier": "standard",
         "title": "automated meeting notes",
         "kicker": "The playbook’s worked example",
-        "decision": "A 30-person Auckland firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries.",
+        "decision": "A 30-person firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries.",
         "outcome": "Go with conditions.",
         "body": "Client conversations are personal information, so it is Standard and a privacy impact assessment comes first. Video-call apps are a ‘No excuse’ row in the Proxima Way, so the vendor is asked about staff hours and wellbeing; the RBA Code’s 60-hour cap is a minimum, not best practice (confirmed by Proxima, 18 November 2026).",
         "conditionsHeading": "Conditions",
@@ -2065,7 +2065,7 @@
         "illustrative": false,
         "record": {
           "1": "#001; 26 November 2026; Open until the conditions are met",
-          "2": "a 30-person Auckland firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries",
+          "2": "a 30-person firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries",
           "3": "operations manager owns; responsible-tech owner signs (role titles)",
           "4": "Not involved (assumed for this example). If the tool were asked to record and transcribe meetings held in te reo Māori, the recordings and transcripts would be Māori data and knowledge, and the answer would be Involved: see the [Māori data example](tiriti.html#maori-data-example).",
           "5": "Standard: client conversations are personal information, and no Full trigger applies",
@@ -2211,7 +2211,7 @@
   },
   "sdg": {
     "standfirst": "The brief names two Sustainable Development Goals, SDG 12 and SDG 9. Here we work through them in detail: the targets and indicators a decision touches, where the playbook touches them, and what a client could measure.",
-    "bridge": "The Compass Framework goes wider. Its four core dimensions carry ten targets across six goals: 8.3, 8.8 and 10.3 for People; 9.2 and 12.2 for Purpose; 9.4, 12.6 and 13.3 for Planet; 10.2 and 16.10 for Privacy. Targets 12.2, 12.6 and 9.4 appear in both places. Targets 12.5 and 12.7 are added here because option zero and the vendor questions touch them directly.",
+    "bridge": "The Compass Framework goes wider. Its four core dimensions carry ten targets across six goals: 8.3, 8.8 and 10.3 for People; 9.2 and 12.2 for Purpose; 9.4, 12.6 and 13.3 for Planet; 10.2 and 16.10 for Privacy. Targets 12.2, 12.6 and 9.4 appear in both places. Target 12.5 is added here because option zero acts on it directly. Target 12.7 is added because the vendor questions are procurement questions, although the target itself concerns public procurement.",
     "logic": "Decisions link to SDG targets, not whole goals, because a target is specific enough to inform a decision and to track over time. The decision log records a baseline and a measure, and the review checks progress against the baseline. A target is never forced: where it is not relevant to a decision, it is left out of the assessment.",
     "opening": "The goal labels on this site are plain text and use the UN’s short goal names; no UN icons are used, and this site is not affiliated with the United Nations. Targets and indicators are from UN DESA (sdgs.un.org/goals); the goals belong to the UN’s 2030 Agenda.",
     "goals": [
@@ -2255,18 +2255,18 @@
         "target": "12.6",
         "text": "Encourage companies, especially large and transnational companies, to adopt sustainable practices and to integrate sustainability information into their reporting cycle",
         "indicator": "indicator 12.6.1, number of companies publishing sustainability reports",
-        "link": "for every decision, suppliers are asked for the evidence behind their emissions claims",
+        "link": "for every decision, suppliers are asked for information about the technology’s carbon emissions",
         "measure": "share of suppliers disclosing emissions",
         "goal": "g12",
-        "linkTo": "playbook.html#vendor-questions",
+        "linkTo": "playbook.html#vendor-energy",
         "linkLabel": "see the questions"
       },
       {
         "target": "12.7",
         "text": "Promote public procurement practices that are sustainable, in accordance with national policies and priorities",
         "indicator": "indicator 12.7.1, number of countries implementing sustainable public procurement policies and action plans",
-        "link": "the vendor questions become tender criteria",
-        "measure": "No measure is proposed. The vendor questions are how the playbook acts on this target",
+        "link": "the target concerns public procurement; for a public-sector client, the vendor questions could be used as tender criteria (a suggestion, not tested)",
+        "measure": "No measure is proposed",
         "goal": "g12",
         "linkTo": "playbook.html#vendor-questions",
         "linkLabel": "see the questions"
@@ -2356,7 +2356,7 @@
         "evidence": "Office of the Privacy Commissioner (2026), Manage My Health inquiry: Health NZ’s project team appeared to have relied too much on what the vendor told it about security and privacy (see [When technology decisions go wrong](index.html#when-technology-decisions-go-wrong)); the playbook’s [vendor questions](playbook.html#vendor-questions); final presentation, 10 December 2026 (‘Following one answer into the log’). On public procurement of AI: Hickok (2024). On assessing privacy before, not after: Clarke (2009)."
       },
       {
-        "title": "Start recording four measures now, so the first review has a baseline.",
+        "title": "Start recording the measures for four SDG targets now, so the first review has a baseline.",
         "detail": "Average device service life (SDG target 12.2); purchases avoided through option zero and the share of retired devices reused rather than recycled (12.5); the share of suppliers disclosing emissions (12.6); and carbon per unit of work, following the Software Carbon Intensity specification (9.4).",
         "why": "Each logged decision gives the client a baseline to measure against SDG targets. The SDGs run to 2030, so recording now gives a baseline at the first review.",
         "who": "The client’s decision owner, with the consultant",
@@ -2742,7 +2742,7 @@
           "Review with Potaua Biasiny-Tule, 1 December 2026 (team notes)",
           "Te Hiku Media (n.d.), [Kaitiakitanga License](https://github.com/TeHikuMedia/Kaitiakitanga-License) (repository README; the licence text itself was not read, so it is described here from the two reports below)",
           "Winkless, L. (2026), [Māori Text-to-Speech Model Spurns Big Tech’s Values](https://spectrum.ieee.org/indigenous-ai-voice-models-maori), IEEE Spectrum, 21 May 2026",
-          "Kukutai, T. (2024), [How Indigenous communities in New Zealand are protecting their data](https://www.waikato.ac.nz/assets/Uploads/Research/Research-institutes-centres-and-groups/Institutes/TKRI/Publications/Science_Kukutai2024_How_Indigenous_Communities_Protecting_Data.pdf), Science, 384(6691), https://doi.org/10.1126/science.ado9298",
+          "Kukutai, T. (2024), [How Indigenous communities in New Zealand are protecting their data](https://doi.org/10.1126/science.ado9298), Science, 384(6691), eado9298 ([open copy, University of Waikato](https://www.waikato.ac.nz/assets/Uploads/Research/Research-institutes-centres-and-groups/Institutes/TKRI/Publications/Science_Kukutai2024_How_Indigenous_Communities_Protecting_Data.pdf))",
           "New Zealand Human Rights Commission (n.d.), [The Rights of Indigenous Peoples: What you need to know](https://tikatangata.org.nz/cms/assets/Documents/Guidelines-and-resources/UNDRIP/NZHR_Booklet_12_WEB.pdf) (booklet on the UN Declaration)"
         ]
       },
