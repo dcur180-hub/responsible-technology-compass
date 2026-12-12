@@ -54,7 +54,7 @@ const tiritiStatus = () => `<p class="status-line" id="${uid('tiriti-status')}">
 const tiritiChip = () => `<a href="tiriti.html#tiriti-status">${chip(C.chips.tiriti, 'chip-tiriti')}</a>`;
 
 /* ---------- figures ---------- */
-const FIG_ORDER = ['instrument', 'method', 'north', 'gains', 'trigger', 'card', 'wheel', 'systems', 'askdo', 'treetier', 'treeoutcome', 'track', 'gate', 'record', 'compare', 'caught', 'ledger', 'ewaste', 'footprint', 'horizon'];
+const FIG_ORDER = ['instrument', 'method', 'north', 'gains', 'trigger', 'card', 'wheel', 'systems', 'askdo', 'treetier', 'treeoutcome', 'track', 'gate', 'record', 'thread', 'compare', 'caught', 'ledger', 'ewaste', 'footprint', 'horizon'];
 const FIGNUM = Object.fromEntries(FIG_ORDER.map((k, i) => [k, i + 1]));
 // A print page numbers its own figures from 1 (set by buildPrint); everywhere else uses the report's numbers.
 let FIGSEQ = null;
@@ -293,10 +293,14 @@ function figCompare() {
     { html: `<strong>${t(label)}</strong>`, label: '' },
     ...['quick', 'standard', 'full'].map((k, j) => {
       const v = m.matrixCells[k][i];
-      return { html: v == null ? `<span class="muted">${t(m.notInDraft)}</span>` : t(cap1(v)), label: cols[j + 1] };
+      return { html: t(cap1(v)), label: cols[j + 1] };
     })
   ]);
   return figure('compare', table({ caption: 'Three decisions compared', cols: ['Field', ...cols.slice(1)], rows, captionHidden: true, cls: 'compare' }));
+}
+function figThread() {
+  const th = C.examples.thread;
+  return figure('thread', `<ol class="thread">${th.stops.map(([name, text], i) => `<li><p class="thread-head"><span class="thread-n">${String(i + 1).padStart(2, '0')}</span> ${t(name)}</p><p>${t(text)}</p></li>`).join('')}</ol>`);
 }
 function figCaught() {
   const cs = C.caseStudy;
@@ -310,15 +314,15 @@ function figLedger() {
   const rows = s.rows.map((r) => [
     { html: `<strong>${t(r.target)}</strong> <span class="goal-tag">${t(r.goal === 'g12' ? 'SDG 12' : 'SDG 9')}</span><span class="cell-note">${t(cap1(r.text))}</span>` },
     t(cap1(r.indicator)),
-    `${t(cap1(r.link))} <a href="${r.linkTo}">${t(r.linkLabel)}<span class="visually-hidden"> for target ${esc(r.target)}</span></a>`,
-    r.measure ? t(cap1(r.measure)) : `<span class="muted">${t(s.measureMissing)}</span>`
+    `${t(cap1(r.link))} <span class="cell-link"><a href="${r.linkTo}">${t(cap1(r.linkLabel))}<span class="visually-hidden"> for target ${esc(r.target)}</span></a></span>`,
+    t(cap1(r.measure))
   ]);
   return figure('ledger', table({ caption: 'From target to measure', cols: s.cols, rows, captionHidden: true, cls: 'ledger' }));
 }
 const bar = (pct) => `<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" width="100%" height="24" aria-hidden="true" focusable="false"><rect width="100" height="6" fill="#DDE5E3"/><rect width="${pct}" height="6" fill="#0E676D"/></svg>`;
 const figEwaste = () => figure('ewaste', `<p class="bar-intro">${t(C.sdg.ewaste.total)}</p>${bar(C.sdg.ewaste.pct)}
 <ul class="bar-key"><li><span class="key key-on" aria-hidden="true"></span>${t(C.sdg.ewaste.label)}</li><li><span class="key key-off" aria-hidden="true"></span>${t(cap1(C.sdg.ewaste.rest))}</li></ul>`);
-const figFootprint = () => figure('footprint', `<p class="bar-intro">${t(C.sdg.footprintAxis)}:</p>${C.sdg.footprint.map((f) => `<p class="bar-label">${t(f.device)}: production about ${f.pct}%</p>${bar(f.pct)}`).join('')}`);
+const figFootprint = () => figure('footprint', `<p class="bar-intro">${t(C.sdg.footprintAxis)}:</p>${C.sdg.footprint.map((f) => `<p class="bar-label">${t(f.label)}</p>${bar(f.pct)}`).join('')}`);
 function figHorizon() {
   const n = C.next;
   return figure('horizon', `<ol class="timeline">${n.timeline.map((x) => `<li><time datetime="${x.iso}">${t(x.date)}</time> <span>${t(x.text)}</span></li>`).join('')}</ol>
@@ -584,18 +588,18 @@ function rExamples(L, mode) {
   const e = C.examples;
   const items = e.items.map((x) => {
     const tier = C.tiers[x.tier].name;
-    const rec = Object.entries(x.record).map(([n, v]) => {
+    const rec = Object.entries(x.record || {}).map(([n, v]) => {
       const f = C.playbook.logFields.find((ff) => String(ff.n) === n);
       return `<div><dt>Field ${n}: ${t(f.label)}</dt><dd>${t(cap1(v))}</dd></div>`;
     }).join('');
-    const record = mode === 'page'
+    const record = !x.record ? '' : mode === 'page'
       ? `<details class="record"><summary>${t(e.recordSummary)}</summary><p class="note">${t(e.recordNote)}</p><dl class="record-list">${rec}</dl></details>`
       : `<p class="part-head">${t('As a decision-log record')}</p><dl class="record-list">${rec}</dl>`;
     const preset = C.presets.find((pp) => pp.example === x.id);
     return `<section class="example" id="${uid(x.id)}" aria-labelledby="${x.id}-h">
-<h${L} id="${uid(x.id + '-h')}">${t(tier + ': ' + x.decision.replace(/\.$/, '').replace(/^A /, 'a ').replace(/^AI /, 'AI '))}</h${L}>
+<h${L} id="${uid(x.id + '-h')}">${t(tier + ': ' + x.title)}</h${L}>
 <p class="kicker">${t(x.kicker)}${x.illustrative ? ' ' + chip(C.chips.illustrative) : ''}</p>
-<dl class="facts"><div><dt>${t(e.outcome)}</dt><dd>${t(cap1(x.outcome))}</dd></div></dl>
+<dl class="facts"><div><dt>${t(e.decisionLabel)}</dt><dd>${t(x.decision)}</dd></div><div><dt>${t(e.outcome)}</dt><dd>${t(cap1(x.outcome))}</dd></div></dl>
 ${P(x.body)}
 ${x.conditions.length ? `<p class="part-head">${t(x.conditionsHeading)}</p>${UL(x.conditions.map(cap1))}${P(x.conditionsNote)}` : ''}
 ${x.also.length ? `<p class="part-head">${t(x.alsoHeading)}</p>${UL(x.also.map(cap1))}` : ''}
@@ -605,20 +609,29 @@ ${record}
 ${mode === 'page' && preset ? `<p><a href="index.html?preset=${preset.id}#take-a-bearing">${t(e.takeThis)}<span class="visually-hidden">: ${esc(preset.label)}</span></a></p>` : ''}
 </section>`;
   }).join('');
-  return P(e.standfirst, 'lede') + items + h(L, e.matrixHeading, 'compare') + figCompare() + sources(C.sources.perSection.examples);
+  const th = e.thread;
+  const thread = h(L, th.heading, 'one-decision') + P(th.intro) + figThread() + P(th.handoffIntro) +
+    `<ul class="handoff">${th.handoff.map(([from, what]) => `<li><strong>${t(from)}:</strong> ${t(what)}</li>`).join('')}</ul>`;
+  return P(e.standfirst, 'lede') + thread + items + h(L, e.matrixHeading, 'compare') + figCompare() + sources(C.sources.perSection.examples);
 }
 function rCase(L) {
   const cs = C.caseStudy;
-  return P(cs.intro) + figCaught() + P(cs.closing) + sources(C.sources.perSection.caseStudy);
+  return P(cs.intro) + figCaught() +
+    h(L, cs.why.heading, 'case-why') + cs.why.text.map((p) => P(p)).join('') +
+    h(L, cs.steps.heading, 'case-steps') + `<p>${chip(cs.steps.note.replace(/\.$/, ''))}</p>` +
+    `<ol class="worked-path">${cs.steps.items.map(([name, text]) => `<li><strong>${t(name)}.</strong> ${t(text)}</li>`).join('')}</ol>` +
+    h(L, cs.lessons.heading, 'case-lessons') + OL(cs.lessons.items) +
+    P(cs.limit, 'note') + P(cs.closing) + sources(C.sources.perSection.caseStudy);
 }
 function rSdgs(L) {
   const s = C.sdg;
-  return P(s.standfirst, 'lede') + P(s.opening, 'note') +
+  return P(s.standfirst, 'lede') +
     `<dl class="goals">${s.goals.map((g) => `<div><dt>${t('SDG ' + g.n)}</dt><dd>${t(g.name)}</dd></div>`).join('')}</dl>` +
-    h(L, 'From target to measure', 'targets') + figLedger() +
+    P(s.bridge) + P(s.logic) + P(s.opening, 'note') +
+    h(L, 'From target to measure', 'targets') + P(s.baseline) + figLedger() +
     h(L, s.fallingBehindHeading, 'falling-behind') + figEwaste() + figFootprint() +
     `<p>${chip(s.analysisLabel)} ${t(s.analysisNote)}</p>` +
-    h(L, s.contextHeading, 'context') + P(s.pointer) + P(s.iso) + P(s.futureFit) +
+    h(L, s.contextHeading, 'context') + P(s.progress) + P(s.iso) + P(s.futureFit) +
     sources(C.sources.perSection.sdgs);
 }
 function rNext(L) {

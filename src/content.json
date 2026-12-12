@@ -393,7 +393,7 @@
     "unsureNote": "An Unsure answer counts as Yes.",
     "take": "Take the bearing",
     "clear": "Start again",
-    "presetsIntro": "Or start from a real decision:",
+    "presetsIntro": "Or start from a worked example:",
     "errors": {
       "maori": "Answer the Māori data trigger first. It comes before the tier questions.",
       "std": "Choose Yes, No or Unsure for the Standard triggers.",
@@ -427,7 +427,7 @@
       "raisedClient": "Raised at the client’s request.",
       "clientCannot": "The client asked for a higher tier, but the triggers already set this tier or a higher one.",
       "maoriRedPrefix": "Māori data:",
-      "maoriRedMore": "Five further red lines for Māori data are proposed (being confirmed).",
+      "maoriRedMore": "Five further red lines for Māori data are proposed in response to the review.",
       "seeExample": "Read the worked example for {tier}",
       "openPlaybook": "Open the playbook at the {tier} tier",
       "copy": "Copy bearing as text",
@@ -547,7 +547,7 @@
     },
     {
       "id": "video",
-      "label": "Video-call app with AI summaries",
+      "label": "Automated meeting notes (a video-call app)",
       "std": "yes",
       "full": "no",
       "example": "ex-standard",
@@ -712,7 +712,7 @@
         "Don’t use it for harm.",
         "Don’t commercialise it without talking to me."
       ],
-      "proposedLabel": "Proposed further red lines, our response to the review (being confirmed):",
+      "proposedLabel": "Proposed further red lines, our response to the review:",
       "proposed": [
         "No use of knowledge identified as tapu.",
         "No use that feeds disinformation or harm, including through AI tools.",
@@ -746,7 +746,7 @@
           "putting things right in a way the rights holders accept, not only meeting legal obligations."
         ]
       ],
-      "note": "Scaled from a minor lapse to a major breach. We found no published breach process for Māori data, so these five steps are our proposal in response to the review and are being confirmed."
+      "note": "Scaled from a minor lapse to a major breach. We found no published breach process for Māori data, so these five steps are our proposal in response to the review."
     },
     "names": "Names are written as their owners publish them, with macrons; this site coins or adapts no te reo Māori names.",
     "flow": {
@@ -1666,10 +1666,11 @@
       }
     ],
     "panelLabel": "In the worked example (Standard)",
-    "panelIntro": "A 30-person Auckland firm, a video-call app that records meetings and writes AI summaries.",
+    "panelIntro": "A 30-person Auckland firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries.",
     "panels": {
       "Identify": "Client conversations are personal information, so it is Standard and a privacy impact assessment comes first.",
       "Evaluate": "Video-call apps are a ‘No excuse’ row in the Proxima Way, so the vendor is asked about staff hours and wellbeing; the RBA Code’s 60-hour cap is a minimum, not best practice (confirmed by Proxima, 18 November 2026).",
+      "Prioritise": "Protecting private client conversations matters most in this decision, so how the supplier stores and uses recordings will affect whether it goes ahead.",
       "Respond": "Go with conditions: the privacy impact assessment; written confirmation on training, storage and retention; the vendor’s answer on staff hours; an accessibility report. If any cannot be met, it becomes Not now.",
       "Review": "Six months after go-live, or at the first trigger. Also a notice in every meeting invite plus an opt-out, and a check that transcripts are accurate for everyone who speaks."
     },
@@ -1799,7 +1800,7 @@
     "stamp": "Superseded",
     "stampCaption": "Reversed? Stamped superseded, kept on file.",
     "exampleHeading": "The worked example as a record",
-    "exampleMissing": "Not filled in the draft example",
+    "exampleMissing": "Not used in this example",
     "formHeading": "Fill in a record",
     "formIntro": "Saved in this browser only. Nothing is sent anywhere. Keep personal and Māori data out of the record, and use role titles, not names.",
     "formSaved": "Saved in this browser only, {time}.",
@@ -1894,12 +1895,59 @@
     }
   },
   "examples": {
-    "standfirst": "The same layout for every tier: a decision, its outcome, the conditions, and the review cadence. Depth is the only thing that changes.",
+    "standfirst": "The same layout for every tier: a decision, its outcome, the conditions and the review cadence. Depth is the only thing that changes. All three are examples written by the team to show the tiers at work; none is a real client decision.",
+    "thread": {
+      "heading": "One decision, start to record",
+      "intro": "In the final presentation one decision ran through all three deliverables: should a firm turn on automated meeting notes? It is the Standard example below. The six stops show where each deliverable does its work.",
+      "stops": [
+        [
+          "Centre",
+          "The decision, including option zero: keep the current process."
+        ],
+        [
+          "Triage",
+          "The Māori data trigger comes first. Client conversations are personal information, so the tier is Standard."
+        ],
+        [
+          "Rings",
+          "Privacy and People come first: check transcription errors, captions and retention rules."
+        ],
+        [
+          "Evaluate",
+          "The vendor is asked about storage, training switched off in writing, staff hours and accessibility."
+        ],
+        [
+          "Respond",
+          "Go with conditions. If any condition cannot be met, the outcome becomes Not now."
+        ],
+        [
+          "Review",
+          "Six months after go-live, or at the first review trigger."
+        ]
+      ],
+      "handoffIntro": "What moves from a workshop into the client’s governance process is a record the client can act on:",
+      "handoff": [
+        [
+          "From the Visual Compass Model",
+          "the decision, option zero and the escalation route"
+        ],
+        [
+          "From the Compass Framework",
+          "the relevant questions and the evidence they need"
+        ],
+        [
+          "From the Implementation Playbook",
+          "the open conditions, the approver, the owner and the review date"
+        ]
+      ]
+    },
+    "decisionLabel": "Decision",
     "items": [
       {
         "id": "ex-quick",
         "tier": "quick",
-        "kicker": "From the draft decision log",
+        "title": "a request for new laptops",
+        "kicker": "From the playbook’s decision log",
         "decision": "A request for new laptops.",
         "outcome": "Three batteries replaced, no new laptops.",
         "body": "It follows the Proxima Way’s guidance not to upgrade a model that still works, and is logged against SDG target 12.5.",
@@ -1910,7 +1958,8 @@
         "record": {
           "2": "a request for new laptops",
           "3": "decision owner, self-certifies (role title)",
-          "5": "Quick",
+          "4": "Not involved",
+          "5": "Quick: no Standard or Full trigger applies",
           "6": "new laptops; option zero: repair, replacing three batteries",
           "8": "three batteries replaced, no new laptops; the Proxima Way advises against upgrading a model that still works",
           "9": "SDG target 12.5 (Future-Fit goal: open question for Proxima)",
@@ -1921,8 +1970,9 @@
       {
         "id": "ex-standard",
         "tier": "standard",
+        "title": "automated meeting notes",
         "kicker": "The playbook’s worked example",
-        "decision": "A 30-person Auckland firm wants a video-call app that records meetings and writes AI summaries.",
+        "decision": "A 30-person Auckland firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries.",
         "outcome": "Go with conditions.",
         "body": "Client conversations are personal information, so it is Standard and a privacy impact assessment comes first. Video-call apps are a ‘No excuse’ row in the Proxima Way, so the vendor is asked about staff hours and wellbeing; the RBA Code’s 60-hour cap is a minimum, not best practice (confirmed by Proxima, 18 November 2026).",
         "conditionsHeading": "Conditions",
@@ -1941,42 +1991,38 @@
         "review": "Six months after go-live, or at the first trigger.",
         "illustrative": false,
         "record": {
-          "2": "a 30-person Auckland firm wants a video-call app that records meetings and writes AI summaries",
-          "3": "responsible-tech owner signs (role title)",
-          "5": "Standard",
-          "6": "the video-call app with conditions; option zero",
-          "8": "Go with conditions: privacy impact assessment; written confirmation on training, storage and retention; staff hours answer; accessibility report",
-          "9": "Not set yet: which Future-Fit goals to use is an open question for Proxima.",
-          "11": "six months after go-live, or at the first trigger"
+          "1": "#001; 26 November 2026; Open until the conditions are met",
+          "2": "a 30-person Auckland firm asks whether to turn on automated meeting notes: a video-call app would record its meetings and write AI summaries",
+          "3": "operations manager owns; responsible-tech owner signs (role titles)",
+          "4": "Not involved (assumed for this example). If the tool were asked to record and transcribe meetings held in te reo Māori, the recordings and transcripts would be Māori data and knowledge, and the answer would be Involved: see the [Māori data example](tiriti.html#maori-data-example).",
+          "5": "Standard: client conversations are personal information, and no Full trigger applies",
+          "6": "enable or procure automated notes; or option zero: keep the current process and take notes by hand",
+          "7": "The vendor’s answers on storage, training use, staff hours and accessibility. One answer followed through: ‘Is personal data stored or processed overseas?’ Unsure: the vendor’s terms don’t say. Task: the IT manager checks with the vendor by a set date.",
+          "8": "Go with conditions: the privacy impact assessment; written confirmation on training, storage and retention; the vendor’s answer on staff hours; an accessibility report. If any cannot be met, it becomes Not now.",
+          "9": "No target is set in this example. Which Future-Fit goals to use is an open question for Proxima.",
+          "10": "hours of note-taking saved each week; complaints or opt-outs; volume of recording data stored",
+          "11": "six months after go-live, or at the first trigger",
+          "12": "one staff member was uneasy about recordings, so an opt-out is offered and a notice goes in every meeting invite"
         },
         "sdgTarget": null
       },
       {
         "id": "ex-full",
         "tier": "full",
-        "kicker": "Illustrative: not in the playbook",
+        "title": "AI screening of job applications",
+        "kicker": "What the Full tier asks for",
         "decision": "AI screening of job applications.",
-        "outcome": "Not in the draft: the Full-tier example is still being written.",
+        "outcome": "Not worked through. This example is illustrative: it shows what the Full tier asks for before a decision about people is signed off.",
         "body": "Decisions about people mean Full, as would biometrics, for example facial recognition for building access. Group review and executive sign-off; a documented proportionality assessment; affected people can ask for a human review; a named reviewer can intervene; serious failure and misuse scenarios are tested.",
         "conditions": [],
         "also": [],
         "review": "Before go-live, at three months, then yearly.",
         "illustrative": true,
-        "footnote": "Not yet written in the playbook; shown to illustrate the Full tier.",
-        "record": {
-          "2": "AI screening of job applications (illustrative)",
-          "3": "group review and executive sign-off (role titles)",
-          "5": "Full",
-          "6": "Not in the draft: the Full-tier example is still being written.",
-          "8": "Not in the draft: the Full-tier example is still being written.",
-          "9": "Not set yet: which Future-Fit goals to use is an open question for Proxima.",
-          "11": "before go-live, at three months, then yearly"
-        },
         "sdgTarget": null
       }
     ],
     "recordSummary": "Show as a decision-log record",
-    "recordNote": "Record view: team wording from the draft log’s facts.",
+    "recordNote": "Record view: the fields this example fills, in the decision log’s order.",
     "takeThis": "Take this bearing",
     "outcome": "Outcome",
     "review": "Review",
@@ -1985,57 +2031,49 @@
     "matrixRows": [
       "Decision",
       "Trigger",
-      "Tier",
       "First action",
       "Outcome",
       "Sign-off",
-      "Review",
-      "SDG target"
+      "Review"
     ],
     "matrixCells": {
       "quick": [
         "A request for new laptops",
         "no Standard or Full trigger",
-        "Quick",
-        null,
+        "option zero: repair",
         "three batteries replaced, no new laptops",
         "decision owner self-certifies",
-        "at the first trigger, plus a quarterly sample",
-        "12.5"
+        "at the first trigger, plus a quarterly sample"
       ],
       "standard": [
-        "A 30-person Auckland firm wants a video-call app that records meetings and writes AI summaries",
+        "Automated meeting notes: a video-call app that records meetings and writes AI summaries",
         "personal information",
-        "Standard",
         "privacy impact assessment",
         "Go with conditions",
         "responsible-tech owner signs",
-        "six months after go-live, or at the first trigger",
-        "chosen at Evaluate: not in the draft"
+        "six months after go-live, or at the first trigger"
       ],
       "full": [
-        "AI screening of job applications (illustrative)",
+        "AI screening of job applications",
         "decisions about people",
-        "Full",
         "documented proportionality assessment",
-        null,
+        "no outcome is worked through",
         "group review and executive sign-off",
-        "before go-live, at three months, then yearly",
-        null
+        "before go-live, at three months, then yearly"
       ]
-    },
-    "notInDraft": "not in the draft"
+    }
   },
   "caseStudy": {
     "heading": "Case study: Deloitte and DEWR, 2025",
-    "intro": "Proxima asked for a real case study. This one is a real event, as reported by news media in 2025 and on DEWR’s own website; the analysis is the team’s.",
+    "intro": "Proxima suggested a real case study and gave this one as an example. It is a real event, as reported by news media in 2025 and on DEWR’s own website; the analysis is the team’s.",
     "happenedHeading": "What happened",
     "happenedNote": "As reported by news media in 2025 and on the department’s own website.",
     "happened": [
-      "In 2025 Deloitte Australia delivered a report to the Department of Employment and Workplace Relations (DEWR).",
-      "The report contained made-up references and an invented court quote; generative AI had been used.",
-      "A corrected report was published on 3 October 2025; the department said its substance and recommendations were unchanged.",
-      "Deloitte refunded part of its fee.",
+      "Deloitte Australia reviewed the Targeted Compliance Framework for the Department of Employment and Workplace Relations (DEWR) between December 2024 and June 2025. The report covered the department’s IT systems’ use of automated penalties in Australia’s welfare system.",
+      "The published report contained a fabricated quote from a federal court judgment and references to academic papers that do not exist.",
+      "A university researcher raised the errors with the media after the report was published.",
+      "A corrected report was published on 3 October 2025. It disclosed that a generative AI system had been used in writing the report, and the department said its substance and recommendations were unchanged.",
+      "Deloitte agreed to repay the final instalment under its contract.",
       "The report on DEWR’s website was updated again on 3 February 2026 to address identified corrections."
     ],
     "caughtHeading": "Where the compass could have caught it",
@@ -2043,19 +2081,64 @@
     "caught": [
       {
         "label": "At Evaluate: a vendor question",
-        "text": "From the ‘AI and human oversight’ vendor questions: Can you provide information about training data and human oversight?",
-        "status": "Already in the draft playbook."
+        "text": "From the ‘AI and human oversight’ vendor questions: Does the technology use AI or automated decision-making? Can you provide information about training data and human oversight?",
+        "status": "Already in the playbook."
       },
       {
         "label": "At Respond: a candidate red line",
         "text": "A person checks AI-assisted reports before decision-makers see them.",
-        "status": "The red line is a candidate for Proxima to decide; it is not yet in the playbook."
+        "status": "The red line is a candidate for Proxima to decide; it is not in the playbook."
       }
     ],
-    "closing": "Had the job been run through the compass and playbook, this question and this candidate red line could have caught it."
+    "why": {
+      "heading": "Why it matters for Proxima’s clients",
+      "text": [
+        "This was not a client buying an AI tool. It was a client buying a report, and AI arrived inside the supplier’s work. Consultants, contractors and software vendors may already be using AI in what they deliver, so a technology decision can be hidden inside an ordinary purchase.",
+        "The case also sits close to Proxima’s own work. Proxima is a consultancy, and its reports inform client decisions. The compass gives Proxima and its clients the same questions to ask on either side of that relationship."
+      ]
+    },
+    "steps": {
+      "heading": "The case through the five steps",
+      "note": "Team analysis.",
+      "items": [
+        [
+          "Identify",
+          "Commissioning a review becomes a technology decision as soon as the supplier might use AI. Option zero is the same review with AI use ruled out or limited."
+        ],
+        [
+          "Evaluate",
+          "The vendor questions on AI and human oversight would have raised the use of generative AI before the work started, not in a corrected report after publication."
+        ],
+        [
+          "Prioritise",
+          "The most serious consequence is wrong evidence reaching decisions about people on welfare payments. The client can act on it directly, through the contract."
+        ],
+        [
+          "Respond",
+          "Go with conditions: AI use is disclosed in writing, and a person checks every citation before the report reaches decision-makers."
+        ],
+        [
+          "Review",
+          "Spot-check a sample of citations on delivery. An incident, such as a published correction, is a review trigger."
+        ]
+      ]
+    },
+    "lessons": {
+      "heading": "Lessons for a client",
+      "items": [
+        "Ask every supplier about AI use, not only technology vendors. The vendor questions are worded for a technology purchase; for a report or another service, ask them about how the supplier does the work.",
+        "Make verification a written condition.",
+        "Agree it before work starts.",
+        "Spot-check on delivery."
+      ]
+    },
+    "limit": "We read news reports and DEWR’s own web page, not the contract. This analysis shows what the compass would ask; it does not claim to know what the department asked.",
+    "closing": "Had the job been run through the compass and playbook, these questions and this candidate red line could have caught it."
   },
   "sdg": {
-    "standfirst": "The compass works towards two Sustainable Development Goals. This page shows the targets and indicators a decision touches, where the playbook touches them, and what a client could measure.",
+    "standfirst": "The brief names two Sustainable Development Goals, SDG 12 and SDG 9. Here we work through them in detail: the targets and indicators a decision touches, where the playbook touches them, and what a client could measure.",
+    "bridge": "The Compass Framework goes wider. Its four core dimensions carry ten targets across six goals: 8.3, 8.8 and 10.3 for People; 9.2 and 12.2 for Purpose; 9.4, 12.6 and 13.3 for Planet; 10.2 and 16.10 for Privacy. Targets 12.2, 12.6 and 9.4 appear in both places. Targets 12.5 and 12.7 are added here because option zero and the vendor questions touch them directly.",
+    "logic": "Decisions link to SDG targets, not whole goals, because a target is specific enough to inform a decision and to track over time. The decision log records a baseline and a measure, and the review checks progress against the baseline. A target is never forced: where it is not relevant to a decision, it is left out of the assessment.",
     "opening": "The goal labels on this site are plain text and use the UN’s short goal names; no UN icons are used, and this site is not affiliated with the United Nations. Targets and indicators are from UN DESA (sdgs.un.org/goals); the goals belong to the UN’s 2030 Agenda.",
     "goals": [
       {
@@ -2076,7 +2159,7 @@
     "rows": [
       {
         "target": "12.2",
-        "text": "sustainable management and efficient use of natural resources",
+        "text": "By 2030, achieve the sustainable management and efficient use of natural resources",
         "indicator": "indicator 12.2.1, material footprint, material footprint per capita, and material footprint per GDP",
         "link": "option zero",
         "measure": "average device service life",
@@ -2086,17 +2169,17 @@
       },
       {
         "target": "12.5",
-        "text": "substantially reduce waste generation through prevention, reduction, recycling and reuse",
+        "text": "By 2030, substantially reduce waste generation through prevention, reduction, recycling and reuse",
         "indicator": "indicator 12.5.1, national recycling rate, tons of material recycled",
         "link": "the hardware reuse and e-waste question",
-        "measure": "purchases avoided through option zero; share of retired devices reused rather than recycled",
+        "measure": "purchases avoided through option zero; share of retired devices reused rather than recycled. In a pilot: devices kept in use, and kilograms sent to verified recycling",
         "goal": "g12",
         "linkTo": "playbook.html#vendor-energy",
         "linkLabel": "see the questions"
       },
       {
         "target": "12.6",
-        "text": "encourage companies to adopt sustainable practices and integrate sustainability information into their reporting",
+        "text": "Encourage companies, especially large and transnational companies, to adopt sustainable practices and to integrate sustainability information into their reporting cycle",
         "indicator": "indicator 12.6.1, number of companies publishing sustainability reports",
         "link": "for every decision, suppliers are asked for the evidence behind their emissions claims",
         "measure": "share of suppliers disclosing emissions",
@@ -2106,26 +2189,26 @@
       },
       {
         "target": "12.7",
-        "text": "promote sustainable public procurement practices",
+        "text": "Promote public procurement practices that are sustainable, in accordance with national policies and priorities",
         "indicator": "indicator 12.7.1, number of countries implementing sustainable public procurement policies and action plans",
         "link": "the vendor questions become tender criteria",
-        "measure": null,
+        "measure": "No measure is proposed. The vendor questions are how the playbook acts on this target",
         "goal": "g12",
         "linkTo": "playbook.html#vendor-questions",
         "linkLabel": "see the questions"
       },
       {
         "target": "9.4",
-        "text": "upgrade infrastructure and retrofit industries for sustainability, resource-use efficiency and clean technologies",
+        "text": "By 2030, upgrade infrastructure and retrofit industries to make them sustainable, with increased resource-use efficiency and greater adoption of clean and environmentally sound technologies and industrial processes, with all countries taking action in accordance with their respective capabilities",
         "indicator": "indicator 9.4.1, CO₂ emission per unit of value added",
         "link": "the energy and carbon emissions questions",
-        "measure": "carbon per unit of work, following the Software Carbon Intensity specification",
+        "measure": "carbon per unit of work, following the Software Carbon Intensity specification. In a pilot: kWh per device-year at the same service level",
         "goal": "g9",
         "linkTo": "playbook.html#vendor-energy",
         "linkLabel": "see the questions"
       }
     ],
-    "measureMissing": "Not yet drafted",
+    "baseline": "Each logged decision gives the client a baseline to measure against SDG targets. The SDGs run to 2030, so recording now gives a baseline at the first review. The last column lists what a client can start recording now.",
     "fallingBehindHeading": "E-waste and where a laptop’s footprint sits",
     "ewaste": {
       "total": "62 million tonnes (62 Mt) of e-waste generated worldwide in 2022.",
@@ -2136,18 +2219,20 @@
     "footprint": [
       {
         "device": "MacBook Air with M4 (Apple, 2025)",
-        "pct": 71
+        "pct": 71,
+        "label": "MacBook Air 15-inch with M4, 512GB SSD (Apple, 2025): production is 71% of 155 kg CO₂e"
       },
       {
         "device": "Surface Laptop Studio 2 (Microsoft, 2023)",
-        "pct": 78
+        "pct": 78,
+        "label": "Surface Laptop Studio 2 (Microsoft, 2023): production is 214 of 275 kg CO₂e, about 78% (our calculation)"
       }
     ],
     "footprintAxis": "Production share of lifecycle emissions, from the manufacturers’ own documents",
     "analysisLabel": "Team analysis",
-    "analysisNote": "For these two laptops most of the footprint is in manufacturing, so option zero and a longer service life act where most of the footprint is.",
-    "contextHeading": "Where to look next",
-    "pointer": "The UN SDG Report 2026 and Our World in Data’s SDG tracker report on goals that are falling behind; this site points to them without quoting their figures.",
+    "analysisNote": "For these two laptops most of the footprint is in production (materials, manufacture and assembly), so option zero and a longer service life act where most of the footprint is.",
+    "contextHeading": "Progress and related standards",
+    "progress": "The United Nations’ Sustainable Development Goals Report 2025 says ‘the current pace of change is insufficient to fully achieve all the Goals by 2030’. Under SDG 12 it reports that the global material footprint grew by 21.3% between 2015 and 2022, and it gives the same e-waste figure as the chart above.",
     "iso": "ISO’s web page for its AI management system standard, ISO/IEC 42001:2023, lists seven SDGs that the standard contributes to, including SDGs 9 and 12.",
     "futureFit": "Decision log field 9 links each decision to a Future-Fit Business Benchmark goal and an SDG target; which Future-Fit goals to use is a question for Proxima."
   },
@@ -2422,7 +2507,7 @@
     "worked": [
       "The work began with Proxima’s brief and a meeting on 13 November 2026. On 14 November we compared published frameworks for responsible technology. Six groups of concerns kept coming up across them: purpose and wellbeing, fairness and people, privacy and data, safety and reliability, transparency and accountability, and environment, which was the one most often weak or missing. Grouping them that way was our own analysis. By 21 November the framework had four core dimensions and six sub-dimensions.",
       "The same comparison pointed to using tiers as a triage step, not as a dimension. We kept to three tiers because every extra tier is one more judgement call for a beginner. On 23 November we mapped every dimension against the playbook’s steps, vendor questions and decision log. The mapping showed three gaps, which we filled with new vendor questions on accessibility, bias testing and training data.",
-      "Proxima gave feedback on 18 November and at the mid-project review on 26 November, where it was agreed that the written piece would be an interactive website. Proxima asked for a real case study: the one here is a real event from 2025. The Māori data approach was reviewed on 1 December, with further feedback on 8 December, and we changed the work in response. On 8 December the framework’s rationale was added. We presented the work on 10 December 2026, following one decision, whether to turn on automated meeting notes, through all three deliverables. This website is the written piece, submitted on 15 December 2026."
+      "Proxima gave feedback on 18 November and at the mid-project review on 26 November, where it was agreed that the written piece would be an interactive website. Proxima suggested a real case study: the one here is a real event from 2025. The Māori data approach was reviewed on 1 December, with further feedback on 8 December, and we changed the work in response. On 8 December the framework’s rationale was added. We presented the work on 10 December 2026, following one decision, whether to turn on automated meeting notes, through all three deliverables. This website is the written piece, submitted on 15 December 2026."
     ],
     "limitsHeading": "Limits of this work",
     "limits": [
@@ -2474,9 +2559,9 @@
       "compass": "OECD (2019, updated 2024), OECD AI Principles; New Zealand Public Service AI Framework; Australian Government Department of Industry, Science and Resources (2019), Australia’s AI Ethics Principles; for the lens, Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); Future17 Team 20, framework document (section 1, the rationale, as at 8 December 2026) (descriptions as at 8 December 2026), with the sources listed under each core dimension. Drawing: team.",
       "model": "Danish Design Center (2021), The Digital Ethics Compass; UK Department for Science, Innovation and Technology (2024), The Model for Responsible Innovation; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Proxima Consulting, The Proxima Way; Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger; review with Potaua Biasiny-Tule, 1 December 2026 (team notes). Drawing: team, from the 17 November concept.",
       "playbook": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; W3C (2024), WCAG 2.2; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; Future-Fit Foundation (2021), Future-Fit Business Benchmark; UN DESA, SDG targets and indicators (sdgs.un.org); Te Mana Raraunga (2018) and Te Kāhui Raraunga (2023, 2025) for the Māori data trigger, the Māori data red lines and vendor questions; Data.govt.nz, Māori data and AI: guidance for business; Future17 Team 20, vendor assessment questionnaire (Microsoft Forms prototype, as at 8 December 2026); Future17 Team 20, playbook prototype (tier rule and review triggers, as at 8 December 2026); review with Potaua Biasiny-Tule, 1 December 2026 (team notes); partner feedback of 18 November 2026 (team notes). Drawings: team, from the playbook.",
-      "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025 (for biometrics, which the illustrative Full example mentions; the Code covers biometric information only); W3C (2024), WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); the Full example is the team’s illustration, not yet in the playbook.",
+      "examples": "Proxima Consulting, The Proxima Way; Responsible Business Alliance (2024), Code of Conduct, version 8.0; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025 (for biometrics, which the illustrative Full example mentions; the Code covers biometric information only); W3C (2024), WCAG 2.2 (the accessibility report); UN DESA, SDG target 12.5 (sdgs.un.org); partner feedback of 18 November 2026 (team notes); Future17 Team 20, final presentation (10 December 2026). The Full example is the team’s illustration.",
       "caseStudy": "Associated Press, via NY1 (7 October 2025), Deloitte to partially refund Australian government for report with apparent AI-generated errors; The Register (6 October 2025), Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report; Information Age, ACS (7 October 2025), Deloitte to refund government over AI errors; CFO Dive (21 October 2025), Deloitte refunds over $60K for report with AI errors, Australian government says; Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (dewr.gov.au, updated 3 February 2026); Future17 Team 20, playbook (vendor questions; candidate red lines); analysis: team.",
-      "sdgs": "UN DESA, SDG targets and indicators (sdgs.un.org); ITU and UNITAR (2024), The Global E-waste Monitor 2024; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ISO (2023), web page for ISO/IEC 42001:2023 (iso.org); Future-Fit Foundation (2021), Future-Fit Business Benchmark; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; pointers only: United Nations (2026), The Sustainable Development Goals Report 2026; Our World in Data, SDG Tracker. Measures proposed by the team.",
+      "sdgs": "UN DESA, SDG targets and indicators (sdgs.un.org); ITU and UNITAR (2024), The Global E-waste Monitor 2024; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ISO (2023), web page for ISO/IEC 42001:2023 (iso.org); Future-Fit Foundation (2021), Future-Fit Business Benchmark; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; United Nations (2025), The Sustainable Development Goals Report 2025; Future17 Team 20, final presentation (10 December 2026). Measures proposed by the team.",
       "next": "Proxima Consulting, The Proxima Way; Future17 Team 20 (2026), final presentation, 10 December 2026 (slides and script); follow-up review with Potaua Biasiny-Tule, 8 December 2026 (team notes); Office of the Privacy Commissioner (2026), Manage My Health inquiry; Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile; ITU and UNITAR (2024), The Global E-waste Monitor 2024; Green Software Foundation (2024), Software Carbon Intensity (SCI) Specification, version 1.1.0; UN DESA, SDG targets and indicators (sdgs.un.org) for the 2030 horizon; Office of the Privacy Commissioner (2025), Biometric Processing Privacy Code 2025; MIT OpenCourseWare (2024), Considered Design cards (CC BY-NC-SA 4.0); Future-Fit Foundation (2021), Future-Fit Business Benchmark; project schedule and partner feedback of 18 November 2026 (team notes); mid-project review, 26 November 2026 (team notes).",
       "about": "Partner brief and meeting of 13 November 2026 (team notes); team notes of 14 to 23 November 2026 (comparison of frameworks; map of the dimensions against the playbook); partner feedback of 18 November 2026 (team notes); mid-project review, 26 November 2026 (team notes); reviews with Potaua Biasiny-Tule, 1 and 8 December 2026 (team notes); Future17 Team 20 (2026), final presentation, 10 December 2026 (slides and script); project schedule."
     },
@@ -2781,16 +2866,22 @@
       "caption": "Twelve fields the five steps fill in as you go.",
       "source": "Drawing: team, from the playbook; Future-Fit Foundation, Future-Fit Business Benchmark for field 9."
     },
+    "thread": {
+      "title": "One decision through the compass",
+      "caption": "Should we turn on automated meeting notes? Six stops, from the centre of the wheel to the review date.",
+      "source": "",
+      "note": "From the final presentation of 10 December 2026. The example is illustrative."
+    },
     "compare": {
       "title": "Three decisions compared",
-      "caption": "Side by side: where the draft is explicit and where it is still empty.",
+      "caption": "Six questions asked of each decision, side by side. Depth is the only thing that changes.",
       "source": "",
-      "note": "The Full column is the team’s illustration."
+      "note": "The Full example is illustrative: its outcome is not worked through."
     },
     "caught": {
       "title": "Where the compass could have caught it",
-      "caption": "Two catch points: a vendor question already in the draft playbook, and a candidate red line for Proxima to decide.",
-      "source": "Associated Press, via NY1 (7 October 2025); The Register (6 October 2025); analysis: team."
+      "caption": "Two catch points: vendor questions already in the playbook, and a candidate red line for Proxima to decide.",
+      "source": "Associated Press, via NY1 (7 October 2025); Department of Employment and Workplace Relations (2026), Targeted Compliance Framework Assurance Review – Final Report (updated 3 February 2026); analysis: team."
     },
     "ledger": {
       "title": "From target to measure",
@@ -2804,7 +2895,7 @@
     },
     "footprint": {
       "title": "Where a laptop’s footprint sits",
-      "caption": "Production is about 71% and about 78% of two laptops’ lifecycle emissions. Apple publishes its share; the Surface share is worked out from Microsoft’s figures, 214 of 275 kg CO₂e.",
+      "caption": "Production is 71% and about 78% of two laptops’ lifecycle emissions. Apple publishes its share; the Surface share is our calculation from Microsoft’s figures.",
       "source": "Apple (2025), Product Environmental Report: MacBook Air with M4 chip; Microsoft (2023), Surface Laptop Studio 2 Ecoprofile."
     },
     "horizon": {
@@ -3039,7 +3130,7 @@
       "gateChecks": "The gate checks are met:",
       "outcomeLabel": "Outcome:",
       "maoriHeading": "Red lines for Māori data",
-      "maoriIntro": "When the Māori data trigger is involved or unclear, check these as well. The first three come from the Te Tiriti review; the rest are our proposed response and are being confirmed.",
+      "maoriIntro": "When the Māori data trigger is involved or unclear, check these as well. The first three come from the Te Tiriti review; the rest are our proposed response.",
       "companionDone": "Done",
       "referencesHeading": "References",
       "referenceGroups": [

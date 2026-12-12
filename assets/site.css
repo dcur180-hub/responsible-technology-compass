@@ -924,3 +924,16 @@ table.stack.choices td[data-label]:not([data-label=""])::before { content: attr(
 .worked-path > li { margin-bottom: var(--s2); }
 .keep-next { break-after: avoid; }
 @media print { .worked-path { max-width: none; } }
+
+/* One decision through the compass: six stops (worked examples) */
+.thread { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4) var(--s5); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.thread > li { margin: 0; }
+.thread-head { background: var(--c-teal-900); color: #FFFFFF; font-weight: 700; line-height: 1.5rem; padding: 0.5rem var(--s3); margin: 0 0 var(--s2); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.thread-n { color: var(--c-aqua); margin-right: var(--s1); font-variant-numeric: tabular-nums; }
+.thread > li > p:last-child { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+@media (max-width: 699px) { .thread { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .thread { grid-template-columns: minmax(0, 1fr); } }
+@media print { .thread { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.handoff { max-width: var(--measure); }
+.cell-link { display: block; margin-top: var(--s1); }
+@media print { .example > h3, .example > h4, .example > .kicker { break-after: avoid; } }

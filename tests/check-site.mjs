@@ -31,6 +31,24 @@ const FORBIDDEN = [
   [/procurement hotspot/i, '"procurement hotspot guide" (call it The Proxima Way)'],
   [/research brief/i, 'research brief citation']
 ];
+// The site is the final written piece (15 December 2026): nothing a reader sees may read as unfinished.
+// Checked against visible page text, the tools' strings and every string in content.json. To allow a
+// legitimate phrase that contains one of these words, add it to STATUS_OK (none are needed at present).
+const STATUS_OK = [];
+const STATUS_WORDS = [
+  [/\bdraft\w*/i, 'the word draft'],
+  [/still being written|being written up/i, 'still being written'],
+  [/not yet (drafted|written|finished|complete)/i, 'not yet drafted'],
+  [/\b(work )?in progress\b/i, 'in progress'],
+  [/\bto come\b/i, 'to come'],
+  [/(being|to be) confirmed|\bTBC\b|\bTBD\b/i, 'being confirmed'],
+  [/placeholder|lorem ipsum/i, 'placeholder text']
+];
+const statusProblems = (text) => {
+  let t = text;
+  for (const ok of STATUS_OK) t = t.split(ok).join(' ');
+  return STATUS_WORDS.map(([re, label]) => { const m = t.match(re); return m ? label + ': "' + m[0] + '"' : null; }).filter(Boolean);
+};
 const MI_RE = new RegExp('(?<![\\p{L}])(' + [...C.mi].sort((a, b) => b.length - a.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}])', 'iu');
 
 const problems = [];
@@ -187,6 +205,8 @@ for (const f of pages) {
   if (leak) note(f, 'te reo not marked lang="mi": ' + [...new Set(leak)].join(', '));
   // forbidden strings (whole file, including attributes)
   for (const [re, label] of FORBIDDEN) { const m = html.match(re); if (m) note(f, `forbidden ${label}: "${m[0]}"`); }
+  // unfinished-status wording in visible text
+  for (const p of statusProblems(textOutsideMi)) note(f, 'reads as unfinished, ' + p);
   // names, email addresses and IDs
   {
     const want = NAME_BLOCKS[f] || { team: 0, authors: 0 };
@@ -221,6 +241,13 @@ for (const f of pages) {
 for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'assets/site.css', 'assets/vendor-questions.csv', 'assets/compass-card.svg', 'src/content.json']) {
   const s = fs.readFileSync(path.join(SITE, a), 'utf8');
   for (const [re, label] of FORBIDDEN) { const m = s.match(re); if (m) note(a, `forbidden ${label}: "${m[0]}"`); }
+  // unfinished-status wording: every string in content.json, and the tools' own strings
+  if (a.endsWith('content.json')) {
+    const walk = (v, p) => { if (typeof v === 'string') { for (const x of statusProblems(v)) note(a, `${p} reads as unfinished, ${x}`); } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`)); else if (v && typeof v === 'object') for (const k of Object.keys(v)) walk(v[k], p ? `${p}.${k}` : k); };
+    walk(C, '');
+  } else if (!a.endsWith('.css')) {
+    for (const x of statusProblems(s)) note(a, 'reads as unfinished, ' + x);
+  }
   // names: in content.json the members are listed under team and nowhere else; no other asset names them
   const leak = memberLeak(a.endsWith('content.json') ? JSON.stringify({ ...C, team: [] }) : s);
   if (leak) note(a, `a team member's name outside team in content.json: "${leak}"`);
@@ -237,7 +264,9 @@ for (const a of ['assets/tools.js', 'assets/data.js', 'assets/triage.js', 'asset
     if (/reviewed by/i.test(v)) note('src/content.json', `sources.perSection.${k} says "reviewed by"; use "review with ... (team notes)"`);
   }
   const quoted = ((((C.caseStudy || {}).caught || [])[0] || {}).text || '').split(': ').slice(1).join(': ');
-  if (!(C.vendor || []).some((a) => a.questions.includes(quoted))) note('src/content.json', 'caseStudy.caught[0] does not quote a vendor question word for word');
+  const allQs = (C.vendor || []).flatMap((a) => a.questions);
+  const quotedQs = quoted.split(/(?<=\?)\s+/).filter(Boolean);
+  if (!quotedQs.length || !quotedQs.every((q) => allQs.includes(q))) note('src/content.json', 'caseStudy.caught[0] does not quote its vendor questions word for word');
   // the review cadence reads the same in the tier rules, the playbook track and the Next page; the privacy impact assessment is not shortened to PIA; one spelling of walk-through
   for (const k of ['quick', 'standard', 'full']) {
     const r = C.tiers[k].reviewShort;
