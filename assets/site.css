@@ -1037,6 +1037,10 @@ tr:target > * { background: var(--selected); }
 tr:target > :first-child { box-shadow: inset 4px 0 0 var(--accent); }
 table.stack.choices tr:target { background: var(--selected); }
 table.stack.choices tr:target > * { background: none; box-shadow: none; }
+@media screen and (max-width: 699px) {
+  table.stack:not(.choices) tr:target { background: var(--selected); box-shadow: inset 4px 0 0 var(--accent); padding-left: var(--s4); padding-right: var(--s3); }
+  table.stack:not(.choices) tr:target > * { background: none; box-shadow: none; }
+}
 /* the four core dimensions are the framework's main units: a rule and space between them */
 .dim-block + .dim-block { margin-top: var(--s7); padding-top: var(--s4); border-top: 2px solid var(--heading); }
 .dim-block + .dim-block > :is(h3, h4):first-child { margin-top: 0; }
@@ -1056,6 +1060,9 @@ table.stack.recs.choices td:nth-child(2), table.stack.recs.choices td:nth-child(
 @media (max-width: 479px) {
   .tool .options:has(> .opt:nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #q-maori .options, #q-client .options, .log-f4 .options { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
+  #q-std .options, #q-full .options { display: grid; grid-template-columns: minmax(0, 1fr); }
 }
 /* in print a recommendation card may run over a page, but only between its parts, so pages are not left half empty */
 @media print {

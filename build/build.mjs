@@ -457,8 +457,9 @@ function rModel(L, mode) {
 <button type="button" class="btn btn-secondary" id="walk-prev" disabled>${t(s.walk.prev)}</button>
 <button type="button" class="btn" id="walk-next">${t(s.walk.start)}</button>
 <p class="walk-status" id="walk-status" role="status"></p></div>` : '';
-  return P(s.standfirst, 'lede') + (s.standfirstMore ? h(L, s.whyHeading, 'why-three-views') + s.standfirstMore.map((x) => P(x)).join('') : '') +
+  return P(s.standfirst, 'lede') +
     `<div class="lens-box"><p class="part-head">${t(s.lensLabel)}</p><p>${t(s.lens)}</p></div>` +
+    (s.standfirstMore && s.whyHeading ? h(L, s.whyHeading, 'why-three-views') + s.standfirstMore.map((x) => P(x)).join('') : '') +
     `<section class="block model-block" aria-labelledby="model-1">` + h(L, s.m1.heading, 'model-1') + P(s.m1.intro) + P(s.m1.working[mode]) +
     `<div class="wheel-layout">${figWheel(mode)}<div class="wheel-side">${views}` +
     h(L + 1, 'Three rings', 'three-rings') + `<dl class="rings">${s.rings.map((r) => `<div><dt>${t(r.name)}</dt><dd>${t(r.text)}</dd></div>`).join('')}</dl></div></div>` +
@@ -636,7 +637,7 @@ ${mode === 'page' && preset ? `<p><a href="index.html?preset=${preset.id}#take-a
   const th = e.thread;
   const thread = h(L, th.heading, 'one-decision') + P(th.intro) + figThread() + P(th.handoffIntro) +
     `<ul class="handoff">${th.handoff.map(([from, what]) => `<li><strong>${t(from)}:</strong> ${t(what)}</li>`).join('')}</ul>`;
-  return P(e.standfirst, 'lede') + thread + items + h(L, e.matrixHeading, 'compare') + P(e.matrixIntro) + figCompare() + sources(C.sources.perSection.examples);
+  return P(e.standfirst, 'lede') + thread + items + h(L, e.matrixHeading, 'compare') + (e.matrixIntro ? P(e.matrixIntro) : '') + figCompare() + sources(C.sources.perSection.examples);
 }
 function rCase(L) {
   const cs = C.caseStudy;
@@ -653,7 +654,7 @@ function rSdgs(L) {
     `<dl class="goals">${s.goals.map((g) => `<div><dt>${t('SDG ' + g.n)}</dt><dd>${t(g.name)}</dd></div>`).join('')}</dl>` +
     P(s.bridge) + P(s.logic) + P(s.opening, 'note') +
     h(L, 'From target to measure', 'targets') + P(s.baseline) + figLedger() +
-    h(L, s.fallingBehindHeading, 'falling-behind') + P(s.fallingBehindIntro) + figEwaste() + figFootprint() +
+    h(L, s.fallingBehindHeading, 'falling-behind') + (s.fallingBehindIntro ? P(s.fallingBehindIntro) : '') + figEwaste() + figFootprint() +
     `<p>${chip(s.analysisLabel)} ${t(s.analysisNote)}</p>` +
     h(L, s.contextHeading, 'context') + P(s.progress) + (s.ictShare ? P(s.ictShare) : '') + P(s.iso) + P(s.futureFit) +
     sources(C.sources.perSection.sdgs);
@@ -753,7 +754,7 @@ const railItems = (mainHtml) => [...mainHtml.matchAll(/<h2 id="([^"]+)"[^>]*>([\
 function pageToc(mainHtml, file) {
   const items = railItems(mainHtml);
   if (items.length < 2 || file === 'report.html') return '';
-  return `<details class="page-toc"><summary>${t(C.rail.title)}</summary><nav aria-label="Sections on this page"><ol>${items.join('')}</ol></nav></details>`;
+  return `<details class="page-toc"><summary>${t(C.rail.title)}</summary><nav aria-label="${t(C.rail.navLabel)}"><ol>${items.join('')}</ol></nav></details>`;
 }
 function rail(mainHtml, file) {
   const items = railItems(mainHtml);
@@ -1112,10 +1113,10 @@ ${h(3, C.report.routesHeading, 'ways-to-read')}<ul>${C.report.routes.map((r) => 
 FIGREF = true;
 REPORT.forEach((s, i) => {
   const num = String(i + 1).padStart(2, '0');
-  reportBody += `<section class="report-section${s.brk ? ' page-break' : ''}" aria-labelledby="${s.id}"><h2 id="${s.id}"><span class="sec-num">${num}</span> ${t(s.title)}</h2>${s.render()}<p class="back-toc"><a href="#contents">${t('Back to contents')}</a></p></section>\n`;
+  reportBody += `<section class="report-section${s.brk ? ' page-break' : ''}" aria-labelledby="${s.id}"><h2 id="${s.id}"><span class="sec-num">${num}</span> ${t(s.title)}</h2>${s.render()}<p class="back-toc"><a href="#contents">${t(C.report.backToContents)}</a></p></section>\n`;
 });
 FIGREF = false;
-reportBody += `<section class="report-section page-break" aria-labelledby="sources-and-colophon"><h2 id="sources-and-colophon">${t(C.report.sourcesTitle)}</h2>${rSources(3)}<p class="back-toc"><a href="#contents">${t('Back to contents')}</a></p></section>`;
+reportBody += `<section class="report-section page-break" aria-labelledby="sources-and-colophon"><h2 id="sources-and-colophon">${t(C.report.sourcesTitle)}</h2>${rSources(3)}<p class="back-toc"><a href="#contents">${t(C.report.backToContents)}</a></p></section>`;
 // Point page links at the matching report anchors where the target is in the report.
 reportBody = reportBody.replace(/href="([a-z]+\.html)(#[\w-]+)?"/g, (m, pg, hash) => {
   if (pg === 'report.html') return m;

@@ -2911,7 +2911,8 @@
       "wheel": "On the website, the model page shows the wheel at each tier and has a step-by-step walk-through.",
       "vendor": "On the website, the playbook page lets you answer these questions, turns each Unsure into a task and downloads your answers as a CSV file.",
       "log": "On the website, the playbook page has a fillable record. It is kept only in the browser and on the device where it is filled in, until it is cleared."
-    }
+    },
+    "backToContents": "Back to contents"
   },
   "figures": {
     "instrument": {
@@ -3103,7 +3104,8 @@
   },
   "rail": {
     "title": "On this page",
-    "report": "Full report (A4)"
+    "report": "Full report (A4)",
+    "navLabel": "Sections on this page"
   },
   "exports": {
     "siteUrl": "https://dcur180-hub.github.io/responsible-technology-compass/",

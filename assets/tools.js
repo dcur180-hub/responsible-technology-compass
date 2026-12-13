@@ -785,6 +785,7 @@
       try { d2 = JSON.parse(e.newValue || 'null'); } catch (x) { d2 = null; }
       var ok = !!(d2 && d2.v === 1 && d2.fields && typeof d2.fields === 'object');
       write(ok ? d2.fields : {});
+      arrivalDone();
       var when2 = ok ? new Date(d2.saved) : null;
       saveEl.textContent = !ok ? D.log.empty : isNaN(when2.getTime()) ? D.log.savedNoTime : fill(D.log.saved, { time: stamp(when2) });
     });
