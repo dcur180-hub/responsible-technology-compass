@@ -754,7 +754,7 @@ const railItems = (mainHtml) => [...mainHtml.matchAll(/<h2 id="([^"]+)"[^>]*>([\
 function pageToc(mainHtml, file) {
   const items = railItems(mainHtml);
   if (items.length < 2 || file === 'report.html') return '';
-  return `<details class="page-toc"><summary>${t(C.rail.title)}</summary><nav aria-label="${t(C.rail.navLabel)}"><ol>${items.join('')}</ol></nav></details>`;
+  return `<details class="page-toc"><summary>${t(C.rail.title)}</summary><nav aria-label="${attr(C.rail.navLabel)}"><ol>${items.join('')}</ol></nav></details>`;
 }
 function rail(mainHtml, file) {
   const items = railItems(mainHtml);

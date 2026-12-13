@@ -900,7 +900,7 @@
         "text": [
           "The compass builds on recognised AI principles and Māori frameworks. People, Purpose and Privacy come from the OECD AI Principles, New Zealand’s Public Service AI Framework, and Māori frameworks for mauri and Māori data governance. Reviews of published guidelines find wide agreement on principles. One review found ‘a global convergence emerging around five ethical principles (transparency, justice and fairness, non-maleficence, responsibility and privacy)’ (Jobin, Ienca and Vayena, 2019), and a comparison of 22 guidelines found overlaps but also omissions (Hagendorff, 2020).",
           "In June 2024 Cabinet agreed to promote the OECD AI Principles as a key direction for New Zealand’s approach to responsible AI, so clients see continuity with government guidance. New Zealand has no standalone AI Act: Cabinet has agreed to a light-touch, proportionate and risk-based approach that uses existing mechanisms, among them the Privacy Act 2020.",
-          "Those frameworks say little about the environment, so the team proposed Planet as a core dimension, in consideration of the mana of New Zealand’s land and resources and the UN Environment Programme’s work on sustainable digitalisation. Our own comparison of published frameworks on 14 November 2026 found the same: environment was the group of concerns most often weak or missing. The research literature agrees: the same comparison found that ‘virtually no guideline deals with the “hidden” social and ecological costs of AI systems’ (Hagendorff, 2020).",
+          "Those frameworks say little about the environment, so the team proposed Planet as a core dimension, in consideration of the mana of New Zealand’s land and resources and the UN Environment Programme’s work on sustainable digitalisation. Our own comparison of published frameworks on 14 November 2026 found the same: environment was the group of concerns most often weak or missing. The research literature agrees: Hagendorff (2020) found that ‘virtually no guideline deals with the “hidden” social and ecological costs of AI systems’.",
           "The six sub-dimensions draw on the OECD AI Principles and the Public Service AI Framework. They have no SDGs or success criteria of their own: they guide how an organisation approaches each core dimension."
         ]
       },
@@ -1394,7 +1394,7 @@
     "standfirst": "The Visual Compass Model shows how Proxima and its clients can work through a technology decision, in three views: concentric rings, a systems map and a decision tree. A short triage step comes first and sets the tier, and the tier sets how many rings a decision works through, so beginners are not faced with everything at once.",
     "whyHeading": "Why three views",
     "standfirstMore": [
-      "There are three views because a technology decision raises three different questions. Who and what does it affect? The rings answer that, and they are the view a consultant and a client go through together. What enters the technology, how does it work, and where do its effects appear? The systems map answers that, and because its loop comes back to the decision, it is the view to return to at Review. Which outcome does the evidence support? The tree answers that for one option.",
+      "There are three views because a technology decision raises three different questions. Who and what does it affect? The rings answer that, and they are the view a consultant and a client go through together. Does the decision still make sense once the technology is in use? The systems map answers that: its loop runs from the decision through the six sub-dimensions to Review, and back to the decision. Which outcome does the evidence support? The tree answers that for one option.",
       "Putting the triage first has a cost: a decision wrongly rated Quick fills ring A only and misses the checks in rings B and C. The playbook has three guards against this (Unsure counts as Yes, the client can ask for a higher tier, and a sample of Quick records is reviewed each quarter), and its [design choices](playbook.html#playbook-design-choices) give the reasoning."
     ],
     "patterns": "Model 1, the concentric rings, is inspired by the UK’s Model for Responsible Innovation. Model 2, the systems map, is inspired by MIT’s Considered Design cards (CC BY-NC-SA 4.0). The question-to-example pattern comes from the Danish Design Center’s Digital Ethics Compass. Model 3, the decision tree, is our own drawing of the playbook’s five steps.",
@@ -1518,7 +1518,7 @@
       "intro": [
         "Model 2 shows the decision as a loop: assess it through the compass, then revisit it in light of what happens in practice{fig:systems}.",
         "The Māori data trigger is asked first. The loop starts with the decision: should we adopt, change or keep this technology? The decision is assessed across the six sub-dimensions, which apply across all four core dimensions. Once the approved decision is in use, the loop reaches review. Compare what happened with what was expected, record any follow-up, and the loop begins again.",
-        "In the final presentation we explained the map as a system: what enters the technology (data, devices, suppliers, resources), how it works (use, manage, maintain) and where the effects appear (benefits, harms, waste and other consequences)."
+        "The drawing shows the loop. In the final presentation we also explained the map as a system: what enters the technology (data, devices, suppliers, resources), how it works (use, manage, maintain) and where the effects appear (benefits, harms, waste and other consequences)."
       ],
       "askdoIntro": "For each core dimension there is one question to ask and one action to take{fig:askdo}."
     },
@@ -2399,7 +2399,7 @@
         "who": "Proxima, with Māori partners",
         "when": "Before commercial use",
         "evidence": "Follow-up review of 8 December 2026 (team notes); final presentation, 10 December 2026 (‘Next steps for Māori data’); Kukutai (2024), Science; [Māori data](tiriti.html#maori-partners).",
-        "measure": "Each next step Proxima takes forward records the Māori partners or experts it was built with, and an expert’s review of the te reo Māori wording is on file before commercial use."
+        "measure": "For each next step it takes forward, Proxima records the Māori partners and experts it was built with, and an expert’s review of the te reo Māori wording is on file before commercial use."
       }
     ],
     "recsClosing": "A practical first test before approving any technology: What is the need? Who has authority? What evidence would change the decision?",
