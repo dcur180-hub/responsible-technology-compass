@@ -162,7 +162,7 @@ main { min-width: 0; padding-top: var(--s7); }
   .rail ol a[aria-current] { color: var(--heading); font-weight: 700; border-left-color: var(--c-teal-700); }
   .rail .sec-num { display: inline-block; width: 1.5em; text-indent: 0; color: var(--text-muted); margin-right: 0; font-weight: 400; }
   .rail ol a:has(.sec-num) { padding-left: calc(var(--s3) + 1.75em); text-indent: -1.75em; }
-  .rail ol li { text-wrap: balance; }
+  .rail ol li { text-wrap: wrap; }
   .rail-note { border-top: 1px solid var(--rule); padding-top: var(--s3); color: var(--text-muted); }
   .rail-note p { margin: 0 0 var(--s2); }
   .rail-note a, .rail-note .link-button { display: inline-flex; align-items: center; min-height: 32px; }
