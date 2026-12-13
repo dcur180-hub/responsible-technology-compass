@@ -71,7 +71,7 @@ h3 { font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.45rem); font-weight: 700; marg
 }
 h4 { font-size: 1.0625rem; font-family: var(--sans); font-weight: 700; margin: var(--s5) 0 var(--s2); color: var(--text); }
 p, ul, ol, dl, blockquote { margin: 0 0 var(--s4); }
-p, li, dd, dt, figcaption, blockquote { max-width: var(--measure); text-wrap: pretty; }
+p, li, dd, dt, figcaption, blockquote { max-width: var(--measure); text-wrap: pretty; overflow-wrap: break-word; }
 ul, ol { padding-left: 1.4em; }
 li { margin-bottom: var(--s2); }
 li > ul, li > ol { margin-top: var(--s2); }
@@ -160,7 +160,9 @@ main { min-width: 0; padding-top: var(--s7); }
   .rail ol a { display: block; padding: 6px var(--s3); margin-left: -1px; border-left: 3px solid transparent; color: var(--text-muted); text-decoration: none; }
   .rail ol a:hover { color: var(--link); text-decoration: underline; }
   .rail ol a[aria-current] { color: var(--heading); font-weight: 700; border-left-color: var(--c-teal-700); }
-  .rail .sec-num { color: var(--text-muted); margin-right: var(--s1); font-weight: 400; }
+  .rail .sec-num { display: inline-block; width: 1.5em; text-indent: 0; color: var(--text-muted); margin-right: 0; font-weight: 400; }
+  .rail ol a:has(.sec-num) { padding-left: calc(var(--s3) + 1.75em); text-indent: -1.75em; }
+  .rail ol li { text-wrap: balance; }
   .rail-note { border-top: 1px solid var(--rule); padding-top: var(--s3); color: var(--text-muted); }
   .rail-note p { margin: 0 0 var(--s2); }
   .rail-note a, .rail-note .link-button { display: inline-flex; align-items: center; min-height: 32px; }
@@ -234,6 +236,7 @@ main { min-width: 0; padding-top: var(--s7); }
   padding: 0 0.45em; border: 1px solid currentColor; border-radius: 2px; color: var(--text-muted);
   white-space: nowrap; vertical-align: 0.1em;
 }
+@media (max-width: 400px) { .chip { white-space: normal; } }
 .chip-tiriti { color: var(--heading); }
 .chip-open { color: var(--c-slate); border-style: dashed; }
 /* a chip inside a link (the Te Tiriti chip outside tiriti.html) is underlined like other links */
@@ -274,6 +277,7 @@ blockquote.trigger { font-size: 1.25rem; }
 details.worked, details.record { margin: var(--s2) 0 var(--s3); border-left: 2px solid var(--rule-strong); padding-left: var(--s3); }
 details > summary { cursor: pointer; font-weight: 600; color: var(--link); min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 details > summary:hover { text-decoration-thickness: 2px; color: var(--link-hover); }
+details.worked > summary { font-size: 0.9375rem; }
 .nav-menu > summary, .nav-menu > summary:hover { text-decoration: none; color: var(--text); }
 .nav-menu > summary:hover { border-color: var(--accent); background: var(--selected); }
 .worked-static { font-size: 0.9375rem; color: var(--text-muted); margin-top: var(--s2); }
@@ -291,6 +295,7 @@ dl.facts dd, .record-list dd, .rings dd, .goals dd { margin: 0; }
 
 /* ---------- figures ---------- */
 .fig { margin: var(--s7) 0; padding-top: var(--s4); border-top: 1px solid var(--rule); }
+:is(h2, h3, h4) + .fig { margin-top: var(--s3); padding-top: 0; border-top: 0; }
 .fig-body { margin-bottom: var(--s3); }
 figcaption { font-size: 0.9375rem; line-height: 1.5; color: var(--text-muted); }
 .fig-num, .fig-title { color: var(--text); font-weight: 700; }
@@ -356,7 +361,7 @@ figcaption { font-size: 0.9375rem; line-height: 1.5; color: var(--text-muted); }
 @media (min-width: 768px) { .caught { grid-template-columns: 1fr 1fr; } }
 .bar { display: block; width: 100%; height: 24px; margin: var(--s1) 0 var(--s3); }
 .bar-intro { font-weight: 600; }
-.bar-label { margin: var(--s3) 0 0; }
+.bar-label { margin: var(--s3) 0 0; font-size: 0.9375rem; line-height: 1.45; }
 .bar-key { list-style: none; padding: 0; font-size: 0.9375rem; }
 .bar-key li { display: flex; gap: var(--s2); align-items: baseline; }
 .key { display: inline-block; width: 0.9em; height: 0.9em; flex: none; transform: translateY(0.1em); }
@@ -398,13 +403,6 @@ table.track td, table.compare td { width: 26%; }
     content: attr(data-label); display: block; font-size: 0.875rem; font-weight: 700; color: var(--text-muted);
   }
   table.stack-wide tbody th { font-size: 1rem; }
-}
-@media (min-width: 1000px) {
-  table.recs th:nth-child(1) { width: 27%; }
-  table.recs td:nth-child(2) { width: 27%; }
-  table.recs td:nth-child(3) { width: 13%; }
-  table.recs td:nth-child(4) { width: 11%; }
-  table.recs th, table.recs td { padding-left: var(--s3); padding-right: var(--s3); }
 }
 table.recs td, table.recs th { overflow-wrap: break-word; }
 .rec-measure { display: block; margin-top: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--rule); font-weight: 400; }
@@ -484,7 +482,9 @@ fieldset[aria-invalid="true"] .opt { border-color: var(--stop); }
   .bearing-rows > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--s3); }
 }
 .bearing-next { padding-bottom: var(--s3); }
-.bearing-links { display: flex; flex-direction: column; gap: var(--s1); margin: 0; }
+.bearing-links { display: flex; flex-direction: column; gap: 0; margin: 0; }
+.bearing-links a { display: flex; align-items: center; min-height: 44px; }
+.copied-flag { align-self: center; font-weight: 600; color: var(--heading); }
 .bearing-next .actions { margin: var(--s3) 0 0; }
 .bearing-near { font-weight: 600; color: var(--heading); margin: 0; }
 /* stays at the foot of the screen while the form is in view, so a changed answer is seen to change the bearing */
@@ -561,6 +561,10 @@ fieldset[aria-invalid="true"] .opt { border-color: var(--stop); }
 }
 #vendor-form :is(input, textarea, select, summary, button) { scroll-margin-top: 9.5rem; }
 #vendor-form .vq { scroll-margin-top: 9.5rem; }
+@media (max-height: 500px) {
+  .tally-bar { position: static; }
+  #vendor-form :is(input, textarea, select, summary, button), #vendor-form .vq { scroll-margin-top: var(--s4); }
+}
 .vendor-area h4 { margin-top: var(--s5); }
 .vq { padding: var(--s3) 0; border-top: 1px solid var(--rule); margin: 0; }
 .vq-note { margin-top: var(--s2); max-width: 44rem; }
@@ -621,9 +625,10 @@ fieldset[aria-invalid="true"] .opt { border-color: var(--stop); }
 @media (min-width: 700px) { .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s6) var(--s5); } }
 .report-section h2 .sec-num, .toc .sec-num { font-family: var(--sans); font-size: 0.8em; color: var(--text-muted); font-weight: 600; margin-right: var(--s2); font-variant-numeric: tabular-nums; }
 .toc { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
-.toc li { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); margin: 0; max-width: none; }
+.toc li { display: grid; grid-template-columns: 2.25em minmax(0, 1fr); column-gap: var(--s2); align-items: baseline; padding: var(--s2) 0; border-bottom: 1px solid var(--rule); margin: 0; max-width: none; }
 .toc a { font-weight: 700; }
-.toc .sec-num { display: inline-block; min-width: 2em; }
+.toc .sec-num { margin-right: 0; }
+.toc .muted { display: block; font-size: 0.9375rem; line-height: 1.45; }
 
 /* footer */
 .site-footer { background: var(--c-teal-900); color: #E6F0EF; padding: var(--s8) 0 var(--s7); font-size: 0.9375rem; line-height: 1.55; }
@@ -644,10 +649,11 @@ fieldset[aria-invalid="true"] .opt { border-color: var(--stop); }
   .opt:has(input:checked) { border: 3px solid Highlight; }
   .chip, .stamp { border: 1px solid CanvasText; }
   .redlines li::before { background: CanvasText; }
+  svg.wheel { forced-color-adjust: none; background: #FFFFFF; }
 }
 
 /* ---------- downloads, print versions and the poster ---------- */
-.downloads { margin: var(--s5) 0 var(--s6); padding: var(--s4) var(--s5); background: var(--panel); border-left: 4px solid var(--c-teal-700); max-width: 52rem; }
+.downloads { margin: var(--s5) 0 var(--s6); padding: var(--s4) var(--s5); background: var(--panel); border-left: 4px solid var(--c-teal-500); max-width: var(--measure); }
 .downloads h2 { margin-top: 0; font-size: 1.375rem; }
 .downloads > p { margin-bottom: var(--s2); }
 .download-list { list-style: none; padding: 0; margin: 0; }
@@ -704,7 +710,8 @@ table.vendor-t thead th:nth-child(2) { width: 30%; }
   .site-header, .rail, .skip, .footer-links, button, .btn, [data-js], .presets, .walk-controls, .views, .nav-menu, .bearing-empty, .action-status, .copy-fallback, noscript { display: none !important; }
   .print-only { display: block; }
   .page, main { display: block; padding: 0; max-width: none; }
-  p, li, dd, dt, figcaption, blockquote { max-width: none; orphans: 2; widows: 2; }
+  /* about 94 characters a line on A4, the measure of an ordinary printed report: wide tables and figures still use the full page */
+  p, li, dd, dt, figcaption, blockquote { max-width: 160mm; orphans: 2; widows: 2; }
   h1 { font-size: 22pt; max-width: none; }
   h2 { font-size: 16pt; margin-top: 14pt; }
   h3 { font-size: 12.5pt; margin-top: 10pt; }
@@ -736,7 +743,7 @@ table.vendor-t thead th:nth-child(2) { width: 30%; }
   input[type="text"], input[type="date"], textarea, select { border: 1px solid #666666; }
   ::placeholder { color: transparent; }
   input.is-empty::-webkit-datetime-edit, input.is-empty::-webkit-calendar-picker-indicator { color: transparent; opacity: 0; }
-  .print-hide, .bearing-near, .wheel-key { display: none !important; }
+  .print-hide, .bearing-near, .wheel-key, .page-toc, .back-toc, .copied-flag { display: none !important; }
   textarea:has(+ .print-value), #log-form input[type="text"]:has(+ .print-value) { display: none; }
   #vendor-form .print-value { display: block; min-height: 1.5em; border-bottom: 1px solid #666666; white-space: pre-wrap; padding: 2pt 0 4pt; }
   .vq-note { max-width: none; }
@@ -766,7 +773,7 @@ table.vendor-t thead th:nth-child(2) { width: 30%; }
   .cover { break-after: page; padding-top: 38mm; }
   /* the playbook's short contents list shares the cover page */
   .cover:has(+ #in-this-guide) { break-after: auto; }
-  .cover-art { max-width: 8.5cm; margin-top: 10mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover-art { max-width: 11cm; margin-top: 10mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .title-block { break-after: page; padding-top: 38mm; }
   .title-block h1 { font-size: 30pt; }
   .title-block .tb-sub { font-size: 14pt; }
@@ -812,7 +819,11 @@ table.stack.choices th, table.stack.choices td { display: block; width: auto; bo
 table.stack.choices tbody th { grid-column: 1 / -1; font-family: var(--serif); font-size: 1.125rem; font-weight: 700; color: var(--heading); }
 table.stack.choices td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-muted); }
 @media (min-width: 700px) { table.stack.choices tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media print { table.stack.choices tr { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 6pt 8pt; } }
+/* in print the cards are plain blocks, so a page takes as many whole cards as fit */
+@media print {
+  table.stack.choices tbody { display: block; }
+  table.stack.choices tr { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 6pt 8pt; margin: 0 0 8pt; }
+}
 
 
 /* ---------- model figures: systems map, ask and do, decision tree ---------- */
@@ -1001,3 +1012,56 @@ table.stack.choices td[data-label]:not([data-label=""])::before { content: attr(
 .handoff { max-width: var(--measure); }
 .cell-link { display: block; margin-top: var(--s1); }
 @media print { .example > h3, .example > h4, .example > .kicker { break-after: avoid; } }
+
+/* ---------- fix round 4 ---------- */
+/* the "On this page" list for narrow screens, where the rail is not shown */
+.page-toc { margin: 0 0 var(--s5); max-width: var(--measure); border: 1px solid var(--control-border); border-radius: var(--radius); background: #FFFFFF; }
+.page-toc > summary { list-style: none; padding: 0 var(--s4); color: var(--text); font-weight: 600; text-decoration: none; justify-content: space-between; }
+.page-toc > summary:hover { color: var(--text); background: var(--selected); }
+.page-toc > summary::-webkit-details-marker { display: none; }
+.page-toc > summary::after { content: ""; width: 0.5em; height: 0.5em; margin-left: 0.6em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.page-toc[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.page-toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.page-toc li { margin: 0; max-width: none; border-bottom: 1px solid var(--rule); }
+.page-toc li:last-child { border-bottom: 0; }
+.page-toc a { display: block; padding: 10px var(--s4); }
+.back-toc { margin: var(--s5) 0 0; font-size: 0.9375rem; }
+.back-toc a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 1000px) { .page-toc, .back-toc { display: none; } }
+/* what a bearing's record link did, at the top of the record form */
+.arrival:empty { min-height: 0; }
+.arrival:not(:empty) { margin: var(--s3) 0; padding: var(--s2) var(--s3); border-left: 4px solid var(--c-teal-700); background: #FFFFFF; }
+/* a table row opened from a link is marked, and lands below the top edge */
+tr[id] { scroll-margin-top: var(--s7); }
+tr:target > * { background: var(--selected); }
+tr:target > :first-child { box-shadow: inset 4px 0 0 var(--accent); }
+table.stack.choices tr:target { background: var(--selected); }
+table.stack.choices tr:target > * { background: none; box-shadow: none; }
+/* the four core dimensions are the framework's main units: a rule and space between them */
+.dim-block + .dim-block { margin-top: var(--s7); padding-top: var(--s4); border-top: 2px solid var(--heading); }
+.dim-block + .dim-block > :is(h3, h4):first-child { margin-top: 0; }
+/* each recommendation as a card: the recommendation, then why, who and when, then the evidence */
+table.stack.recs.choices tbody th { font-family: var(--sans); font-size: 1rem; font-weight: 400; color: var(--text); }
+table.stack.recs.choices tbody th > strong:first-child { display: block; margin-bottom: var(--s1); font-family: var(--serif); font-size: 1.1875rem; line-height: 1.3; color: var(--heading); }
+table.stack.recs.choices td:nth-child(2), table.stack.recs.choices td:nth-child(5) { grid-column: 1 / -1; }
+/* on a wide screen the recommendation sits on the left and its case on the right, so no line runs the full width of the card */
+@media screen and (min-width: 1000px) {
+  table.stack.recs.choices tr { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); column-gap: var(--s6); }
+  table.stack.recs.choices tbody th { grid-column: 1; grid-row: 1 / span 3; }
+  table.stack.recs.choices td:nth-child(2), table.stack.recs.choices td:nth-child(5) { grid-column: 2 / -1; }
+  table.stack.recs.choices td:nth-child(3) { grid-column: 2; }
+  table.stack.recs.choices td:nth-child(4) { grid-column: 3; }
+}
+/* on a phone, four answers sit two by two, and three long answers stack, so no answer is left alone on a second line */
+@media (max-width: 479px) {
+  .tool .options:has(> .opt:nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #q-maori .options, #q-client .options, .log-f4 .options { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
+/* in print a recommendation card may run over a page, but only between its parts, so pages are not left half empty */
+@media print {
+  table.stack.recs.choices tr { display: block; break-inside: auto; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  table.stack.recs.choices :is(th, td) { break-inside: avoid; margin: 0 0 6pt; }
+  table.stack.recs.choices td:last-child { margin-bottom: 0; }
+  table.stack.recs.choices td:nth-child(3), table.stack.recs.choices td:nth-child(4) { display: inline-block; box-sizing: border-box; width: 49%; padding-right: 12pt; vertical-align: top; }
+  table.stack.recs.choices tbody th { break-after: avoid; }
+}

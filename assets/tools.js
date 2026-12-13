@@ -55,7 +55,7 @@
     timers[el.id + ':show'] = window.setTimeout(function () { el.innerHTML = html(msg); }, 50);
     if (!keep) timers[el.id] = window.setTimeout(function () { el.textContent = ''; }, 5000);
   }
-  function copyText(text, statusEl, okMsg, fallbackEl) {
+  function copyText(text, statusEl, okMsg, fallbackEl, besideEl) {
     function fallback() {
       if (!fallbackEl) return;
       fallbackEl.hidden = false;
@@ -69,6 +69,7 @@
       navigator.clipboard.writeText(text).then(function () {
         if (fallbackEl) { fallbackEl.hidden = true; fallbackEl.textContent = ''; }
         say(statusEl, okMsg);
+        if (besideEl) say(besideEl, okMsg);
       }, fallback);
     } else {
       fallback();
@@ -216,7 +217,24 @@
     function setRadio(name, v) { $$('input[name="' + name + '"]', form).forEach(function (r) { r.checked = r.value === v; }); }
     function firstRadio(name) { return form.querySelector('input[name="' + name + '"]'); }
     function preset(id) { return (D.presets || []).filter(function (p) { return p.id === id; })[0] || null; }
-    function tell(msg, keep) { say(status, msg, keep); say(near, msg, keep); }
+    var lastUsed = null;
+    // WCAG 2.4.11: the message at the foot of a narrow screen must not cover the control in use. If it would, the page scrolls the control clear of it.
+    function clearOfNear(el) {
+      if (!near || !el || !form.contains(el) || !near.textContent) return;
+      var nr = near.getBoundingClientRect();
+      if (!nr.height) return; // the message is not shown at this width
+      var box = (el.closest('.opt') || el).getBoundingClientRect();
+      var over = box.bottom + 8 - nr.top;
+      if (over > 0 && box.top < nr.bottom) window.scrollBy(0, Math.ceil(over));
+    }
+    function tell(msg, keep) {
+      say(status, msg, keep);
+      say(near, msg, keep);
+      window.setTimeout(function () {
+        var a = document.activeElement;
+        clearOfNear(a && form.contains(a) ? a : lastUsed);
+      }, 90);
+    }
     function untell() { hush(status); hush(near); }
     function clearError(key) {
       var fs = $('#q-' + key), e = $('#err-' + key);
@@ -283,7 +301,8 @@
         '<a href="playbook.html#tier-' + r.tier + '">' + html(fill(C.openPlaybook, { tier: tier.name })) + '</a>' +
         '<a href="examples.html#' + D.examples[r.tier] + '">' + html(fill(C.seeExample, { tier: tier.name })) + '</a></p>' +
         '<div class="actions"><button type="button" class="btn btn-secondary" id="bearing-copy">' + html(C.copy) + '</button>' +
-        '<button type="button" class="btn btn-secondary" data-print="bearing">' + html(C.print) + '</button></div></div>' +
+        '<button type="button" class="btn btn-secondary" data-print="bearing">' + html(C.print) + '</button>' +
+        '<span class="copied-flag" id="bearing-copied" aria-hidden="true"></span></div></div>' +
         '<dl class="bearing-rows">' +
         row(C.why, list(why)) +
         row(C.buildUp, html(tier.adds)) +
@@ -342,8 +361,12 @@
     // The button is disabled in the HTML so that the form can never submit without the handler above.
     var takeBtn = form.querySelector('button[type="submit"]');
     if (takeBtn) takeBtn.disabled = false;
+    form.addEventListener('focusin', function (e) {
+      window.requestAnimationFrame(function () { clearOfNear(e.target); });
+    });
     form.addEventListener('change', function (e) {
       var n = e.target.name;
+      lastUsed = e.target;
       if (n === 'maori' || n === 'std' || n === 'full') {
         // Clear the marks on every question that no longer needs an answer (Involved alone is enough).
         var need = T.missing(answers());
@@ -383,7 +406,7 @@
         red: L.reds.join(' '), hold: L.maoriLine
       };
       var text = D.triage.copyTemplate.map(function (line) { return fill(line, map); }).join('\n');
-      copyText(text, status, C.copied, fb);
+      copyText(text, status, C.copied, fb, $('#bearing-copied'));
     });
     $$('[data-preset]').forEach(function (b) {
       b.addEventListener('click', function () { applyPreset(b.getAttribute('data-preset')); });
@@ -672,6 +695,9 @@
     var KEY = 'compass:log:v1';
     var saveEl = $('#log-save'), status = $('#log-status'), undo = $('#log-undo'), clear = $('#log-clear');
     var snapshot = null, timer = null, fbk = $('#log-fallback');
+    var arrival = $('#log-arrival'); // says what a bearing's record link did, at the top of the form
+    function arrived(msg) { say(arrival || status, msg, true); }
+    function arrivalDone() { if (arrival) hush(arrival); }
     function hideFallback() { if (fbk) { fbk.hidden = true; fbk.textContent = ''; } }
     function stamp(d) { return fmt(d, { dateStyle: 'medium', timeStyle: 'short' }); }
     function read() { return readForm(form); }
@@ -723,20 +749,21 @@
     var mm = handed && /^(involved|not|unclear)$/.test(handed.maori) ? [null, handed.maori] : null;
     if (mt || mm) {
       if (had) {
-        say(status, D.log.fromBearingKept, true);
+        arrived(D.log.fromBearingKept);
       } else {
         var o = read();
         if (mt) o.f5 = D.tiers[mt[1]] ? D.tiers[mt[1]].name : '';
         if (mm) o['f4-answer'] = mm[1];
         write(o);
         save();
-        say(status, D.log.fromBearing, true);
+        arrived(D.log.fromBearing);
       }
     }
     function edited(e) {
       if (e && e.target && e.target.tagName === 'TEXTAREA') grow(e.target);
       // Undo stays offered after a clear: one keystroke must not throw the old record away.
       hideFallback();
+      arrivalDone();
       window.clearTimeout(timer);
       timer = window.setTimeout(function () { timer = null; save(); }, 400);
     }
@@ -768,7 +795,7 @@
       var o = read();
       var lines = [D.log.copyTitle + ' · ' + D.title, ''];
       D.log.fields.forEach(function (f) {
-        var v = o['f' + f.n] || '';
+        var v = (o['f' + f.n] || '').trim();
         if (f.n === 4) {
           var a = (D.log.f4Options.filter(function (x) { return x[0] === o['f4-answer']; })[0] || [null, ''])[1];
           v = [a, v].filter(Boolean).join('. ');
@@ -795,6 +822,7 @@
       write({});
       save();
       hideFallback();
+      arrivalDone();
       snapshot = o;
       undo.hidden = false;
       say(status, D.log.cleared + ' ' + D.log.undoHint, true);

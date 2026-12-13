@@ -457,7 +457,7 @@ function rModel(L, mode) {
 <button type="button" class="btn btn-secondary" id="walk-prev" disabled>${t(s.walk.prev)}</button>
 <button type="button" class="btn" id="walk-next">${t(s.walk.start)}</button>
 <p class="walk-status" id="walk-status" role="status"></p></div>` : '';
-  return P(s.standfirst, 'lede') +
+  return P(s.standfirst, 'lede') + (s.standfirstMore ? h(L, s.whyHeading, 'why-three-views') + s.standfirstMore.map((x) => P(x)).join('') : '') +
     `<div class="lens-box"><p class="part-head">${t(s.lensLabel)}</p><p>${t(s.lens)}</p></div>` +
     `<section class="block model-block" aria-labelledby="model-1">` + h(L, s.m1.heading, 'model-1') + P(s.m1.intro) + P(s.m1.working[mode]) +
     `<div class="wheel-layout">${figWheel(mode)}<div class="wheel-side">${views}` +
@@ -552,6 +552,7 @@ function rLogForm(L) {
 <button type="submit" disabled hidden></button>
 <p class="print-only print-head">Decision log record · ${t(C.meta.title)} · template</p>
 <p class="hint print-hide">${t(p.formIntro)}</p>
+<p class="action-status arrival" id="log-arrival" role="status"></p>
 <noscript><p class="note">Saving, copying, downloading and clearing the record need JavaScript. You can still type in the fields and print the page.</p></noscript>
 <p class="note tool-failed" hidden>${t(C.tools.failed)}</p>
 <div class="log-grid">${f.map(field).join('')}</div>
@@ -635,7 +636,7 @@ ${mode === 'page' && preset ? `<p><a href="index.html?preset=${preset.id}#take-a
   const th = e.thread;
   const thread = h(L, th.heading, 'one-decision') + P(th.intro) + figThread() + P(th.handoffIntro) +
     `<ul class="handoff">${th.handoff.map(([from, what]) => `<li><strong>${t(from)}:</strong> ${t(what)}</li>`).join('')}</ul>`;
-  return P(e.standfirst, 'lede') + thread + items + h(L, e.matrixHeading, 'compare') + figCompare() + sources(C.sources.perSection.examples);
+  return P(e.standfirst, 'lede') + thread + items + h(L, e.matrixHeading, 'compare') + P(e.matrixIntro) + figCompare() + sources(C.sources.perSection.examples);
 }
 function rCase(L) {
   const cs = C.caseStudy;
@@ -652,7 +653,7 @@ function rSdgs(L) {
     `<dl class="goals">${s.goals.map((g) => `<div><dt>${t('SDG ' + g.n)}</dt><dd>${t(g.name)}</dd></div>`).join('')}</dl>` +
     P(s.bridge) + P(s.logic) + P(s.opening, 'note') +
     h(L, 'From target to measure', 'targets') + P(s.baseline) + figLedger() +
-    h(L, s.fallingBehindHeading, 'falling-behind') + figEwaste() + figFootprint() +
+    h(L, s.fallingBehindHeading, 'falling-behind') + P(s.fallingBehindIntro) + figEwaste() + figFootprint() +
     `<p>${chip(s.analysisLabel)} ${t(s.analysisNote)}</p>` +
     h(L, s.contextHeading, 'context') + P(s.progress) + (s.ictShare ? P(s.ictShare) : '') + P(s.iso) + P(s.futureFit) +
     sources(C.sources.perSection.sdgs);
@@ -663,7 +664,7 @@ function rNext(L) {
   const recRows = n.recs.map((r, i) => [{ html: `<strong>${i + 1}. ${t(r.title)}</strong>${r.detail ? ' ' + t(r.detail) : ''}${r.measure ? `<span class="rec-measure"><strong>${t(n.recsMeasureLabel)}:</strong> ${t(r.measure)}</span>` : ''}` }, t(r.why), t(r.who), t(r.when), t(r.evidence)]);
   return P(n.standfirst, 'lede') +
     h(L, n.recsHeading, 'what-we-recommend') + P(n.recsIntro) +
-    table({ caption: n.recsHeading, cols: n.recsCols, rows: recRows, cls: 'recs stack-wide', captionHidden: true, rowIds: n.recs.map((r, i) => 'rec-' + (i + 1)) }) +
+    table({ caption: n.recsHeading, cols: n.recsCols, rows: recRows, cls: 'recs choices', captionHidden: true, rowIds: n.recs.map((r, i) => 'rec-' + (i + 1)) }) +
     P(n.recsClosing) +
     h(L, n.pilotHeading, 'the-pilot') + P(n.pilotIntro) +
     table({ caption: n.pilotHeading, cols: n.pilotCols, rows: n.pilot.map((r) => [first(r[0]), ...r.slice(1).map(t)]), captionHidden: true }) +
@@ -747,12 +748,19 @@ function navList(current) {
   // one span per label: the links are inline-flex, which would drop the space after a lang="mi" word ("Māori data")
   return `<ul>${C.nav.map((n) => `<li><a href="${n.page}"${n.page === current ? ' aria-current="page"' : ''}><span>${t(n.title)}</span></a></li>`).join('')}</ul>`;
 }
-function rail(mainHtml) {
-  const items = [...mainHtml.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => `<li><a href="#${m[1]}">${m[2].replace(/<a [^>]*>|<\/a>/g, '')}</a></li>`);
+const railItems = (mainHtml) => [...mainHtml.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => `<li><a href="#${m[1]}">${m[2].replace(/<a [^>]*>|<\/a>/g, '')}</a></li>`);
+// Below 1000px the rail is not shown, so the same list of sections sits under the page's opening paragraph. The report has its own Contents.
+function pageToc(mainHtml, file) {
+  const items = railItems(mainHtml);
+  if (items.length < 2 || file === 'report.html') return '';
+  return `<details class="page-toc"><summary>${t(C.rail.title)}</summary><nav aria-label="Sections on this page"><ol>${items.join('')}</ol></nav></details>`;
+}
+function rail(mainHtml, file) {
+  const items = railItems(mainHtml);
   if (items.length < 2) return '';
   return `<aside class="rail" aria-label="${attr(C.rail.title)}">
 <nav aria-labelledby="rail-title"><p class="rail-title" id="rail-title">${t(C.rail.title)}</p><ol>${items.join('')}</ol></nav>
-<div class="rail-note"><p>${t(C.meta.draftLine)}</p><p><a href="report.html">${t(C.rail.report)}</a></p><p data-js hidden><button type="button" class="link-button" data-print="page">Print this page</button></p></div>
+<div class="rail-note"><p>${t(C.meta.draftLine)}</p>${file === 'report.html' ? '' : `<p><a href="report.html">${t(C.rail.report)}</a></p>`}<p data-js hidden><button type="button" class="link-button" data-print="page">Print this page</button></p></div>
 </aside>`;
 }
 function strip(file) {
@@ -765,8 +773,11 @@ function pageHead({ file, h1, lede }) {
   return `<div class="page-head"><p class="page-kicker">${t(C.kickers[file])}</p><h1 id="top-heading">${t(h1)}</h1>${lede}</div>`;
 }
 function page({ file, title, h1, lede = '', body, withRail = true, cls = '', hero = '' }) {
-  const main = (hero || pageHead({ file, h1, lede })) + body;
-  const r = withRail ? rail(main) : '';
+  const head = hero || pageHead({ file, h1, lede });
+  const r = withRail ? rail(head + body, file) : '';
+  const toc = r ? pageToc(head + body, file) : '';
+  const LEDE = /^(\s*<p class="lede">[\s\S]*?<\/p>)/;
+  const main = head + (toc && LEDE.test(body) ? body.replace(LEDE, (m) => m + toc) : toc + body);
   const html = `<!doctype html>
 <html lang="en-NZ">
 <head>
@@ -1095,16 +1106,16 @@ const titleBlock = `<div class="page-head title-block">
 </div>`;
 let reportBody = `<p data-js hidden><button type="button" class="btn" data-print="page">${t(C.report.printButton)}</button></p>
 <section class="report-section contents" aria-labelledby="contents"><h2 id="contents">${t(C.report.contentsHeading)}</h2>
-<ol class="toc">${REPORT.map((s, i) => `<li><a href="#${s.id}"><span class="sec-num">${String(i + 1).padStart(2, '0')}</span> ${t(s.title)}</a><span class="muted"> ${t(s.desc)}</span></li>`).join('')}<li><a href="#sources-and-colophon"><span class="sec-num"></span> ${t(C.report.sourcesTitle)}</a></li></ol>
+<ol class="toc">${REPORT.map((s, i) => `<li><span class="sec-num">${String(i + 1).padStart(2, '0')}</span><span class="toc-body"><a href="#${s.id}">${t(s.title)}</a> <span class="muted">${t(s.desc)}</span></span></li>`).join('')}<li><span class="sec-num"></span><span class="toc-body"><a href="#sources-and-colophon">${t(C.report.sourcesTitle)}</a></span></li></ol>
 ${h(3, C.report.routesHeading, 'ways-to-read')}<ul>${C.report.routes.map((r) => `<li><strong>${t(r.label)}:</strong> ${t(r.text)}</li>`).join('')}</ul>${P(C.report.routesGuide)}
 </section>`;
 FIGREF = true;
 REPORT.forEach((s, i) => {
   const num = String(i + 1).padStart(2, '0');
-  reportBody += `<section class="report-section${s.brk ? ' page-break' : ''}" aria-labelledby="${s.id}"><h2 id="${s.id}"><span class="sec-num">${num}</span> ${t(s.title)}</h2>${s.render()}</section>\n`;
+  reportBody += `<section class="report-section${s.brk ? ' page-break' : ''}" aria-labelledby="${s.id}"><h2 id="${s.id}"><span class="sec-num">${num}</span> ${t(s.title)}</h2>${s.render()}<p class="back-toc"><a href="#contents">${t('Back to contents')}</a></p></section>\n`;
 });
 FIGREF = false;
-reportBody += `<section class="report-section page-break" aria-labelledby="sources-and-colophon"><h2 id="sources-and-colophon">${t(C.report.sourcesTitle)}</h2>${rSources(3)}</section>`;
+reportBody += `<section class="report-section page-break" aria-labelledby="sources-and-colophon"><h2 id="sources-and-colophon">${t(C.report.sourcesTitle)}</h2>${rSources(3)}<p class="back-toc"><a href="#contents">${t('Back to contents')}</a></p></section>`;
 // Point page links at the matching report anchors where the target is in the report.
 reportBody = reportBody.replace(/href="([a-z]+\.html)(#[\w-]+)?"/g, (m, pg, hash) => {
   if (pg === 'report.html') return m;

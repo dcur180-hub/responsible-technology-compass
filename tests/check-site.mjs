@@ -464,7 +464,32 @@ if (nums.join() !== nums.map((_, i) => i + 1).join()) note('report.html', 'figur
   const have = new Set(nums);
   const refs = [...parsed['report.html'].html.replace(/<figcaption[\s\S]*?<\/figcaption>/g, '').matchAll(/\(Figure(?:&nbsp;|\s)(\d+)\)/g)].map((m) => +m[1]);
   for (const n of refs) if (!have.has(n)) note('report.html', `the text refers to Figure ${n}, which the report does not have`);
+  // figures are first cited in the order they are numbered
+  { const first = []; for (const n of refs) if (!first.includes(n)) first.push(n); for (let i = 1; i < first.length; i++) if (first[i] < first[i - 1]) note('report.html', `Figure ${first[i - 1]} is cited in the text before Figure ${first[i]}`); }
   for (const f of pages.filter((p) => p !== 'report.html')) if (/\(Figure(?:&nbsp;|\s)\d+\)/.test(parsed[f].html.replace(/<figcaption[\s\S]*?<\/figcaption>/g, ''))) note(f, 'a "(Figure N)" reference outside the report: figure numbers in the text belong to the report');
+}
+// fix round 4: the record form says at its top what a bearing's record link did; pages with a rail list their sections for narrow screens;
+// the report keeps its own Contents and does not link to itself
+{
+  const pb = parsed['playbook.html'].html;
+  const ia = pb.indexOf('id="log-arrival"'), i1 = pb.indexOf('id="log-f1"');
+  if (ia < 0 || i1 < 0 || ia > i1 || pb.split('id="log-arrival"').length !== 2) note('playbook.html', 'the record form needs one #log-arrival line above field 1');
+  for (const f of pages) {
+    const html = parsed[f].html;
+    const rail = html.match(/<aside class="rail"[\s\S]*?<\/aside>/);
+    const toc = html.match(/<details class="page-toc">[\s\S]*?<\/details>/);
+    if (f === 'report.html') {
+      if (toc) note(f, 'the report has its Contents list, so it needs no second section list');
+      if (rail && /href="report\.html"/.test(rail[0])) note(f, 'the report links to itself from its rail');
+      continue;
+    }
+    if (rail && !toc) note(f, 'a page with a rail needs the section list for narrow screens (.page-toc)');
+    if (rail && toc) {
+      const n1 = (rail[0].match(/<ol>[\s\S]*?<\/ol>/) || [''])[0].split('<li>').length - 1, n2 = toc[0].split('<li>').length - 1;
+      if (n1 !== n2) note(f, `the narrow-screen section list has ${n2} entries and the rail has ${n1}`);
+    }
+    if (!rail && toc) note(f, 'a section list without a rail');
+  }
 }
 // the report reads as a report: a title block, then the numbered sections in the order of content.json, then the sources
 {
