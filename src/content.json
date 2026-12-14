@@ -1670,7 +1670,7 @@
     "steps": [
       {
         "name": "Identify",
-        "text": "What the decision is and why, who or what could be affected (who gains, and who carries the cost or risk), and option zero. At Standard and Full, map the people, suppliers and systems involved."
+        "text": "What the decision is and why, who or what could be affected (who gains, and who carries the cost or risk), and option zero. At Standard and Full, map the people, suppliers and systems involved. Pick the tier at the end of Identify, before you start Evaluate."
       },
       {
         "name": "Evaluate",
@@ -1976,6 +1976,7 @@
     "formFile": "decision-log-record.txt",
     "formFromBearing": "Fields 4 and 5 are filled in from your bearing.",
     "formFromBearingKept": "A record is already saved in this browser, so your bearing was not copied into it. To start a record from the bearing, download or copy the saved record, clear it, then take the bearing again and use its record link.",
+    "formF5Locked": "Field 4 says Māori data is involved or unclear, so the tier is Full.",
     "formF5Why": "Why the tier isn’t higher"
   },
   "examples": {

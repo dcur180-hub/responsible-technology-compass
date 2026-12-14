@@ -701,7 +701,18 @@
     function hideFallback() { if (fbk) { fbk.hidden = true; fbk.textContent = ''; } }
     function stamp(d) { return fmt(d, { dateStyle: 'medium', timeStyle: 'short' }); }
     function read() { return readForm(form); }
-    function write(o) { writeForm(form, o); $$('textarea', form).forEach(grow); }
+    // Field 4 answered Involved or Unclear means the tier is Full (the same rule as the bearing tool), so Quick and Standard
+    // cannot be chosen in field 5 and a record cannot be copied or downloaded with a lower tier.
+    var tierSel = $('#log-f5'), tierLock = $('#log-f5-lock');
+    function lockTier() {
+      if (!tierSel) return;
+      var m = $('input[name="f4-answer"]:checked', form);
+      var held = !!m && (m.value === 'involved' || m.value === 'unclear');
+      $$('option', tierSel).forEach(function (op) { if (op.value && op.value !== 'Full') op.disabled = held; });
+      if (held && tierSel.value !== 'Full') tierSel.value = 'Full';
+      if (tierLock) tierLock.hidden = !held;
+    }
+    function write(o) { writeForm(form, o); $$('textarea', form).forEach(grow); lockTier(); }
     function save() {
       var o = read();
       try {
@@ -761,6 +772,7 @@
     }
     function edited(e) {
       if (e && e.target && e.target.tagName === 'TEXTAREA') grow(e.target);
+      if (e && e.target && e.target.name === 'f4-answer') lockTier();
       // Undo stays offered after a clear: one keystroke must not throw the old record away.
       hideFallback();
       arrivalDone();
@@ -793,6 +805,7 @@
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     function asText() {
+      lockTier();
       var o = read();
       var lines = [D.log.copyTitle + ' · ' + D.title, ''];
       D.log.fields.forEach(function (f) {

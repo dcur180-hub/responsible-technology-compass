@@ -539,7 +539,8 @@ function rLogForm(L) {
 <textarea id="${id}" name="f4" rows="3" autocomplete="off"></textarea></fieldset>`;
     }
     if (x.n === 5) {
-      return `<div class="log-field log-f5"><label for="${id}">${lbl}</label><select id="${id}" name="f5" autocomplete="off"><option value="">Choose a tier</option>${['Quick', 'Standard', 'Full'].map((v) => `<option>${v}</option>`).join('')}</select>
+      return `<div class="log-field log-f5"><label for="${id}">${lbl}</label><select id="${id}" name="f5" autocomplete="off" aria-describedby="${id}-lock"><option value="">Choose a tier</option>${['Quick', 'Standard', 'Full'].map((v) => `<option>${v}</option>`).join('')}</select>
+<p class="hint" id="${id}-lock" hidden>${t(p.formF5Locked)}</p>
 <label for="${id}-why" class="sub-label">${t(p.formF5Why)}</label>
 <textarea id="${id}-why" name="f5-why" rows="2" autocomplete="off"></textarea></div>`;
     }
